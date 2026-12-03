@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: OSR-KOREA/RECARE
-          ref: bcca826531b13460239a8e6ec1bd7021fec90b8e
+          ref: 6ee3318f6db4b79ea988ea251bbc3a5f39935897
           path: qa-recare
           persist-credentials: false
       - uses: actions/setup-python@v5

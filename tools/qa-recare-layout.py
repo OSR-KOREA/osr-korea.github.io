@@ -39,4 +39,4 @@ failures=[r for r in rows if r["status"]!="PASS"]
 print("LAYOUT_SUMMARY "+json.dumps(summary,ensure_ascii=False))
 print("LAYOUT_FAILURES "+json.dumps(failures,ensure_ascii=False))
 (out/"layout.json").write_text(json.dumps({"candidate_css":CSS,"summary":summary,"detail":rows},ensure_ascii=False,indent=2),encoding="utf-8")
-raise SystemExit(bool(summary["candidate"]["fail"]))
+raise SystemExit(bool(summary["baseline"]["fail"] or summary["candidate"]["fail"]))
