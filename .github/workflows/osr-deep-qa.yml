@@ -50,7 +50,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: OSR-KOREA/RECARE
-          ref: 7a41e757c8cd1b9ae7b1f0b99f3359c531ed7ca2
+          ref: bcca826531b13460239a8e6ec1bd7021fec90b8e
           path: qa-recare
           persist-credentials: false
       - uses: actions/setup-python@v5

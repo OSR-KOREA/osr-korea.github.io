@@ -1,0 +1,40 @@
+name: RECARE public V1.2.1 release verification
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/qa-recare-public.py'
+      - '.github/workflows/recare-public-qa.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: OSR-KOREA/RECARE
+          ref: bcca826531b13460239a8e6ec1bd7021fec90b8e
+          path: qa-recare
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Chromium
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Verify exact public release and affected views
+        run: python tools/qa-recare-public.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: recare-public-release
+          path: qa-release-results/
+          if-no-files-found: warn
+          retention-days: 14
