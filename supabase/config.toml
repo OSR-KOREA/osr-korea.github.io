@@ -1,0 +1,3 @@
+[functions.osr-contact]
+verify_jwt = false
+entrypoint = "./functions/osr-contact/index.js"
