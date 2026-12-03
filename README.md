@@ -31,3 +31,6 @@ GitHub Pages 정적 홈페이지. 기존 콘텐츠와 디자인, 공개 승인�
 
 ## V1.6.0 CMS
 [연동·운영 기준](docs/CMS-V1.6.0.md). 공개 UI 및 CMS 코드 반영, 별도 OSR Supabase 프로젝트 및 관리자 계정 미연동. 기존 공개 콘텐츠와 CNAME, RE:CARE 유지.
+
+## V1.7.0 문의·소통 준비
+온라인 문의 및 이메일 알림 기능은 OSR 전용 서버 연동 후 활성화. [연동 기준](docs/CONTACT-V1.7.0.md).
