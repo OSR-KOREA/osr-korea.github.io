@@ -11,3 +11,10 @@ GitHub main 브랜치, Pages 기존 방식 유지. 기존 행사 데이터(event
 
 ## 최종 안정화 관리
 공통 하단과 정책 안내는 site-final.css 및 각 페이지의 footer를 함께 확인한다. 추가 페이지는 tools/sync-menu.mjs의 대상에 포함한다. docs/CONTENT-STANDARD.md에 따라 행사·운영진·저술 자료를 검토한다. docs/QA-V1.5.2.md와 tools/qa-browser.py로 배포 전후 검증한다. 공식 연락처와 미확인 경력·원문은 승인 후 공개한다. RECARE는 별도 저장소로 관리한다.
+
+## 업무 연속성 및 운영 기준 MASTER
+- 이 문서를 홈페이지 운영 기준 정본으로 유지하고, 콘텐츠·QA 기준 문서와 연결한다. 현재 상태 및 다음 착수 지점은 docs/HANDOVER.md에서 관리한다.
+- 작업 전 main 최신 커밋 및 배포 상태 확인 → 기존 기능·데이터 보존 → 최소 범위 수정 → 변경 이력 확인 → 소스·브라우저 QA → 실제 배포 검증 → 관리 문서 최신화.
+- COMPLETE는 실제 수정, 저장소 반영 및 필요한 검증을 모두 수행한 경우만 사용한다. PARTIAL, QA PENDING, BLOCKED, WAITING, NOT STARTED를 별도로 표시한다.
+- V1.5.2 최종 판정은 14개 안정화 과업과 RE:CARE 회귀 확인에 근거한다. 브라우저 검사 미실행·실패는 통과가 아니다.
+- 자동 QA는 Ubuntu 24.04 및 Python 3.12로 고정하며 환경 변경 시 Playwright 호환성을 확인한다. 공개 저장소에는 비공개 업무기록·개인정보·인증정보를 넣지 않는다.
