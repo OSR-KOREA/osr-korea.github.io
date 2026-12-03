@@ -1,15 +1,21 @@
-# OSR 공식 홈페이지 V1.0 초안
+# OSR 공식 홈페이지 — V1.5.2
 
-한국아웃도어안전연구소 (Korean Outdoor Safety Research) 대표 홈페이지 1차 구축본.
+한국아웃도어안전연구소 (Korean Outdoor Safety Research, OSR)의 공식 홈페이지 소스 저장소입니다.
 
-- `index.html`: 원본 로고 2종을 내장한 단일 HTML. 외부 라이브러리 없이 동작합니다.
-- `.nojekyll`: GitHub Pages 정적 배포 설정.
-- 실제 RE:CARE 링크: https://osr-korea.github.io/RECARE/
+- 공식 홈페이지: https://osr-korea.github.io/
+- RE:CARE 모의훈련 플랫폼: https://osr-korea.github.io/RECARE/
+- 공식 홈페이지 저장소: OSR-KOREA/osr-korea.github.io, 기본 브랜치 main.
+- RE:CARE는 OSR-KOREA/RECARE 별도 저장소에서 관리합니다.
 
-## 배포
-현재 `OSR-KOREA/OSR` 저장소의 main 루트에 등록되어 있습니다. 대표 홈페이지 주소를 사용하려면 저장소명을 `osr-korea.github.io`로 변경하고 Public으로 설정한 뒤 Settings → Pages → Deploy from a branch → main / (root) → Save. 예정 주소 https://osr-korea.github.io/ (활성화 및 검증 전에는 미확정). 기존 RECARE 저장소는 수정하지 않습니다.
+## 운영 및 배포
+GitHub Pages 정적 홈페이지. 기존 콘텐츠와 디자인, 공개 승인된 행사·연구자료·프로필을 보존합니다. 확인되지 않은 정보는 등록하지 않습니다. RE:CARE는 가상정보 체험용이며 실제 인증과 중앙 데이터 연동은 미적용 상태로 안내합니다.
 
-## 공개 전 확인
-소개문, 활동영역, 슬로건, 기관 정보 및 연락처, 로고 공개 범위 검토. 확정하지 않은 활동은 추진 방향으로 표기하며, 교육 신청과 문의 접수는 구현하지 않았습니다. RE:CARE는 모의훈련용이며 개인정보 입력 금지 및 중앙 데이터 미연동 안내를 유지합니다.
+## 관리 문서
+- [운영 기준](docs/OPERATIONS.md)
+- [콘텐츠 등록 기준](docs/CONTENT-STANDARD.md)
+- [V1.5.2 검증 기준](docs/QA-V1.5.2.md)
+- [업무 인수인계](docs/HANDOVER.md)
+- [변경 이력](CHANGELOG.md)
 
-현재 저장소명 `OSR`을 유지하고 Pages를 활성화할 경우 예상 주소는 https://osr-korea.github.io/OSR/ 입니다.
+## 검증 상태
+기준 커밋 da149def4b499824290dc212fa6d664cf6f37459의 Pages 배포는 성공했습니다. 브라우저 QA는 Ubuntu 26.04와 기존 Playwright 설치 호환성 문제로 검사 단계가 실행되지 않았습니다. Ubuntu 24.04/Python 3.12로 QA 환경을 고정한 후 재검증합니다. 배포 성공과 최종 QA 완료는 별도로 판정합니다. 검증 결과는 Actions 및 인수인계서에서 확인합니다.
