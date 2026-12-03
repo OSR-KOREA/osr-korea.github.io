@@ -24,3 +24,8 @@ GitHub main 브랜치, Pages 기존 방식 유지. 기존 행사 데이터(event
 - tools/qa-security.py: 접근 가능한 Git 이력의 텍스트 객체에 대해 5종 인증정보 형식 검사, 공개 로그에는 집계만 출력. 이미지·개인정보·권한·외부 서비스 및 삭제된 참조 전부를 검증하지 못하므로 별도 보안 점검 필요.
 - Actions의 OSR public deployment and security smoke를 콘텐츠 배포 이후 수동 실행할 수 있다. 홈페이지 배포 완료와 공개 QA 성공은 별도 기록한다.
 - 행사 등록 시 고유 ID, 유효한 날짜, 종료일 순서, 공개 승인된 URL을 확인한다. 가상 QA 데이터는 실적 파일에 등록하지 않는다.
+
+## 정밀검증 및 RE:CARE 격리 회귀
+- tools/qa-deep.py는 실제 공개 HTTPS에서 axe-core 검사 및 Chromium 성능 실측을 수행한다. 자동 위반·수동 확인·실사용자 지표를 구분한다.
+- tools/qa-recare.py는 확인된 RE:CARE 커밋을 격리된 로컬 HTTP에서 실행하며 실제 데이터 없이 등록·저장·업무 상태·정원·재대피·백업 등을 검사한다. tools/qa-recare-layout.py는 원본과 후보 CSS를 브라우저에서 비교한다. 운영 배포와 후보 검증을 구분한다.
+- RE:CARE 신규 버전은 검증 대상 커밋을 명시적으로 갱신하고 실제 배포 여부를 확인한다. 상세 결과는 docs/QA-DEEP-V1.5.2.md 참고.

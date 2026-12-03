@@ -22,3 +22,6 @@ GitHub Pages 정적 홈페이지. 기존 콘텐츠와 디자인, 공개 승인�
 
 ## 후속 안정화 검증 (2026-12-04 KST)
 [변경 커밋 e6d06b9](https://github.com/OSR-KOREA/osr-korea.github.io/commit/e6d06b95b26773ea9d7a9eea86a52f1496f5567c)의 [Pages 배포](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47135972948), [정적·기능 QA](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47135975608), [80회 브라우저 QA](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47135975520), [공개 사이트 및 이력 패턴 QA](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47135975577)가 성공했습니다. 14개 과업의 잔여 검증은 인수인계서에서 관리합니다. 최종 판정 QA PENDING.
+
+## 정밀 검증 (2026-12-04 KST)
+[정밀 검증 보고](docs/QA-DEEP-V1.5.2.md): 접근성 33회 확정 위반 0건/수동 7회, 성능 5페이지 측정 완료. RE:CARE 기능 10/11, 원본 관리자 레이아웃 92/100 및 후보 CSS 100/100(미배포). 최종 QA PENDING.
