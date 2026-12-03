@@ -18,7 +18,7 @@ create table public.osr_posts(
  id uuid primary key default gen_random_uuid(),kind text not null check(kind in ('event','media','notice')),title text not null check(length(trim(title)) between 1 and 200),event_date date not null,category text not null check(length(trim(category)) between 1 and 100),body text not null default '' check(length(body)<=10000),location text not null default '',organizer text not null default '',audience text not null default '',source_name text not null default '',source_url text not null default '' check(source_url='' or source_url ~* '^https?://[^[:space:]]+$'),image_path text, image_alt text not null default '',status text not null default 'draft' check(status in ('draft','published','archived')),pinned boolean not null default false,updated_at timestamptz not null default clock_timestamp(),
  check(kind<>'media' or (length(trim(source_name))>0 and source_url<>'')),
  check(kind='media' or length(trim(body))>0),
- check(image_path is null or (kind='event' and image_path ~ ('^'||id::text||'/[0-9a-f-]{36}\\.jpg$')))
+ check(image_path is null or (kind='event' and image_path ~ ('^'||id::text||'/[0-9a-f-]{36}[.]jpg$')))
 );
 alter table public.osr_posts enable row level security;
 create index osr_posts_public_idx on public.osr_posts(kind,status,event_date desc);
@@ -43,7 +43,7 @@ revoke all on function osr_private.log_change() from public;
 create trigger osr_post_audit after insert or update or delete on public.osr_posts for each row execute function osr_private.log_change();
 create trigger osr_admin_audit after insert or update or delete on public.osr_admins for each row execute function osr_private.log_change();
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values('osr-media','osr-media',false,2097152,array['image/jpeg']);
-create policy osr_media_staff_insert on storage.objects for insert to authenticated with check(bucket_id='osr-media' and osr_private.role_for_current_user() in ('owner','editor') and name ~ '^[0-9a-f-]{36}/[0-9a-f-]{36}\\.jpg$');
+create policy osr_media_staff_insert on storage.objects for insert to authenticated with check(bucket_id='osr-media' and osr_private.role_for_current_user() in ('owner','editor') and name ~ '^[0-9a-f-]{36}/[0-9a-f-]{36}[.]jpg$');
 create policy osr_media_staff_read on storage.objects for select to authenticated using(bucket_id='osr-media' and osr_private.role_for_current_user() in ('owner','editor'));
 create policy osr_media_public_read on storage.objects for select to anon,authenticated using(bucket_id='osr-media' and exists(select 1 from public.osr_posts p where p.image_path=storage.objects.name and p.status='published'));
 commit;

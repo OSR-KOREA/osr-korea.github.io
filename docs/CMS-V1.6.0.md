@@ -7,7 +7,7 @@
 ## 활성화 절차
 1. OSR 전용 Supabase 조직/프로젝트를 별도로 선정한다. 소사청소년센터 및 RE:CARE 데이터와 혼합 금지. 유료 여부 확인.
 2. 프로젝트 SQL Editor에서 cms/schema.sql을 검토, 적용한 후 RLS·권한·Storage 검사 및 보안 advisor 확인. 공개 회원가입/익명 가입 비활성화. 운영진 이메일 계정은 Dashboard Auth에서 초대/생성 후 UUID 확인. 첫 최고관리자는 SQL Editor에서 실제 승인된 사용자 UUID로 osr_admins에 owner 행 추가. 초기 비밀번호는 대화/저장소에 기재하지 않는다.
-3. cms/config.js에 OSR 프로젝트 URL 및 공개 publishable key만 설정한다. 서버 비밀키는 절대 커밋하지 않는다. 로그인은 메모리 세션으로만 유지하며 새로고침 또는 만료 후 재로그인한다.
+3. cms/config.js에 OSR 프로젝트 URL 및 공개 publishable key(sb_publishable_ 형식)만 설정한다. 서버 비밀키는 절대 커밋하지 않는다. 로그인은 메모리 세션으로만 유지하며 새로고침 또는 만료 후 재로그인한다.
 4. 테스트 프로젝트에서 가상 게시물로 관리자 로그인, 비인가 계정 거부, CRUD, 보관, 사진 업로드/교체, 기사 URL 검증, 임시저장 비공개, 감사 로그, JSON 백업, 모바일/PC, 사진 접근 정책 검증. 이후 가상 자료는 제거한다.
 5. 실제 기존 자료가 있다면 기존 정적 파일과 대조하고 중복 없이 이전한다. 기준 시점 events/events-data.js 및 notices/notices.json은 모두 빈 배열. 언론보도 원문 URL은 제공 후 등록.
 6. 사진은 JPEG로 변환, 최대 1600px 및 2MB 제한. 원본은 15MB 이하. 저장소 비공개이며 공개 게시물만 5분 서명 URL 발행. 비공개 전환 직후 기존 발행 URL은 최대 5분 동안 유효할 수 있다. 사진 교체/삭제 후 기존 파일은 관리자가 Storage에서 별도 정리·백업한다. JSON 백업은 사진 파일을 포함하지 않는다.
