@@ -10,6 +10,9 @@ on:
       - 'site*.js'
       - 'site-menu.json'
       - 'notices/**'
+      - 'events/**'
+      - 'sitemap.xml'
+      - 'robots.txt'
       - 'tools/qa-site.py'
       - '.github/workflows/osr-qa.yml'
 permissions:

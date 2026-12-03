@@ -6,3 +6,6 @@ body,#main,.wrap,.osr-navwrap,.osr-site-header,.osr-site-menu,.osr-brandrow{min-
 @media(max-width:980px){.osr-site-menu:not(.open){display:none!important}.osr-site-menu.open{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:100%;overflow-y:auto}.osr-site-header .osr-menu-toggle{display:block!important}.osr-brandrow{width:100%;gap:8px}}
 @media(max-width:740px){.osr-footer-grid,.osr-sitemap-grid{grid-template-columns:minmax(0,1fr)}.osr-footer-grid{gap:18px}.osr-footer-v152{padding:24px 0 14px}.osr-footer-links{gap:0 14px}.osr-brandrow .osr-brand{max-width:calc(100% - 64px)}.hero .wrap,.strip .wrap{grid-template-columns:minmax(0,1fr)!important}.hero .wrap{gap:14px}.home-menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:340px){.home-menu-card{padding:10px}.home-menu-card strong{font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+
+/* Semantic page headings retain the established section-title scale. */
+.osr-page-title{font-size:clamp(27px,3.4vw,43px)}

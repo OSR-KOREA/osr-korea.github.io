@@ -7,9 +7,11 @@ from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parent.parent
 ROUTES=["/","/about/","/greeting/","/history/","/roadmap/","/members/","/members/nodeul-kim/","/fields/","/projects/","/events/","/library/","/communication/","/notices/"]
 class Page(HTMLParser):
-    def __init__(self): super().__init__(); self.refs=[]; self.ids=[]; self.og=[]; self.imgs=[]
+    def __init__(self): super().__init__(); self.refs=[]; self.ids=[]; self.og=[]; self.imgs=[]; self.h1=0; self.footer=0
     def handle_starttag(self, tag, attrs):
         a=dict(attrs)
+        if tag=="h1":self.h1+=1
+        if tag=="footer" and "osr-footer-v152" in a.get("class","").split():self.footer+=1
         if "id" in a:self.ids.append(a["id"])
         if tag in ("a","link","script","img"):
             u=a.get("href") or a.get("src")
@@ -17,9 +19,12 @@ class Page(HTMLParser):
         if tag=="meta" and a.get("property")=="og:image":self.og.append(a.get("content",""))
         if tag=="img":self.imgs.append(a)
 errors=[]
-for r in ROUTES:
-    p=ROOT/r.strip("/")/"index.html" if r!="/" else ROOT/"index.html"
+STATIC_ROUTES=ROUTES+["/usage/","/sitemap/","/404.html"]
+for r in STATIC_ROUTES:
+    p=ROOT/"404.html" if r=="/404.html" else ROOT/r.strip("/")/"index.html"
     a=Page();a.feed(p.read_text(encoding="utf-8"))
+    if a.h1!=1:errors.append(f"{r} expected one H1, found {a.h1}")
+    if a.footer!=1:errors.append(f"{r} expected common footer")
     if len(a.ids)!=len(set(a.ids)):errors.append(f"{r} duplicate IDs")
     if len(a.og)!=1:errors.append(f"{r} missing OG image")
     for im in a.imgs:
@@ -37,7 +42,7 @@ for r in ROUTES:
             t=Page();t.feed(target.read_text(encoding="utf-8"))
             if parsed.fragment not in t.ids:errors.append(f"{r}: missing anchor {u}")
 assert not errors,"\n".join(errors)
-print("Static checks passed for",len(ROUTES),"pages")
+print("Static checks passed for",len(STATIC_ROUTES),"pages")
 handler=functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(ROOT))
 srv=socketserver.ThreadingTCPServer(("127.0.0.1",0),handler)
 threading.Thread(target=srv.serve_forever,daemon=True).start()
@@ -95,6 +100,18 @@ with sync_playwright() as pw:
     page.locator("#fb-text").fill("QA 가상 의견")
     page.locator("#osr-feedback-form button[type=submit]").click()
     assert "QA 가상 의견" in page.locator("#fb-result").input_value()
+    event_fixture=[
+        {"id":"qa-event","title":"검증용 행사","date":"2026-01-01","category":"모의훈련","summary":"가상 기록","photos":[None,{"src":"javascript:alert(1)"}],"links":[None,{"href":"javascript:alert(1)"}]},
+        {"id":"qa-invalid","title":"잘못된 날짜","date":"2026-02-31"},
+        {"id":"qa-event","title":"중복 행사","date":"2026-01-02"}
+    ]
+    page.route("**/events/events-data.js",lambda route:route.fulfill(status=200,content_type="application/javascript",body="window.OSR_EVENTS="+json.dumps(event_fixture,ensure_ascii=False)+";"))
+    page.goto(base+"/events/",wait_until="networkidle")
+    assert "전체 1건" in page.locator("#count").inner_text()
+    assert page.locator("details.event").count()==1
+    page.locator("#query").fill("없는 검색어")
+    assert "검색 결과 0건" in page.locator("#count").inner_text()
+    print("Event data validation and filter checks passed; fixture only.")
     browser.close()
 srv.shutdown()
 print("Notice and feedback functional checks passed; no real data submitted.")
