@@ -18,3 +18,9 @@ GitHub main 브랜치, Pages 기존 방식 유지. 기존 행사 데이터(event
 - COMPLETE는 실제 수정, 저장소 반영 및 필요한 검증을 모두 수행한 경우만 사용한다. PARTIAL, QA PENDING, BLOCKED, WAITING, NOT STARTED를 별도로 표시한다.
 - V1.5.2 최종 판정은 14개 안정화 과업과 RE:CARE 회귀 확인에 근거한다. 브라우저 검사 미실행·실패는 통과가 아니다.
 - 자동 QA는 Ubuntu 24.04 및 Python 3.12로 고정하며 환경 변경 시 Playwright 호환성을 확인한다. 공개 저장소에는 비공개 업무기록·개인정보·인증정보를 넣지 않는다.
+
+## 공개 배포 및 이력 검증
+- tools/qa-live.py: 실제 공개 사이트맵 15개 URL·동일 도메인 링크·OG 이미지 실제 규격·HTTP 404 및 복귀·공개 Chromium 화면·RE:CARE 로딩 확인. 실제 사용자 데이터 입력 금지.
+- tools/qa-security.py: 접근 가능한 Git 이력의 텍스트 객체에 대해 5종 인증정보 형식 검사, 공개 로그에는 집계만 출력. 이미지·개인정보·권한·외부 서비스 및 삭제된 참조 전부를 검증하지 못하므로 별도 보안 점검 필요.
+- Actions의 OSR public deployment and security smoke를 콘텐츠 배포 이후 수동 실행할 수 있다. 홈페이지 배포 완료와 공개 QA 성공은 별도 기록한다.
+- 행사 등록 시 고유 ID, 유효한 날짜, 종료일 순서, 공개 승인된 URL을 확인한다. 가상 QA 데이터는 실적 파일에 등록하지 않는다.

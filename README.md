@@ -19,3 +19,6 @@ GitHub Pages 정적 홈페이지. 기존 콘텐츠와 디자인, 공개 승인�
 
 ## 검증 상태
 기준 커밋 da149def4b499824290dc212fa6d664cf6f37459의 Pages 배포는 성공했습니다. 브라우저 QA는 Ubuntu 26.04와 기존 Playwright 설치 호환성 문제로 검사 단계가 실행되지 않았습니다. Ubuntu 24.04/Python 3.12로 고정한 후 [기본 품질검증](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47134452297) 및 [확대 브라우저 QA](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47134443245)가 성공했습니다(16페이지 × 5개 너비, 오류 0건). 실제 공개 배포본 및 잔여 검증은 인수인계서에서 관리합니다. 배포 성공과 최종 QA 완료는 별도로 판정합니다. 검증 결과는 Actions 및 인수인계서에서 확인합니다.
+
+## 후속 안정화 검증 (2026-12-04 KST)
+[변경 커밋 e6d06b9](https://github.com/OSR-KOREA/osr-korea.github.io/commit/e6d06b95b26773ea9d7a9eea86a52f1496f5567c)의 [Pages 배포](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47135972948), [정적·기능 QA](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47135975608), [80회 브라우저 QA](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47135975520), [공개 사이트 및 이력 패턴 QA](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47135975577)가 성공했습니다. 14개 과업의 잔여 검증은 인수인계서에서 관리합니다. 최종 판정 QA PENDING.
