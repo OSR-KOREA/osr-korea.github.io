@@ -1,0 +1,39 @@
+name: OSR website quality checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '**/*.html'
+      - 'assets/**'
+      - 'site*.css'
+      - 'site*.js'
+      - 'site-menu.json'
+      - 'notices/**'
+      - 'tools/qa-site.py'
+      - '.github/workflows/osr-qa.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Chromium test dependencies
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Verify static links and responsive pages
+        run: python tools/qa-site.py
+      - name: Save screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: osr-qa-screenshots
+          path: qa-screenshots/
+          if-no-files-found: ignore
+          retention-days: 7
