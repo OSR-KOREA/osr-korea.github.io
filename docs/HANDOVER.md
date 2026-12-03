@@ -5,7 +5,7 @@
 - 홈페이지: OSR-KOREA/osr-korea.github.io (main), https://osr-korea.github.io/
 - RE:CARE: OSR-KOREA/RECARE (main), https://osr-korea.github.io/RECARE/
 - 이전 작업 기준: da149def4b499824290dc212fa6d664cf6f37459. 해당 Pages 배포 성공: https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47127289235
-- RE:CARE 확인 당시 기준 커밋: 7a41e757c8cd1b9ae7b1f0b99f3359c531ed7ca2. 이번 작업에서 RE:CARE 저장소를 수정하지 않음.
+- RE:CARE 현재 배포 버전 V1.2.1, 기준 커밋 6ee3318f6db4b79ea988ea251bbc3a5f39935897. 이전 V1.2 기준 7a41e757c8cd1b9ae7b1f0b99f3359c531ed7ca2.
 - 브라우저 QA 실패: https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47127294783. Ubuntu 26.04에서 Playwright 1.51.0 Chromium 의존성 설치 실패로 화면 검사 미실행.
 - 환경 수정 커밋: cd25e953b8bc402d0c90ffc24e7010b6aecf2b90, 161cb022d66dfa9cf965006320b2350c712d2db4. Ubuntu 24.04 / Python 3.12 고정 및 브라우저 QA 트리거 보완. 새 Actions에서 기본 품질검증 및 16페이지 브라우저 QA 모두 성공.
 - 상태: QA PENDING. 최종 안정화 확정 전.
@@ -30,7 +30,7 @@
 
 ## 다음 착수 지점
 1. 최신 main 커밋·배포·Actions 상태 확인 후 이미 통과한 자동 QA를 승계한다.
-2. P0 잔여: RE:CARE 관리자 모바일 표 넘침 개선 후보의 별도 저장소 반영·전체 회귀 재검증, 실제 개인정보·권한·외부 서비스 보안 검토, 외부 링크 확인.
+2. P0 잔여: RE:CARE V1.2.1 실제 반영 및 공개 16회 통과 확인 완료; 수정된 원본 전체 회귀 재검증 결과 확인, 실제 개인정보·권한·외부 서비스 보안 검토, 외부 링크 확인.
 3. 콘텐츠: 공개 승인된 주소·연락처·운영진 상세정보·행사·연구자료 원문과 권리 확인 후 등록. 미확인 사실은 게시하지 않는다.
 4. 품질: 명도 대비 미확정 7회 수동 확인·스크린리더·실기기, 실제 사용자 성능, 카카오톡 앱 공유, 검색엔진 소유권·사이트맵 제출.
 5. 완료 기준 충족 후 V1.5.2 최종 판정 및 정본 갱신.
@@ -57,3 +57,15 @@
 - 정밀검증 커밋 b87cfd5, 레이아웃 진단 커밋 c62c2b6. RE:CARE 원본 유지. QA PENDING.
 - 정밀 검증 실행: https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47137674663
 - 레이아웃 원인 및 후보 비교: https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47138206073
+
+## 2026-12-04 KST RE:CARE V1.2.1 패치 실제 반영
+- 최초 커밋 bcca826에서 인쇄용 스타일에 CSS 삽입 오류 발생. 실제 회귀검증에서 기존 8건의 넘침이 재현되어 불합격 처리. 수정 커밋 6ee3318에서 실제 head의 style 끝에 CSS를 한 번만 적용하고 인쇄 코드를 복원했다. Readback으로 기존 V1.2와 비교하여 추가 CSS 및 표시용 버전 문자열 외에는 동일함을 확인. 기존 저장 키 osr.recare.training.v1.2 유지.
+- OSR 프로젝트 소개의 버전 표기 V1.2.1 동기화(1c2b220), 기존 정적·기능 및 브라우저 QA 성공.
+- 수정된 RE:CARE 공개 HTTPS 200, 원본 HTML 바이트 일치, 실제 V1.2.1 표기 확인. 문제 화면 4개 × 4개 너비 16회 통과, JS 오류 0건. SHA256: 4bacc459a25e4c5f3634a8eb75e67dbc26ab0fcdf25182f69bfd26666704e4cc.
+- OSR 재검사: axe 33회 위반 0건/명도 대비 미확정 7회, 주요 5페이지 LCP 0.460–0.736초/관측 CLS 0. 실험실 측정 조건은 이전과 동일.
+- 수정된 실제 원본의 기능 11개·관리자 메뉴 100개 검증은 최신 실행 결과 확인 후 확정한다. 후보 CSS의 통과만으로 실제 원본을 통과 처리하지 않는다. 전체 프로젝트 QA PENDING. 모의훈련 전용, 실제 개인정보 입력 금지.
+- RE:CARE 최종 패치: https://github.com/OSR-KOREA/RECARE/commit/6ee3318f6db4b79ea988ea251bbc3a5f39935897
+- RE:CARE Pages 성공: https://github.com/OSR-KOREA/RECARE/actions/runs/47139692570
+- 공개 배포 검증 성공: https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47139764021
+- 전체 기능 재검증: https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47139764189
+- 전체 관리자 반응형 재검증: https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47139764636
