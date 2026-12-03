@@ -1,0 +1,57 @@
+import pathlib, subprocess, sys
+from html.parser import HTMLParser
+from urllib.parse import urlsplit, unquote
+from playwright.sync_api import sync_playwright
+ROOT=pathlib.Path(__file__).resolve().parents[1]
+class Parser(HTMLParser):
+    def __init__(self): super().__init__(); self.h1=0; self.links=[]
+    def handle_starttag(self, tag, attrs):
+        a=dict(attrs)
+        if tag=='h1': self.h1+=1
+        if tag in ('a','link','script','img'):
+            u=a.get('href') or a.get('src')
+            if u: self.links.append(u)
+pages=[p for p in ROOT.rglob('*.html') if '.git' not in p.parts and 'RECARE' not in p.parts and not any(x.startswith('.') for x in p.relative_to(ROOT).parts)]
+errors=[]
+for p in pages:
+    raw=p.read_text(encoding='utf-8'); parser=Parser(); parser.feed(raw)
+    if 'osr-site-menu' not in raw: continue
+    if parser.h1!=1: errors.append(str(p)+': h1 count '+str(parser.h1))
+    for url in parser.links:
+        u=urlsplit(url)
+        if u.scheme or u.netloc or not u.path or not u.path.startswith('/') or u.path.startswith('/RECARE/'): continue
+        target=ROOT/unquote(u.path.lstrip('/'))
+        if not target.exists(): errors.append(str(p.relative_to(ROOT))+': '+url)
+for p in [*ROOT.glob('portal/*.js'),*ROOT.glob('cms/*.js'),*ROOT.glob('supabase/functions/*/index.js'),ROOT/'site-nav.js']:
+    result=subprocess.run(['node','--check',str(p)],capture_output=True,text=True)
+    if result.returncode: errors.append(str(p)+': '+result.stderr)
+routes=['/','/events/','/media/','/notices/','/contact/','/admin/','/library/','/members/','/fields/','/sitemap/','/safety/','/partners/','/faq/','/privacy/','/search/','/post/','/members/sim/','/members/jeong/','/members/jo/','/members/gwon/','/fields/outdoor/','/fields/education/','/fields/disaster/','/fields/digital/']
+with sync_playwright() as pw:
+    browser=pw.chromium.launch()
+    for width in (320,768,1440):
+        ctx=browser.new_context(viewport={'width':width,'height':900})
+        for route in routes:
+            p=ctx.new_page(); js_errors=[]; p.on('pageerror',lambda e:js_errors.append(str(e)))
+            try:
+                response=p.goto('http://127.0.0.1:8765'+route,wait_until='load',timeout=15000)
+                if response.status!=200: errors.append(f'{route} {width}: HTTP {response.status}')
+                if p.locator('h1').count()!=1: errors.append(f'{route} {width}: missing/duplicate h1')
+                if p.evaluate('document.documentElement.scrollWidth>innerWidth+2'): errors.append(f'{route} {width}: horizontal overflow')
+                if js_errors: errors.append(f'{route} {width}: {js_errors}')
+                if route=='/contact/' and (p.locator('#contact-form').is_visible() or not p.locator('#contact-fields').is_disabled()): errors.append('contact not fail-closed')
+                if route=='/admin/' and p.locator('#cms-login').is_visible(): errors.append('admin not fail-closed')
+                if route=='/search/':
+                    p.locator('[name=q]').fill('재난'); p.locator('#portal-search button').click()
+                    p.wait_for_function("document.querySelectorAll('#portal-search-results article').length>0")
+                if route=='/library/':
+                    p.locator('#library-search [name=type]').select_option('학위논문')
+                    if p.locator('.osr-pub-item:visible').count()!=1: errors.append('library filter incorrect')
+                if route=='/post/':
+                    if p.locator('#post-content').is_visible(): errors.append('invalid post displayed')
+            except Exception as exc: errors.append(f'{route} {width}: {exc}')
+            finally: p.close()
+        ctx.close()
+    browser.close()
+print('Checked',len(routes)*3,'browser route/width combinations and',len(pages),'HTML files')
+for error in errors: print('ERROR',error)
+sys.exit(bool(errors))
