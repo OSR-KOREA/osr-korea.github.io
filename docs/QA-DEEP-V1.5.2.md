@@ -55,7 +55,7 @@ axe-core 4.10.3 WCAG 2.0/2.1 A/AA 및 2.2 AA 관련 자동규칙, Chromium. 16�
 - OSR 프로젝트 소개의 버전 표기 V1.2.1 동기화(1c2b220), 기존 정적·기능 및 브라우저 QA 성공.
 - 수정된 RE:CARE 공개 HTTPS 200, 원본 HTML 바이트 일치, 실제 V1.2.1 표기 확인. 문제 화면 4개 × 4개 너비 16회 통과, JS 오류 0건. SHA256: 4bacc459a25e4c5f3634a8eb75e67dbc26ab0fcdf25182f69bfd26666704e4cc.
 - OSR 재검사: axe 33회 위반 0건/명도 대비 미확정 7회, 주요 5페이지 LCP 0.460–0.736초/관측 CLS 0. 실험실 측정 조건은 이전과 동일.
-- 수정된 실제 원본의 기능 11개·관리자 메뉴 100개 검증은 최신 실행 결과 확인 후 확정한다. 후보 CSS의 통과만으로 실제 원본을 통과 처리하지 않는다. 전체 프로젝트 QA PENDING. 모의훈련 전용, 실제 개인정보 입력 금지.
+- 수정된 실제 원본의 기능 11/11 통과(관리자 메뉴 390px 순회 포함). 4개 너비 전체 관리자 메뉴 100개 별도 검증은 실행환경 설치 중으로 결과 미확정. 후보 CSS의 통과만으로 실제 원본을 통과 처리하지 않는다. 전체 프로젝트 QA PENDING. 모의훈련 전용, 실제 개인정보 입력 금지.
 - RE:CARE 최종 패치: https://github.com/OSR-KOREA/RECARE/commit/6ee3318f6db4b79ea988ea251bbc3a5f39935897
 - RE:CARE Pages 성공: https://github.com/OSR-KOREA/RECARE/actions/runs/47139692570
 - 공개 배포 검증 성공: https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47139764021
