@@ -1,0 +1,40 @@
+name: RECARE responsive layout diagnostic
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/qa-recare-layout.py'
+      - '.github/workflows/recare-layout-qa.yml'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: OSR-KOREA/RECARE
+          ref: 7a41e757c8cd1b9ae7b1f0b99f3359c531ed7ca2
+          path: qa-recare
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Chromium
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Compare baseline and isolated CSS candidate
+        run: python tools/qa-recare-layout.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: recare-layout-comparison
+          path: qa-layout-results/
+          if-no-files-found: warn
+          retention-days: 14
