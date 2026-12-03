@@ -19,7 +19,7 @@ with sync_playwright() as p:
             dims=page.evaluate("({w:innerWidth,s:document.documentElement.scrollWidth})")
             if dims["s"]>dims["w"]+1: errors.append(f"{route} {width}: overflow {dims}")
             page.locator("img").evaluate_all("(xs)=>xs.forEach(x=>x.loading='eager')")
-            page.wait_for_timeout(200)
+            page.locator("img").evaluate_all("(xs)=>Promise.all(xs.map(x=>x.decode().catch(()=>{})))")
             broken=page.locator("img").evaluate_all("(xs)=>xs.filter(x=>x.complete&&!x.naturalWidth).map(x=>x.src)")
             if broken: errors.append(f"{route}: broken images {broken}")
             if width<=980:
@@ -29,6 +29,9 @@ with sync_playwright() as p:
                     if toggle.get_attribute("aria-expanded")!="true": errors.append(f"{route}: menu")
                     page.keyboard.press("Escape")
                     if toggle.get_attribute("aria-expanded")!="false": errors.append(f"{route}: Escape")
+            if route=="/":
+                order=page.evaluate("document.querySelector('.home-menu').compareDocumentPosition(document.querySelector('.home-feature')) & Node.DOCUMENT_POSITION_FOLLOWING")
+                if not order: errors.append(f"{route}: feature order")
             page.close()
     browser.close()
 server.shutdown()
