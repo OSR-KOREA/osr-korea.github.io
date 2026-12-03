@@ -5,14 +5,25 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/osr-browser-qa.yml'
+      - 'tools/qa-browser.py'
+      - '**/*.html'
+      - 'assets/**'
+      - 'site*.css'
+      - 'site*.js'
+      - 'events/**'
+      - 'notices/**'
+      - 'site-menu.json'
 permissions:
   contents: read
 jobs:
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Install Chromium test dependencies
         run: |
           python -m pip install playwright==1.51.0
