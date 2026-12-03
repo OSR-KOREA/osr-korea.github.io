@@ -1,0 +1,67 @@
+{
+  "version": "1.5.1",
+  "items": [
+    {
+      "label": "홈",
+      "href": "/"
+    },
+    {
+      "label": "연구소 소개",
+      "children": [
+        [
+          "/about/",
+          "연구소 개요"
+        ],
+        [
+          "/greeting/",
+          "소장 인사말"
+        ],
+        [
+          "/history/",
+          "연구소 연혁"
+        ],
+        [
+          "/roadmap/",
+          "추진 방향"
+        ]
+      ]
+    },
+    {
+      "label": "운영진 소개",
+      "href": "/members/"
+    },
+    {
+      "label": "연구·교육",
+      "href": "/fields/"
+    },
+    {
+      "label": "주요 프로젝트",
+      "href": "/projects/"
+    },
+    {
+      "label": "행사 실적",
+      "href": "/events/"
+    },
+    {
+      "label": "연구자료실",
+      "href": "/library/"
+    },
+    {
+      "label": "소통·협력",
+      "children": [
+        [
+          "/communication/",
+          "소통·협력 안내"
+        ],
+        [
+          "/notices/",
+          "공지사항"
+        ]
+      ]
+    }
+  ],
+  "external": {
+    "label": "RE:CARE ↗",
+    "href": "https://osr-korea.github.io/RECARE/"
+  }
+}
