@@ -1,4 +1,4 @@
-# OSR 공식 홈페이지 — V1.5.2
+# OSR 공식 홈페이지 — V1.6.0 CMS 준비
 
 한국아웃도어안전연구소 (Korean Outdoor Safety Research, OSR)의 공식 홈페이지 소스 저장소입니다.
 
@@ -28,3 +28,6 @@ GitHub Pages 정적 홈페이지. 기존 콘텐츠와 디자인, 공개 승인�
 
 ## RE:CARE V1.2.1 실제 배포
 모바일 관리자 표 넘침 패치 적용, [실제 공개 배포본 검증](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47139764021) 성공(HTML 바이트 일치, 문제 화면 16회 통과). 기능 회귀 11/11 통과, 전체 관리자 100회 검증 결과는 인수인계서 참조. 기존 저장 키 유지, 모의훈련 전용.
+
+## V1.6.0 CMS
+[연동·운영 기준](docs/CMS-V1.6.0.md). 공개 UI 및 CMS 코드 반영, 별도 OSR Supabase 프로젝트 및 관리자 계정 미연동. 기존 공개 콘텐츠와 CNAME, RE:CARE 유지.
