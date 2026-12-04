@@ -1,5 +1,12 @@
 # OSR 홈페이지 변경이력
 
+## Supabase RLS 성능·중복정책 정상화 — 2026-12-05 (KST)
+- Supabase Advisor의 `auth_rls_initplan` 경고 4건을 해소하도록 `auth.uid()` 및 관리자 역할 함수를 initPlan 방식으로 정규화.
+- `osr_posts`의 authenticated SELECT 중복 permissive 정책을 역할별 단일 정책으로 통합하면서 익명 공개·관리자 전체 열람 의미는 유지.
+- owner/비관리자 JWT 컨텍스트와 anon 역할을 모의검증해 관리자 레코드 비노출 및 공개 게시물 접근을 확인.
+- Supabase migration `20261204165155_normalize_osr_rls_policies_v18.sql`을 저장소에도 기록하여 변경 추적·복구 기준을 일치시킴.
+- 재검증 결과 성능 Advisor의 WARN은 0건이며 미사용 인덱스 5건(INFO)만 유지. Security Advisor에는 Leaked Password Protection 비활성 경고 1건이 남아 있음.
+
 ## GitHub Actions 회귀검증 오류 정상화 — 2026-12-05 (KST)
 - 문의 페이지 fail-closed 검증을 Playwright의 fieldset `is_disabled()` 판정 대신 실제 `hidden`/`disabled` HTML 속성 기준으로 수정.
 - Supabase CMS가 정상 연동된 운영환경에서는 관리자 로그인 화면이 보여야 하므로, 기존 ‘로그인 화면 노출=오류’ 기준을 제거하고 로그인 화면 노출·관리패널 비노출을 정상 초기상태로 검증.
