@@ -68,9 +68,9 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/osr-reports/lighthouse"
           export CHROME_PATH="$(node -e "console.log(require('$RUNNER_TEMP/osr-audit/node_modules/playwright').chromium.executablePath())")"
-          "$RUNNER_TEMP/osr-audit/node_modules/.bin/lhci" collect --url=http://127.0.0.1:8765/ --url=http://127.0.0.1:8765/library/ --url=http://127.0.0.1:8765/contact/ --numberOfRuns=1 --settings.chromeFlags="--no-sandbox"
+          "$RUNNER_TEMP/osr-audit/node_modules/.bin/lhci" collect --url=http://127.0.0.1:8765/ --url=http://127.0.0.1:8765/library/ --url=http://127.0.0.1:8765/contact/ --numberOfRuns=3 --settings.chromeFlags="--no-sandbox"
           "$RUNNER_TEMP/osr-audit/node_modules/.bin/lhci" upload --target=filesystem --outputDir="$RUNNER_TEMP/osr-reports/lighthouse"
-          node -e 'const fs=require("fs");for(const f of fs.readdirSync(".lighthouseci").filter(x=>x.startsWith("lhr-")&&x.endsWith(".json"))){const r=JSON.parse(fs.readFileSync(".lighthouseci/"+f));console.log(JSON.stringify({url:r.finalUrl,scores:Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,v.score])),lcp:r.audits["largest-contentful-paint"]?.numericValue,cls:r.audits["cumulative-layout-shift"]?.numericValue}));}'
+          node -e 'const fs=require("fs");for(const f of fs.readdirSync(".lighthouseci").filter(x=>x.startsWith("lhr-")&&x.endsWith(".json"))){const r=JSON.parse(fs.readFileSync(".lighthouseci/"+f));console.log(JSON.stringify({url:r.finalUrl,scores:Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,v.score])),lcp:r.audits["largest-contentful-paint"]?.numericValue,lcpElement:r.audits["largest-contentful-paint-element"]?.details?.items?.[0]?.node?.selector,lcpBreakdown:r.audits["lcp-breakdown-insight"]?.details?.items,renderBlocking:r.audits["render-blocking-resources"]?.details?.items?.map(x=>({url:x.url,wastedMs:x.wastedMs})),cls:r.audits["cumulative-layout-shift"]?.numericValue}));}'
       - uses: actions/upload-artifact@v6
         if: always()
         with:
