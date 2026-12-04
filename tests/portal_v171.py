@@ -38,6 +38,11 @@ with sync_playwright() as pw:
                 if p.locator('h1').count()!=1: errors.append(f'{route} {width}: missing/duplicate h1')
                 if p.evaluate('document.documentElement.scrollWidth>innerWidth+2'): errors.append(f'{route} {width}: horizontal overflow')
                 if js_errors: errors.append(f'{route} {width}: {js_errors}')
+                if p.locator('#osr-site-menu').count() and p.locator('#osr-site-menu > a[href="/partners/"]').count()!=1: errors.append(f'{route} {width}: network navigation missing or duplicated')
+                if route=='/partners/':
+                    for section in ('institutions','people','activities','join'):
+                        if p.locator('#'+section).count()!=1: errors.append(f'{route} {width}: missing network section {section}')
+                    if p.locator('.network-institution').count()!=13: errors.append(f'{route} {width}: network institution count incorrect')
                 if route in ('/','/about/','/greeting/','/roadmap/','/fields/','/fields/outdoor/','/fields/education/','/safety/','/members/nodeul-kim/'):
                     imgs=p.locator('main img[src^="/assets/photos/"]')
                     if imgs.count()==0: errors.append(f'{route} {width}: missing integrated photos')
