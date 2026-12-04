@@ -8,17 +8,18 @@ threading.Thread(target=server.serve_forever,daemon=True).start()
 base=f"http://127.0.0.1:{server.server_port}"
 with sync_playwright() as p:
     browser=p.chromium.launch()
-    for scenario in ("logout_failure","unauthorized","expiry","idle","warning","purge_history","editor_no_purge","analytics","contact"):
+    for scenario in ("logout_failure","unauthorized","expiry","idle","warning","purge_history","editor_no_purge","analytics","contact","invalid_credentials","no_admin_role","invalid_session"):
         page=browser.new_page()
         state={"reject":False}
         def mock(route):
             url=route.request.url
             if "/auth/v1/token?" in url:
-                data={"access_token":"mock-only","expires_in":3600,"user":{"id":"00000000-0000-4000-8000-000000000001"}}
+                if scenario=="invalid_credentials": return route.fulfill(status=400,body="mock rejected")
+                data={"access_token":"mock-only","expires_in":0 if scenario=="invalid_session" else 3600,"user":{"id":"00000000-0000-4000-8000-000000000001"}}
             elif "/auth/v1/logout" in url:
                 return route.fulfill(status=503,body="mock unavailable")
             elif "/rest/v1/osr_admins" in url:
-                data=[{"role":"editor" if scenario=="editor_no_purge" else "owner"}]
+                data=[] if scenario=="no_admin_role" else [{"role":"editor" if scenario=="editor_no_purge" else "owner"}]
             elif "/rest/v1/osr_purge_log" in url:
                 data=[{"run_at":"2026-12-04T00:00:00Z","purged_count":3}]
             elif "/rest/v1/osr_daily_views" in url:
@@ -37,6 +38,15 @@ with sync_playwright() as p:
         page.locator("#cms-login input[name=email]").fill("mock@example.invalid")
         page.locator("#cms-login input[name=password]").fill("mock-only")
         page.locator("#cms-login").evaluate("(f)=>f.requestSubmit()")
+        if scenario in ("invalid_credentials","no_admin_role","invalid_session"):
+            page.get_by_text("로그인 또는 권한 확인 실패. 승인된 계정을 확인하세요.",exact=True).wait_for()
+            assert page.locator("#cms-admin").is_hidden()
+            assert page.locator("#cms-admin").inner_html()==""
+            assert page.locator("#cms-login input[name=password]").input_value()==""
+            assert page.evaluate("OSRCMS.sessionExpiresAt()")==0
+            print("PASS",scenario)
+            page.close()
+            continue
         page.locator("#cms-admin").wait_for(state="visible")
         page.get_by_role("button",name="로그아웃",exact=True).wait_for()
         if scenario in ("purge_history","editor_no_purge"):
