@@ -1,0 +1,21 @@
+/* OSR field photo presentation — preserve aspect ratio and existing design. */
+.osr-photo{margin:0;min-width:0;overflow:hidden;border-radius:14px;background:#fff;color:#253b30;border:1px solid #d9e2d8}
+.osr-photo img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain}
+.osr-photo figcaption{padding:10px 14px;font-size:.86rem;line-height:1.55;overflow-wrap:anywhere}
+.osr-photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px;align-items:start;margin:20px 0}
+.osr-photo-grid .osr-photo img{aspect-ratio:4/3;object-fit:contain;background:#edf1ec}
+.osr-photo-hero{margin:0;overflow:hidden;border:1px solid #74927a;border-radius:22px;background:#173d2a}
+.osr-photo-hero img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.osr-photo-hero figcaption{padding:9px 12px;color:#e6eee4;font-size:.8rem;line-height:1.4}
+.osr-photo-note{font-size:.9rem;color:#4c6154;line-height:1.65;margin:12px 0}
+.osr-photo-feature{margin:20px 0 28px}
+.osr-photo-feature>.osr-photo{max-width:860px}
+.osr-photo-feature>.osr-photo img{max-height:420px}
+.osr-photo-archive section[id]{scroll-margin-top:110px;margin:28px 0}
+.osr-photo-archive nav{display:flex;flex-wrap:wrap;gap:8px}
+.osr-photo-archive nav a{display:inline-flex;align-items:center;padding:10px 14px;min-height:44px;border:1px solid #ccd9ce;border-radius:8px;background:#fff;color:#126037}
+.osr-photo-archive h2{color:#126037}
+.osr-photo-archive .osr-photo figcaption small{display:block;color:#52645b;margin-top:4px}
+.osr-climb-art.osr-field-photo{background:transparent;min-width:0}
+.osr-climb-art.osr-field-photo .osr-photo img{max-height:360px}
+@media(max-width:480px){.osr-photo-grid{gap:12px}.osr-photo-hero{border-radius:14px}}
