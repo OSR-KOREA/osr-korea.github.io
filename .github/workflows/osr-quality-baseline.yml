@@ -60,7 +60,7 @@ jobs:
             fs.writeFileSync(path.join(process.env.RUNNER_TEMP,'osr-reports','axe.json'),JSON.stringify(results,null,2));
             console.log('Audited',results.length,'page/viewport combinations; violations:',results.reduce((n,r)=>n+r.violations.length,0));
             for (const r of results) for (const v of r.violations) console.log(JSON.stringify({route:r.route,width:r.width,...v}));
-            if(results.some(r=>r.overflow)) process.exitCode=1;
+            if(results.some(r=>r.overflow || r.violations.length)) process.exitCode=1;
           })().catch(e=>{console.error(e);process.exitCode=1;});
           JS
       - name: Lighthouse CI baseline
