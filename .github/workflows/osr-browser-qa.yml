@@ -12,6 +12,9 @@ on:
       - 'site*.js'
       - 'events/**'
       - 'notices/**'
+      - 'cms/**'
+      - 'portal/**'
+      - 'tools/qa-auth.py'
       - 'site-menu.json'
       - 'sitemap.xml'
 permissions:
@@ -31,3 +34,5 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Check sitemap pages and 404 at five screen widths
         run: python tools/qa-browser.py
+      - name: Verify admin authentication failure scenarios
+        run: python tools/qa-auth.py
