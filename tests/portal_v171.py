@@ -39,6 +39,12 @@ with sync_playwright() as pw:
                 if p.evaluate('document.documentElement.scrollWidth>innerWidth+2'): errors.append(f'{route} {width}: horizontal overflow')
                 if js_errors: errors.append(f'{route} {width}: {js_errors}')
                 if p.locator('#osr-site-menu').count() and p.locator('#osr-site-menu > a[href="/partners/"]').count()!=1: errors.append(f'{route} {width}: network navigation missing or duplicated')
+                if route=='/members/':
+                    if p.locator('.member-role').filter(has_text='강사').count(): errors.append(f'{route} {width}: legacy instructor role label')
+                if route in ('/members/jo/','/members/gwon/'):
+                    for section in ('expertise','career','education','qualifications','activities'):
+                        if p.locator('#'+section).count()!=1: errors.append(f'{route} {width}: missing profile section {section}')
+                    if p.locator('.expert-intro strong').count()!=1 or '전문위원' not in p.locator('.expert-intro strong').inner_text(): errors.append(f'{route} {width}: expert role missing')
                 if route=='/partners/':
                     for section in ('institutions','people','activities','join'):
                         if p.locator('#'+section).count()!=1: errors.append(f'{route} {width}: missing network section {section}')
