@@ -8,7 +8,7 @@ threading.Thread(target=server.serve_forever,daemon=True).start()
 base=f"http://127.0.0.1:{server.server_port}"
 with sync_playwright() as p:
     browser=p.chromium.launch()
-    for scenario in ("logout_failure","unauthorized","expiry","idle","warning","purge_history","editor_no_purge"):
+    for scenario in ("logout_failure","unauthorized","expiry","idle","warning","purge_history","editor_no_purge","analytics","contact"):
         page=browser.new_page()
         state={"reject":False}
         def mock(route):
@@ -21,6 +21,10 @@ with sync_playwright() as p:
                 data=[{"role":"editor" if scenario=="editor_no_purge" else "owner"}]
             elif "/rest/v1/osr_purge_log" in url:
                 data=[{"run_at":"2026-12-04T00:00:00Z","purged_count":3}]
+            elif "/rest/v1/osr_daily_views" in url:
+                data=[{"day":"2026-12-04","path":"/","views":12}]
+            elif "/rest/v1/osr_inquiries" in url:
+                data=[{"id":"mock","receipt":"TEST-001","status":"new","title":"Mock inquiry","created_at":"2020-01-01T00:00:00Z"}]
             elif "/rest/v1/osr_posts" in url:
                 data=[]
             elif "/rest/v1/osr_audit" in url and state["reject"]:
