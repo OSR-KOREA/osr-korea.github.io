@@ -106,3 +106,200 @@ html{scroll-padding-top:145px}body{min-height:100vh;display:flex;flex-direction:
 .osr-crumb{background:var(--green-mist)}
 .archive-entry{background:linear-gradient(135deg,#fff,var(--green-mist))}
 .fineprint{border-top-color:#486b58;color:#c8d9cd}
+
+
+/* OSR V1.8 — editorial visual system
+   Principle: field evidence over decoration, editorial hierarchy over repeated cards. */
+:root{
+  --surface:#ffffff;
+  --surface-alt:#f3f6f1;
+  --surface-warm:#faf8f1;
+  --orange-soft:#fff0df;
+  --rule:#d8e0d7;
+  --radius-sm:6px;
+  --radius-md:10px;
+  --radius-lg:16px;
+  --shadow-soft:0 12px 34px rgba(24,58,45,.07);
+}
+body{background:#f7f7f3}
+::selection{background:var(--green-soft);color:var(--deep)}
+h1,h2,h3{text-wrap:balance}
+p{word-break:keep-all}
+.eyebrow{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.115em}
+.button{border-radius:var(--radius-sm);box-shadow:none;transition:transform .18s ease,background-color .18s ease,border-color .18s ease}
+.button:hover{filter:none;transform:translateY(-1px)}
+.section-title{align-items:flex-start;border-top:1px solid var(--forest);padding-top:16px;margin-bottom:34px}
+.section-title>div{max-width:720px}
+.section-title p{padding-top:2px;font-size:14px;line-height:1.7}
+.osr-page-title{font-size:clamp(34px,5vw,58px);letter-spacing:-.055em}
+
+/* Header: calm, editorial, fewer UI-box signals */
+.osr-site-header{box-shadow:none;border-bottom:1px solid var(--rule)}
+.osr-site-menu a{border-radius:0;padding-inline:10px}
+.osr-site-menu a:hover,.osr-site-menu a[aria-current="page"]{background:transparent;border-bottom-color:var(--orange)}
+.osr-site-menu .osr-recare{border-radius:var(--radius-sm);background:var(--forest)}
+.osr-menu-toggle{border-radius:var(--radius-sm);background:var(--surface)}
+
+/* Home hero: photographic field note rather than startup landing page */
+#main>.hero{border-bottom:0}
+#main>.hero .hero-copy{border-left:2px solid var(--orange);padding-left:clamp(18px,3vw,32px)}
+#main>.hero .hero-copy h1{letter-spacing:-.06em;line-height:1.08;max-width:760px}
+#main>.hero .hero-copy p{max-width:590px;line-height:1.78}
+#main>.hero .actions{margin-top:4px}
+.strip{background:var(--surface);border-bottom:1px solid var(--rule)}
+.strip .wrap{padding-block:0}
+.strip .item{position:relative;padding-block:20px}
+.strip .item strong{font-size:15px;letter-spacing:-.01em}
+.strip .item small{font-size:12px}
+.strip .item::before{content:"";position:absolute;left:24px;bottom:0;width:34px;height:2px;background:var(--green-soft)}
+.strip .item:first-child::before{left:0}
+
+/* Home navigation: asymmetric editorial index instead of equal cards */
+.home-menu{padding:64px 0 72px}
+.home-menu-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:0 28px}
+#main .home-menu-card{border:0;border-top:1px solid var(--rule);border-radius:0;box-shadow:none;background:transparent;min-height:132px;padding:22px 4px 22px 0;align-items:flex-start;transition:border-color .18s ease,transform .18s ease}
+#main .home-menu-card:hover{background:transparent;border-color:var(--orange);transform:translateY(-2px)}
+#main .home-menu-card:nth-child(1){grid-column:span 5}
+#main .home-menu-card:nth-child(2){grid-column:span 7}
+#main .home-menu-card:nth-child(3){grid-column:span 4}
+#main .home-menu-card:nth-child(4){grid-column:span 4}
+#main .home-menu-card:nth-child(5){grid-column:span 4}
+#main .home-menu-card:nth-child(6){grid-column:span 7}
+#main .home-menu-card:nth-child(7){grid-column:span 5}
+#main .home-menu-card:nth-child(n+8){grid-column:span 6}
+#main .home-menu-card .menu-glyph{width:40px;height:40px;border:1px solid #c9d8cc;border-radius:50%;background:transparent;color:var(--forest)}
+#main .home-menu-card strong{font-size:18px;letter-spacing:-.025em;color:var(--deep)}
+#main .home-menu-card small{max-width:280px;font-size:12px;line-height:1.65}
+#main .home-menu-card .arr{color:var(--orange);font-size:18px}
+
+/* Research fields: deliberate 7/5 editorial rhythm */
+#main .field-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:0 30px}
+#main .field{grid-column:span 5;border:0;border-top:2px solid var(--green-soft);border-radius:0;background:transparent;padding:26px 12px 30px 0;min-height:230px;transition:border-color .18s ease}
+#main .field:nth-child(4n+1),#main .field:nth-child(4n){grid-column:span 7}
+#main .field:hover{border-top-color:var(--orange)}
+#main .field svg{width:42px;height:42px}
+#main .field h3{font-size:clamp(21px,2.2vw,28px)}
+#main .field .topics{border-top:0;padding-top:8px;color:var(--forest)}
+.fields{background:#fbfcf9;border-block:1px solid var(--rule)}
+
+/* Featured project: flatter, more publication-like */
+.project{background:linear-gradient(180deg,var(--green-mist),#f7f7f3)}
+.project-card{border:1px solid var(--rule);border-radius:var(--radius-md);box-shadow:var(--shadow-soft)}
+.project-copy{padding:clamp(28px,4vw,48px)}
+.project-visual{background:linear-gradient(145deg,var(--deep),var(--green))}
+.preview{border-radius:var(--radius-sm);box-shadow:0 20px 44px rgba(15,42,31,.20)}
+.home-feature-card{border-radius:var(--radius-md);box-shadow:none}
+
+/* Inner pages: consistent editorial heading treatment */
+.inner-page>.osr-crumb+.wrap,.inner-page>section>.wrap{min-width:0}
+#main.inner-page>section>.wrap>.section-title:first-child,
+#main .cms-section>.eyebrow:first-child,
+#main .portal-page>.eyebrow:first-child{position:relative}
+#main .cms-section>h1,#main .portal-page>h1{font-size:clamp(34px,5vw,58px);margin:8px 0 14px;letter-spacing:-.055em}
+#main .cms-section>p,#main .portal-page>.portal-intro{max-width:720px;color:var(--muted);line-height:1.8}
+
+/* Forms/search are tools, not cards */
+#main .cms-filter,#main .portal-filter,#main .filters{
+  border:0;border-top:1px solid var(--forest);border-bottom:1px solid var(--rule);
+  border-radius:0;background:transparent;box-shadow:none;padding:18px 0;margin:28px 0;
+}
+#main .cms-filter input,#main .cms-filter select,#main .portal-filter input,#main .portal-filter select,
+#main .filters input,#main .filters select{border-radius:var(--radius-sm);background:#fff}
+#main .cms-filter button,#main .portal-filter button,#main .filters button{border-radius:var(--radius-sm)}
+
+/* Archive / portal content: lines and spacing replace box repetition */
+#main .portal-grid,#main .osr-info-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 28px}
+#main .portal-grid>.portal-card{grid-column:span 6}
+#main .osr-info-grid>.osr-info-card{grid-column:span 6}
+#main .portal-card,#main .osr-info-card{
+  border:0;border-top:1px solid var(--rule);border-radius:0;background:transparent;box-shadow:none;
+  padding:24px 0 28px;min-height:0
+}
+#main .portal-card:nth-child(3n+1),#main .osr-info-card:nth-child(3n+1){border-top-color:var(--green-mid)}
+#main .portal-card h2,#main .osr-info-card h3{color:var(--deep);letter-spacing:-.03em}
+#main .portal-card .osr-small-thumb{border-radius:var(--radius-sm);margin-bottom:18px}
+
+/* Media/CMS: archive rhythm */
+#main .cms-grid{gap:0 24px}
+#main .cms-card{border-radius:var(--radius-md);box-shadow:none;border-color:var(--rule)}
+#main .osr-media-group{border-top:1px solid var(--forest);padding-top:18px}
+#main .osr-media-group h2{color:var(--deep);font-size:clamp(22px,3vw,30px)}
+#main .osr-media-pending{border-radius:var(--radius-md)}
+
+/* Publications: closer to a bibliography than product cards */
+#main .osr-publications-panel{border-radius:var(--radius-md);box-shadow:none}
+#main .osr-publications-panel .osr-pub-list{gap:0 24px}
+#main .osr-publications-panel .osr-pub-item{
+  border:0;border-top:1px solid var(--rule);border-radius:0;background:transparent;padding:20px 0
+}
+#main .osr-publications-panel .osr-pub-item:last-child{border-bottom:1px solid var(--rule)}
+#main .osr-pub-year{border-radius:var(--radius-sm)}
+#main .osr-cover-image{border-radius:2px;box-shadow:0 8px 20px rgba(24,58,45,.08)}
+
+/* Members: leadership hierarchy, not five identical cards */
+#main .member-grid.integrated{grid-template-columns:repeat(12,minmax(0,1fr));gap:0 26px}
+#main .member-grid.integrated .member-card{
+  grid-column:span 4;border:0;border-top:1px solid var(--rule);border-radius:0;background:transparent;
+  box-shadow:none;padding:24px 0 28px;min-height:190px;align-items:flex-start
+}
+#main .member-grid.integrated .member-card:nth-child(1){grid-column:span 5;border-top:2px solid var(--green-mid)}
+#main .member-grid.integrated .member-card:nth-child(2){grid-column:span 7;border-top:2px solid var(--orange)}
+#main .member-grid.integrated .member-card:nth-child(n+3){border-top-color:#bccbc0}
+#main .member-card .member-name{font-size:clamp(22px,2.4vw,29px)}
+#main .member-card .profile-link{text-decoration:none;border-bottom:1px solid currentColor}
+
+/* Profile pages: documentary rather than promotional */
+#main .profile-intro{
+  border-radius:var(--radius-md);background:linear-gradient(120deg,var(--deep),var(--forest));
+  border-left:5px solid var(--orange);box-shadow:none
+}
+#main .profile-metric{border:0;border-top:2px solid var(--green-soft);border-radius:0;padding:18px 0;background:transparent}
+#main .bio-grid{gap:0 26px}
+#main .bio-group{border:0;border-top:1px solid var(--rule);border-radius:0;padding:22px 0;background:transparent}
+#main .bio-group h2{color:var(--deep)}
+#main .osr-profile-nav{border-block:1px solid var(--rule);padding:8px 0}
+#main .osr-profile-nav a{border:0;border-radius:0;background:transparent;padding-inline:10px}
+#main .osr-profile-nav a:hover{background:var(--green-mist)}
+#main .osr-key-quals article{border-radius:var(--radius-md);box-shadow:none}
+#main .osr-qual-groups .bio-group::before{display:none}
+
+/* Partner/network pages: documentary timeline */
+#main .network-block{border-top:1px solid var(--forest);padding-top:26px}
+#main .network-project{border-radius:var(--radius-md);box-shadow:none}
+#main .network-areas{gap:0 24px}
+#main .network-areas>article{border:0;border-top:1px solid var(--rule);border-radius:0;background:transparent;padding:20px 0}
+#main .network-person{border-radius:var(--radius-md)}
+#main .network-join{border-radius:var(--radius-md);background:linear-gradient(135deg,var(--green-mist),#fff)}
+
+/* Contact / CTA: use green as anchor, not everywhere */
+.contact{border-top:1px solid rgba(255,255,255,.12);background:linear-gradient(120deg,var(--deep),var(--forest))}
+#main .osr-email-panel{border-radius:var(--radius-md);box-shadow:none}
+footer{border-top:3px solid var(--green-mid)}
+
+/* Details and accordions */
+#main details{scroll-margin-top:120px}
+#main summary{cursor:pointer}
+#main .osr-standard-note{border-radius:var(--radius-sm)}
+
+/* Tablet/mobile: preserve hierarchy without the asymmetry becoming awkward */
+@media(max-width:980px){
+  #main .home-menu-grid,#main .field-grid,#main .member-grid.integrated,#main .portal-grid,#main .osr-info-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+  #main .home-menu-card,#main .home-menu-card:nth-child(n),
+  #main .field,#main .field:nth-child(n),
+  #main .member-grid.integrated .member-card,#main .member-grid.integrated .member-card:nth-child(n),
+  #main .portal-grid>.portal-card,#main .osr-info-grid>.osr-info-card{grid-column:span 1}
+}
+@media(max-width:640px){
+  .section-title{padding-top:12px;margin-bottom:24px}
+  #main>.hero .hero-copy{padding-left:16px}
+  #main .home-menu-grid,#main .field-grid,#main .member-grid.integrated,#main .portal-grid,#main .osr-info-grid{grid-template-columns:minmax(0,1fr);gap:0}
+  #main .home-menu-card{min-height:0;padding:18px 0}
+  #main .field{min-height:0;padding:22px 0}
+  #main .member-grid.integrated .member-card{min-height:0}
+  #main .profile-intro{border-left-width:3px}
+  #main .cms-filter,#main .portal-filter,#main .filters{padding:14px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  .button,#main .home-menu-card{transition:none}
+  .button:hover,#main .home-menu-card:hover{transform:none}
+}
