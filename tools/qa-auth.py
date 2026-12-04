@@ -8,7 +8,7 @@ threading.Thread(target=server.serve_forever,daemon=True).start()
 base=f"http://127.0.0.1:{server.server_port}"
 with sync_playwright() as p:
     browser=p.chromium.launch()
-    for scenario in ("logout_failure","unauthorized","expiry","idle"):
+    for scenario in ("logout_failure","unauthorized","expiry","idle","warning"):
         page=browser.new_page()
         state={"reject":False}
         def mock(route):
@@ -38,6 +38,13 @@ with sync_playwright() as p:
         elif scenario=="unauthorized":
             state["reject"]=True
             page.get_by_role("button",name="변경이력 조회",exact=True).click()
+        elif scenario=="warning":
+            page.evaluate("()=>{const now=Date.now;Date.now=()=>now()+1740000}")
+            page.get_by_text("관리자 세션이 곧 종료됩니다. 작성 내용을 저장하세요.",exact=True).wait_for(state="visible")
+            assert page.locator("#cms-admin").is_visible()
+            print("PASS",scenario)
+            page.close()
+            continue
         else:
             page.evaluate("(ms)=>{const now=Date.now;Date.now=()=>now()+ms}", 3601000 if scenario=="expiry" else 1801000)
         page.locator("#cms-login").wait_for(state="visible")
