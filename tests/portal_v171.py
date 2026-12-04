@@ -42,7 +42,8 @@ with sync_playwright() as pw:
                 if route=='/partners/':
                     for section in ('institutions','people','activities','join'):
                         if p.locator('#'+section).count()!=1: errors.append(f'{route} {width}: missing network section {section}')
-                    if p.locator('.network-institution').count()!=13: errors.append(f'{route} {width}: network institution count incorrect')
+                    if p.locator('.network-core-card').count()!=3: errors.append(f'{route} {width}: core partner count incorrect')
+                    if p.locator('.network-history .network-institution').count()!=13: errors.append(f'{route} {width}: historical institution count incorrect')
                 if route in ('/','/about/','/greeting/','/roadmap/','/fields/','/fields/outdoor/','/fields/education/','/safety/','/members/nodeul-kim/'):
                     imgs=p.locator('main img[src^="/assets/photos/"]')
                     if imgs.count()==0: errors.append(f'{route} {width}: missing integrated photos')
