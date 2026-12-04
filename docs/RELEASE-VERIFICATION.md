@@ -22,3 +22,9 @@
 - [정기점검표](OPERATIONS-CHECKLIST.md)
 - [관리자 및 장애 대응](ADMIN-OPERATIONS.md)
 - [RECARE 운영 안전 기준](https://github.com/OSR-KOREA/RECARE/blob/main/docs/OPERATION-SAFETY.md)
+
+## 성능 정밀 측정 및 개선
+- Actions 47446496903: 각 페이지 3회, 총 9회. 홈 LCP 중앙값 3.305초, 자료실 1.805초, 문의 1.729초. 접근성 58개 조합 위반 0.
+- 홈 CSS 6개를 원래 순서대로 assets/home-bundle.css에 통합. 원본 유지, 홈에서만 적용.
+- tools/qa-home-css.py로 원본 일치 확인. 수정 시 --fix로 재생성하고 index.html 캐시 버전을 갱신한다.
+- 개선 후 LCP 및 화면 회귀시험 결과 확인 전 성능 향상 확정 금지.
