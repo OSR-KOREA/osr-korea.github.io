@@ -1,5 +1,12 @@
 # OSR 홈페이지 변경이력
 
+## 자동 품질검증 및 접근성 안정화 — 2026-12-05 (KST)
+- Dependabot 주간 GitHub Actions 의존성 관리 및 axe-core/Lighthouse CI 자동 측정 도입.
+- 사이트맵 29개 공개 페이지와 404를 대상으로 5종 화면 너비, 총 150개 브라우저 검사 조합 구성. 기존 확대 검사 성공 확인.
+- 공식 도메인 내부 링크 검사 및 DNS/TLS/HTTPS 리디렉션 검증 강화.
+- 프로젝트 및 연구자료실의 색상 대비 문제 9개 요소 수정. 메인 히어로 이미지 preload 추가. 수정 후 접근성 및 성능 재측정 필요.
+- 최초 로컬 Lighthouse 성능 점수: 메인 95, 자료실 99, 문의 100. 운영 도메인 실측과 구분.
+
 ## GitHub Actions 런타임 정상화 — 2026-12-05 (KST)
 - GitHub-hosted Ubuntu 24.04 워크플로의 Node 20 기반 Action 경고를 제거하기 위해 `actions/checkout@v6`, `actions/setup-python@v7`, `actions/setup-node@v7`로 갱신.
 - QA 스크린샷 업로드는 Node 24 기반 `actions/upload-artifact@v6`로 갱신.
