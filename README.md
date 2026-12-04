@@ -2,7 +2,7 @@
 
 한국아웃도어안전연구소 (Korean Outdoor Safety Research, OSR)의 공식 홈페이지 소스 저장소입니다.
 
-- 공식 홈페이지: https://osr-korea.github.io/
+- 공식 홈페이지: https://osr.co.kr/
 - RE:CARE 모의훈련 플랫폼: https://osr-korea.github.io/RECARE/
 - 공식 홈페이지 저장소: OSR-KOREA/osr-korea.github.io, 기본 브랜치 main.
 - RE:CARE는 OSR-KOREA/RECARE 별도 저장소에서 관리합니다.
@@ -37,3 +37,6 @@ GitHub Pages 정적 홈페이지. 기존 콘텐츠와 디자인, 공개 승인�
 
 ## V1.7.1
 [운영 개시 검증 및 남은 과제](docs/PORTAL-V1.7.1.md).
+
+## 검색엔진 등록
+[검색엔진 등록 기준](docs/SEO-REGISTRATION.md). 소유확인 및 실제 색인은 별도 확인.
