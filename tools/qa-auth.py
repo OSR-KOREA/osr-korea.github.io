@@ -1,5 +1,6 @@
 """Isolated browser auth regression: no real credentials or production writes."""
-import http.server, threading, json
+import http.server, threading, json, csv
+from pathlib import Path
 from playwright.sync_api import sync_playwright
 class Handler(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
@@ -23,7 +24,7 @@ with sync_playwright() as p:
             elif "/rest/v1/osr_purge_log" in url:
                 data=[{"run_at":"2026-12-04T00:00:00Z","purged_count":3}]
             elif "/rest/v1/osr_daily_views" in url:
-                data=[{"day":"2026-12-04","path":"/","views":12}]
+                data=[{"day":__import__("datetime").datetime.now(__import__("datetime").timezone(__import__("datetime").timedelta(hours=9))).date().isoformat(),"path":"/","views":12}]
             elif "/rest/v1/osr_inquiries" in url:
                 data=[{"id":"mock","receipt":"TEST-001","status":"new","title":"Mock inquiry","created_at":"2020-01-01T00:00:00Z"}]
             elif "/rest/v1/osr_posts" in url:
@@ -69,7 +70,13 @@ with sync_playwright() as p:
             page.get_by_role("button",name="이용통계",exact=True).click()
             page.get_by_text("기록된 조회수",exact=False).wait_for()
             assert page.locator("meter").count()>=7
-            assert page.get_by_role("button",name="일자별 CSV 다운로드").is_visible()
+            page.get_by_text("기록된 조회수 12회",exact=False).wait_for()
+            with page.expect_download() as download:
+                page.get_by_role("button",name="일자별 CSV 다운로드").click()
+            with Path(download.value.path()).open(encoding="utf-8-sig",newline="") as f:
+                records=list(csv.DictReader(f))
+            assert len(records)>=7 and sum(int(row["views"]) for row in records)==12
+            assert set(records[0])=={"date","views"}
             print("PASS",scenario)
             page.close()
             continue
