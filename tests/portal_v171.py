@@ -46,9 +46,10 @@ with sync_playwright() as pw:
                     root_colors=p.evaluate("()=>{const s=getComputedStyle(document.documentElement);return [s.getPropertyValue('--deep').trim(),s.getPropertyValue('--forest').trim(),s.getPropertyValue('--green').trim(),s.getPropertyValue('--green-soft').trim()]}")
                     if len(set(root_colors))!=4: errors.append(f'{route} {width}: global green hierarchy missing')
                     if width==1440:
-                        first_span=p.locator('.home-menu-card').first.evaluate("el=>getComputedStyle(el).gridColumnEnd")
-                        second_span=p.locator('.home-menu-card').nth(1).evaluate("el=>getComputedStyle(el).gridColumnEnd")
-                        if first_span==second_span: errors.append(f'{route} {width}: V1.8 editorial menu rhythm missing')
+                        first_box=p.locator('.home-menu-card').first.bounding_box()
+                        second_box=p.locator('.home-menu-card').nth(1).bounding_box()
+                        if not first_box or not second_box or second_box['width'] <= first_box['width'] + 20:
+                            errors.append(f'{route} {width}: V1.8 editorial menu rhythm missing')
                         if p.locator('.home-menu-card').first.evaluate("el=>getComputedStyle(el).borderRadius")!='0px': errors.append(f'{route} {width}: repeated card styling still active')
                 if route=='/about/':
                     about_text=p.locator('main').inner_text()
@@ -84,13 +85,18 @@ with sync_playwright() as pw:
                             if im.get_attribute('alt') is None: errors.append(f'{route}: missing image alt attribute')
                         except Exception as exc: errors.append(f'{route} {width}: image load {im.get_attribute("src")} {exc}')
                 if route=='/contact/':
-                    if p.locator('#contact-form').is_visible() or not p.locator('#contact-fields').is_disabled(): errors.append('contact not fail-closed')
+                    contact_form=p.locator('#contact-form')
+                    contact_fields=p.locator('#contact-fields')
+                    if contact_form.is_visible() or contact_form.get_attribute('hidden') is None or contact_fields.get_attribute('disabled') is None:
+                        errors.append('contact not fail-closed')
                     if not p.locator('#contact-email').get_attribute('href').startswith('mailto:'): errors.append('optional default email link missing')
                     if p.locator('#contact-naver').get_attribute('href')!='https://mail.naver.com/': errors.append('Naver mail link missing')
                     if not p.locator('#contact-gmail').get_attribute('href').startswith('https://mail.google.com/mail/?'): errors.append('Gmail link missing')
                     if not p.locator('#contact-address').get_attribute('value') or not p.locator('#copy-email').is_visible(): errors.append('copy address control missing')
                 if p.locator('.osr-footer-info').count() and p.locator('.osr-footer-info a.osr-contact-email').count()!=1: errors.append(f'{route} {width}: footer email missing or duplicated')
-                if route=='/admin/' and p.locator('#cms-login').is_visible(): errors.append('admin not fail-closed')
+                if route=='/admin/':
+                    if not p.locator('#cms-login').is_visible() or p.locator('#cms-admin').is_visible():
+                        errors.append('admin initial login state incorrect')
                 if route=='/search/':
                     p.locator('[name=q]').fill('재난'); p.locator('#portal-search button').click()
                     p.wait_for_function("document.querySelectorAll('#portal-search-results article').length>0")
