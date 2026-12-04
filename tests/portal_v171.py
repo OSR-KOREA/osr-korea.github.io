@@ -25,7 +25,7 @@ for p in pages:
 for p in [*ROOT.glob('portal/*.js'),*ROOT.glob('cms/*.js'),*ROOT.glob('supabase/functions/*/index.js'),ROOT/'site-nav.js']:
     result=subprocess.run(['node','--check',str(p)],capture_output=True,text=True)
     if result.returncode: errors.append(str(p)+': '+result.stderr)
-routes=['/','/events/','/media/','/notices/','/contact/','/admin/','/library/','/members/','/fields/','/sitemap/','/safety/','/partners/','/faq/','/privacy/','/search/','/post/','/members/sim/','/members/jeong/','/members/jo/','/members/gwon/','/fields/outdoor/','/fields/education/','/fields/disaster/','/fields/digital/']
+routes=['/','/events/','/media/','/notices/','/contact/','/admin/','/library/','/members/','/fields/','/sitemap/','/safety/','/partners/','/faq/','/privacy/','/search/','/post/','/members/sim/','/members/jeong/','/members/jo/','/members/gwon/','/fields/outdoor/','/fields/education/','/fields/disaster/','/fields/digital/','/photos/']
 with sync_playwright() as pw:
     browser=pw.chromium.launch()
     for width in (320,768,1440):
@@ -38,6 +38,15 @@ with sync_playwright() as pw:
                 if p.locator('h1').count()!=1: errors.append(f'{route} {width}: missing/duplicate h1')
                 if p.evaluate('document.documentElement.scrollWidth>innerWidth+2'): errors.append(f'{route} {width}: horizontal overflow')
                 if js_errors: errors.append(f'{route} {width}: {js_errors}')
+                if route=='/photos/':
+                    imgs=p.locator('main img[src^="/assets/photos/"]')
+                    if imgs.count()!=10: errors.append(f'{route} {width}: unexpected photo count {imgs.count()}')
+                    for im in imgs.all():
+                        im.scroll_into_view_if_needed()
+                        try:
+                            p.wait_for_function("(src)=>Array.from(document.images).some(i=>i.getAttribute('src')===src&&i.complete&&i.naturalWidth>0)",arg=im.get_attribute('src'),timeout=10000)
+                            if not im.get_attribute('alt'): errors.append(f'{route}: missing image alt')
+                        except Exception as exc: errors.append(f'{route} {width}: image load {im.get_attribute("src")} {exc}')
                 if route=='/contact/' and (p.locator('#contact-form').is_visible() or not p.locator('#contact-fields').is_disabled()): errors.append('contact not fail-closed')
                 if route=='/admin/' and p.locator('#cms-login').is_visible(): errors.append('admin not fail-closed')
                 if route=='/search/':
