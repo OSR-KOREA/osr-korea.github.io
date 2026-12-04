@@ -16,6 +16,7 @@ on:
       - 'portal/**'
       - 'tools/qa-auth.py'
       - 'tools/qa-search.py'
+      - 'tools/qa-release.py'
       - 'site-menu.json'
       - 'sitemap.xml'
 permissions:
@@ -29,6 +30,8 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+      - name: Audit release labels
+        run: python tools/qa-release.py
       - name: Install Chromium test dependencies
         run: |
           python -m pip install playwright==1.51.0
