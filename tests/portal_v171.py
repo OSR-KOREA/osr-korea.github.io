@@ -42,7 +42,7 @@ with sync_playwright() as pw:
                 if route=='/partners/':
                     for section in ('institutions','people','activities','join'):
                         if p.locator('#'+section).count()!=1: errors.append(f'{route} {width}: missing network section {section}')
-                    if p.locator('.network-core-card h3').all_text_contents()!=['라이프라인 코리아','더프라미스','터치포굿','원피크','플레이아웃사이드교육협동조합']: errors.append(f'{route} {width}: core partner order or count incorrect')
+                    if p.locator('.network-core-card h3').all_text_contents()!=['라이프라인 코리아','더프라미스','터치포굿','원피크','플레이아웃사이드교육협동조합','홀릭스터디카페 구로점']: errors.append(f'{route} {width}: core partner order or count incorrect')
                     if p.locator('.network-history .network-institution').count()!=13: errors.append(f'{route} {width}: historical institution count incorrect')
                 if route in ('/','/about/','/greeting/','/roadmap/','/fields/','/fields/outdoor/','/fields/education/','/safety/','/members/nodeul-kim/'):
                     imgs=p.locator('main img[src^="/assets/photos/"]')

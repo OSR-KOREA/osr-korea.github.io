@@ -20,3 +20,6 @@
 .network-history>p{font-size:14px;line-height:1.65}
 @media(max-width:900px){.network-core-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.network-core-grid{grid-template-columns:minmax(0,1fr)}.network-core-top{min-height:84px}.network-core-body{padding:16px}}
+
+/* Six primary partners: retain balanced 3×2, 2×3 and mobile 1-column layouts. */
+.network-core-card h3{overflow-wrap:anywhere}
