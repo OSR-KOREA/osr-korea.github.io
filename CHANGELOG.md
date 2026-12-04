@@ -1,5 +1,10 @@
 # OSR 홈페이지 변경이력
 
+## GitHub Actions 런타임 정상화 — 2026-12-05 (KST)
+- GitHub-hosted Ubuntu 24.04 워크플로의 Node 20 기반 Action 경고를 제거하기 위해 `actions/checkout@v6`, `actions/setup-python@v7`, `actions/setup-node@v7`로 갱신.
+- QA 스크린샷 업로드는 Node 24 기반 `actions/upload-artifact@v6`로 갱신.
+- 포털 검증 워크플로 표시명을 현재 사이트 버전에 맞춰 `OSR V1.8 portal verification`으로 정리.
+
 ## Supabase RLS 성능·중복정책 정상화 — 2026-12-05 (KST)
 - Supabase Advisor의 `auth_rls_initplan` 경고 4건을 해소하도록 `auth.uid()` 및 관리자 역할 함수를 initPlan 방식으로 정규화.
 - `osr_posts`의 authenticated SELECT 중복 permissive 정책을 역할별 단일 정책으로 통합하면서 익명 공개·관리자 전체 열람 의미는 유지.
