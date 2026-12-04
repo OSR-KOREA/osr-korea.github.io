@@ -1,4 +1,16 @@
-# OSR 업무 인수인계 MASTER — V1.5.2
+# OSR 업무 인수인계 MASTER — V1.8.0
+
+## 최신 인수인계 기준 (2026-12-05 KST)
+- 공식 주소 https://osr.co.kr/; OSR main 8044641 이후 검증 문서 갱신. RECARE main ef4af79, 모의훈련 전용.
+- CSS 통합 후 Actions 47447011039 성공, 버전 불일치 0, 관리자 9/9 및 검색 6/6 통과. 도메인 Actions 47447042517 성공.
+- 최신 성능 및 운영 승인 상태는 [통합 검증 기록](RELEASE-VERIFICATION.md)을 우선한다.
+- CSS 원본 변경 시 `python tools/qa-home-css.py --fix` 및 홈페이지 캐시 버전 갱신.
+- [관리자 운영](ADMIN-OPERATIONS.md), [정기점검](OPERATIONS-CHECKLIST.md), [RECARE 안전기준](https://github.com/OSR-KOREA/RECARE/blob/main/docs/OPERATION-SAFETY.md).
+- 잔여: CSS 통합 후 성능 측정, MFA 등록/로그인, 유출 비밀번호 설정, 파기 정책 승인, 실제 이메일 수신, 수동 접근성, RECARE 실서비스 보안. 기존 기록은 이력으로 보존한다.
+
+---
+
+## V1.5.2 이전 인수인계 이력
 
 ## 기준 및 현황
 - 목표: 기존 홈페이지 콘텐츠, 로고, 색상, RE:CARE 플랫폼을 보존하면서 V1.5.2 최종 안정화.
