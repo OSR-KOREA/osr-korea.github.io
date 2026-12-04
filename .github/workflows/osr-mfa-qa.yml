@@ -2,16 +2,16 @@ name: OSR isolated MFA QA
 on:
   push:
     branches: [main]
-    paths: ['tools/*mfa*.mjs', '.github/workflows/osr-mfa-qa.yml']
+    paths: ['tools/*mfa*.mjs', 'tools/qa-mfa-panel.py', '.github/workflows/osr-mfa-qa.yml']
   pull_request:
-    paths: ['tools/*mfa*.mjs', '.github/workflows/osr-mfa-qa.yml']
+    paths: ['tools/*mfa*.mjs', 'tools/qa-mfa-panel.py', '.github/workflows/osr-mfa-qa.yml']
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v6
         with:
@@ -20,3 +20,9 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tools/qa-mfa.mjs
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python tools/qa-mfa-panel.py
