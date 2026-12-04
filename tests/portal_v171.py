@@ -50,6 +50,10 @@ with sync_playwright() as pw:
                         second_span=p.locator('.home-menu-card').nth(1).evaluate("el=>getComputedStyle(el).gridColumnEnd")
                         if first_span==second_span: errors.append(f'{route} {width}: V1.8 editorial menu rhythm missing')
                         if p.locator('.home-menu-card').first.evaluate("el=>getComputedStyle(el).borderRadius")!='0px': errors.append(f'{route} {width}: repeated card styling still active')
+                if route=='/about/':
+                    about_text=p.locator('main').inner_text()
+                    if 'GitHub' in about_text or '개발 공간' in about_text: errors.append(f'{route} {width}: public GitHub branding exposed')
+                    if p.locator('main a[href*="github.com/OSR-KOREA"]').count(): errors.append(f'{route} {width}: public GitHub organization link exposed')
                 if route=='/members/nodeul-kim/':
                     for section in ('expertise','mountaineering','career','qualifications','publications','honors'):
                         if p.locator('#'+section).count()!=1: errors.append(f'{route} {width}: missing director section {section}')
