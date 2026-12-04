@@ -43,6 +43,8 @@ with sync_playwright() as pw:
                     for section in ('expertise','mountaineering','career','qualifications','publications','honors'):
                         if p.locator('#'+section).count()!=1: errors.append(f'{route} {width}: missing director section {section}')
                     if p.locator('.osr-key-quals article').count()!=9: errors.append(f'{route} {width}: key qualification count incorrect')
+                    if p.locator('.osr-key-quals .qual-icon svg').count()!=9: errors.append(f'{route} {width}: qualification pictogram count incorrect')
+                    if p.locator('.osr-key-quals article[class^="q-"]').count()!=9: errors.append(f'{route} {width}: qualification accent class missing')
                     if '소사청소년센터' in p.locator('main').inner_text(): errors.append(f'{route} {width}: current workplace exposed')
                 if route=='/members/':
                     if p.locator('.member-role').filter(has_text='강사').count(): errors.append(f'{route} {width}: legacy instructor role label')
