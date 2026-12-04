@@ -4,6 +4,9 @@ on:
   pull_request:
   push:
     branches: [main]
+concurrency:
+  group: osr-quality-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -56,6 +59,7 @@ jobs:
             } finally { await browser.close(); }
             fs.writeFileSync(path.join(process.env.RUNNER_TEMP,'osr-reports','axe.json'),JSON.stringify(results,null,2));
             console.log('Audited',results.length,'page/viewport combinations; violations:',results.reduce((n,r)=>n+r.violations.length,0));
+            for (const r of results) for (const v of r.violations) console.log(JSON.stringify({route:r.route,width:r.width,...v}));
             if(results.some(r=>r.overflow)) process.exitCode=1;
           })().catch(e=>{console.error(e);process.exitCode=1;});
           JS
@@ -66,6 +70,7 @@ jobs:
           export CHROME_PATH="$(node -e "console.log(require('$RUNNER_TEMP/osr-audit/node_modules/playwright').chromium.executablePath())")"
           "$RUNNER_TEMP/osr-audit/node_modules/.bin/lhci" collect --url=http://127.0.0.1:8765/ --url=http://127.0.0.1:8765/library/ --url=http://127.0.0.1:8765/contact/ --numberOfRuns=1 --settings.chromeFlags="--no-sandbox"
           "$RUNNER_TEMP/osr-audit/node_modules/.bin/lhci" upload --target=filesystem --outputDir="$RUNNER_TEMP/osr-reports/lighthouse"
+          node -e 'const fs=require("fs");for(const f of fs.readdirSync(".lighthouseci").filter(x=>x.startsWith("lhr-")&&x.endsWith(".json"))){const r=JSON.parse(fs.readFileSync(".lighthouseci/"+f));console.log(JSON.stringify({url:r.finalUrl,scores:Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,v.score])),lcp:r.audits["largest-contentful-paint"]?.numericValue,cls:r.audits["cumulative-layout-shift"]?.numericValue}));}'
       - uses: actions/upload-artifact@v6
         if: always()
         with:
