@@ -56,7 +56,10 @@ with sync_playwright() as pw:
                         except Exception as exc: errors.append(f'{route} {width}: image load {im.get_attribute("src")} {exc}')
                 if route=='/contact/':
                     if p.locator('#contact-form').is_visible() or not p.locator('#contact-fields').is_disabled(): errors.append('contact not fail-closed')
-                    if not p.locator('#contact-email').get_attribute('href').startswith('mailto:'): errors.append('email contact link missing')
+                    if not p.locator('#contact-email').get_attribute('href').startswith('mailto:'): errors.append('optional default email link missing')
+                    if p.locator('#contact-naver').get_attribute('href')!='https://mail.naver.com/': errors.append('Naver mail link missing')
+                    if not p.locator('#contact-gmail').get_attribute('href').startswith('https://mail.google.com/mail/?'): errors.append('Gmail link missing')
+                    if not p.locator('#contact-address').get_attribute('value') or not p.locator('#copy-email').is_visible(): errors.append('copy address control missing')
                 if p.locator('.osr-footer-info').count() and p.locator('.osr-footer-info a.osr-contact-email').count()!=1: errors.append(f'{route} {width}: footer email missing or duplicated')
                 if route=='/admin/' and p.locator('#cms-login').is_visible(): errors.append('admin not fail-closed')
                 if route=='/search/':
