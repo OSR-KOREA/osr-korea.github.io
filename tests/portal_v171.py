@@ -25,7 +25,7 @@ for p in pages:
 for p in [*ROOT.glob('portal/*.js'),*ROOT.glob('cms/*.js'),*ROOT.glob('supabase/functions/*/index.js'),ROOT/'site-nav.js']:
     result=subprocess.run(['node','--check',str(p)],capture_output=True,text=True)
     if result.returncode: errors.append(str(p)+': '+result.stderr)
-routes=['/','/events/','/media/','/notices/','/contact/','/admin/','/library/','/members/','/fields/','/sitemap/','/safety/','/partners/','/faq/','/privacy/','/search/','/post/','/members/sim/','/members/jeong/','/members/jo/','/members/gwon/','/fields/outdoor/','/fields/education/','/fields/disaster/','/fields/digital/','/photos/','/about/','/greeting/','/roadmap/','/members/nodeul-kim/']
+routes=['/','/events/','/media/','/notices/','/contact/','/admin/','/library/','/members/','/fields/','/sitemap/','/safety/','/partners/','/faq/','/privacy/','/search/','/post/','/members/sim/','/members/jeong/','/members/jo/','/members/gwon/','/fields/outdoor/','/fields/education/','/fields/disaster/','/fields/digital/','/photos/','/about/','/greeting/','/roadmap/','/members/nodeul-kim/','/projects/','/usage/']
 with sync_playwright() as pw:
     browser=pw.chromium.launch()
     for width in (320,768,1440):
@@ -45,6 +45,11 @@ with sync_playwright() as pw:
 
                     root_colors=p.evaluate("()=>{const s=getComputedStyle(document.documentElement);return [s.getPropertyValue('--deep').trim(),s.getPropertyValue('--forest').trim(),s.getPropertyValue('--green').trim(),s.getPropertyValue('--green-soft').trim()]}")
                     if len(set(root_colors))!=4: errors.append(f'{route} {width}: global green hierarchy missing')
+                    if width==1440:
+                        first_span=p.locator('.home-menu-card').first.evaluate("el=>getComputedStyle(el).gridColumnEnd")
+                        second_span=p.locator('.home-menu-card').nth(1).evaluate("el=>getComputedStyle(el).gridColumnEnd")
+                        if first_span==second_span: errors.append(f'{route} {width}: V1.8 editorial menu rhythm missing')
+                        if p.locator('.home-menu-card').first.evaluate("el=>getComputedStyle(el).borderRadius")!='0px': errors.append(f'{route} {width}: repeated card styling still active')
                 if route=='/members/nodeul-kim/':
                     for section in ('expertise','mountaineering','career','qualifications','publications','honors'):
                         if p.locator('#'+section).count()!=1: errors.append(f'{route} {width}: missing director section {section}')
