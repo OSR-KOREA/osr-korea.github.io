@@ -1,0 +1,50 @@
+"""Isolated browser auth regression: no real credentials or production writes."""
+import http.server, threading, json
+from playwright.sync_api import sync_playwright
+class Handler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self,*args): pass
+server=http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler)
+threading.Thread(target=server.serve_forever,daemon=True).start()
+base=f"http://127.0.0.1:{server.server_port}"
+with sync_playwright() as p:
+    browser=p.chromium.launch()
+    for scenario in ("logout_failure","unauthorized","expiry","idle"):
+        page=browser.new_page()
+        state={"reject":False}
+        def mock(route):
+            url=route.request.url
+            if "/auth/v1/token?" in url:
+                data={"access_token":"mock-only","expires_in":3600,"user":{"id":"00000000-0000-4000-8000-000000000001"}}
+            elif "/auth/v1/logout" in url:
+                return route.fulfill(status=503,body="mock unavailable")
+            elif "/rest/v1/osr_admins" in url:
+                data=[{"role":"owner"}]
+            elif "/rest/v1/osr_posts" in url:
+                data=[]
+            elif "/rest/v1/osr_audit" in url and state["reject"]:
+                return route.fulfill(status=401,body="mock expired")
+            else:
+                data=[]
+            route.fulfill(status=200,content_type="application/json",body=json.dumps(data))
+        page.route("https://*.supabase.co/**",mock)
+        page.goto(base+"/admin/")
+        page.locator("#cms-login input[name=email]").fill("mock@example.invalid")
+        page.locator("#cms-login input[name=password]").fill("mock-only")
+        page.locator("#cms-login").evaluate("(f)=>f.requestSubmit()")
+        page.locator("#cms-admin").wait_for(state="visible")
+        page.get_by_role("button",name="로그아웃",exact=True).wait_for()
+        if scenario=="logout_failure":
+            page.get_by_role("button",name="로그아웃",exact=True).click()
+        elif scenario=="unauthorized":
+            state["reject"]=True
+            page.get_by_role("button",name="변경이력 조회",exact=True).click()
+        else:
+            page.evaluate("(ms)=>{const now=Date.now;Date.now=()=>now()+ms}", 3601000 if scenario=="expiry" else 1801000)
+        page.locator("#cms-login").wait_for(state="visible")
+        assert page.locator("#cms-admin").is_hidden(),scenario
+        assert page.locator("#cms-admin").inner_html()=="",scenario
+        assert page.locator("#cms-login input[name=password]").input_value()=="",scenario
+        print("PASS",scenario)
+        page.close()
+    browser.close()
+server.shutdown()
