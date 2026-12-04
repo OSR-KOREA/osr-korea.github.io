@@ -1,6 +1,7 @@
 from pathlib import Path
 from urllib.parse import urlparse, unquote
 from html.parser import HTMLParser
+from xml.etree import ElementTree as ET
 import http.server, functools, socketserver, threading, json, re, sys
 from playwright.sync_api import sync_playwright
 
@@ -19,7 +20,9 @@ class Page(HTMLParser):
         if tag=="meta" and a.get("property")=="og:image":self.og.append(a.get("content",""))
         if tag=="img":self.imgs.append(a)
 errors=[]
-STATIC_ROUTES=ROUTES+["/usage/","/sitemap/","/404.html"]
+ns={"s":"http://www.sitemaps.org/schemas/sitemap/0.9"}
+sitemap=ET.parse(ROOT/"sitemap.xml")
+STATIC_ROUTES=list(dict.fromkeys([urlparse(loc.text).path or "/" for loc in sitemap.findall("s:url/s:loc",ns)]+["/404.html"]))
 for r in STATIC_ROUTES:
     p=ROOT/"404.html" if r=="/404.html" else ROOT/r.strip("/")/"index.html"
     a=Page();a.feed(p.read_text(encoding="utf-8"))
