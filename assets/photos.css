@@ -49,7 +49,7 @@
 .osr-photo-surface.portal-cta .button.primary{color:#152e22}
 .osr-photo-surface .osr-design-image{border-radius:0}
 .osr-photo-title .eyebrow{opacity:1}
-@media(max-width:760px){#main .hero.osr-photo-surface .wrap{min-height:340px;padding-block:44px}#main .hero.osr-photo-surface::before{background:linear-gradient(90deg,rgba(12,39,29,.93) 0%,rgba(12,39,29,.78) 45%,rgba(12,39,29,.18) 100%)}#main .hero.osr-photo-surface>.osr-design-image{object-position:66% 48%.osr-inline-visual{grid-template-columns:minmax(0,1fr)}.osr-photo-title{min-height:150px}.osr-photo-title p{max-width:100%}}
+@media(max-width:760px){#main .hero.osr-photo-surface .wrap{min-height:340px;padding-block:44px}#main .hero.osr-photo-surface::before{background:linear-gradient(90deg,rgba(12,39,29,.93) 0%,rgba(12,39,29,.78) 45%,rgba(12,39,29,.18) 100%)}#main .hero.osr-photo-surface>.osr-design-image{object-position:66% 48%}.osr-inline-visual{grid-template-columns:minmax(0,1fr)}.osr-photo-title{min-height:150px}.osr-photo-title p{max-width:100%}}
 @media(max-width:480px){.osr-photo-title{padding:20px 16px}.osr-inline-visual>.osr-design-image{max-height:180px}.osr-field-thumb{height:125px}.osr-small-thumb{height:96px}}
 
 .osr-profile-ice{display:block;width:100%;height:clamp(190px,27vw,300px);object-fit:cover;object-position:50% 58%;border-radius:12px}
@@ -59,6 +59,6 @@
 .osr-photo-title+.portal-card{margin-top:18px}
 @media(max-width:480px){.osr-profile-ice{height:210px}}
 
-/* Main hero — Geumgangsan Sejonbong panorama, OSR archive. */
+/* Main hero — Geumgangsan Sejonbong peak-focused visual. */
 .osr-hero-photo-caption{position:absolute;right:clamp(12px,3vw,30px);bottom:14px;z-index:2;padding:5px 9px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(8,28,21,.48);backdrop-filter:blur(4px);color:#f6faf7;font-size:11px;line-height:1.35;letter-spacing:.02em;pointer-events:none}
-@media(max-width:760px){#main .hero.osr-photo-surface .wrap{min-height:340px;padding-block:44px}#main .hero.osr-photo-surface>.osr-design-image{object-position:64% center}.osr-hero-photo-caption{right:10px;bottom:9px;font-size:10px;background:rgba(8,28,21,.58)}}
+@media(max-width:760px){#main .hero.osr-photo-surface .wrap{min-height:340px;padding-block:44px}#main .hero.osr-photo-surface>.osr-design-image{object-position:66% 48%}.osr-hero-photo-caption{right:10px;bottom:9px;font-size:10px;background:rgba(8,28,21,.58)}}
