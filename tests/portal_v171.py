@@ -39,6 +39,11 @@ with sync_playwright() as pw:
                 if p.evaluate('document.documentElement.scrollWidth>innerWidth+2'): errors.append(f'{route} {width}: horizontal overflow')
                 if js_errors: errors.append(f'{route} {width}: {js_errors}')
                 if p.locator('#osr-site-menu').count() and p.locator('#osr-site-menu > a[href="/partners/"]').count()!=1: errors.append(f'{route} {width}: network navigation missing or duplicated')
+                if route=='/members/nodeul-kim/':
+                    for section in ('expertise','mountaineering','career','qualifications','publications','honors'):
+                        if p.locator('#'+section).count()!=1: errors.append(f'{route} {width}: missing director section {section}')
+                    if p.locator('.osr-key-quals article').count()!=9: errors.append(f'{route} {width}: key qualification count incorrect')
+                    if '소사청소년센터' in p.locator('main').inner_text(): errors.append(f'{route} {width}: current workplace exposed')
                 if route=='/members/':
                     if p.locator('.member-role').filter(has_text='강사').count(): errors.append(f'{route} {width}: legacy instructor role label')
                 if route in ('/members/jo/','/members/gwon/'):
