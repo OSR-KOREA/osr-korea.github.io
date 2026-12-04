@@ -1,0 +1,43 @@
+from pathlib import Path
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from threading import Thread
+from functools import partial
+from playwright.sync_api import sync_playwright, expect
+
+root = Path(__file__).resolve().parent.parent
+server = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=str(root)))
+Thread(target=server.serve_forever, daemon=True).start()
+try:
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        for width in (390, 1440):
+            page = browser.new_page(viewport={"width": width, "height": 900})
+            page.route("**/*", lambda route: route.continue_() if route.request.url.startswith(f"http://127.0.0.1:{server.server_port}/") else route.abort())
+            page.goto(f"http://127.0.0.1:{server.server_port}/tools/mfa-panel.mjs")
+            page.set_content('<main id="fixture"></main>')
+            page.evaluate("""async () => {
+                const {mountMfaPanel}=await import('/tools/mfa-panel.mjs');
+                window.result=[];
+                window.panel=mountMfaPanel(document.querySelector('#fixture'),{
+                  enroll:async()=>({id:'fixture',totp:{secret:'FAKE-TEST-KEY'}}),
+                  verify:async(id,code)=>{if(code!=='012345')throw Error('fixture');}
+                },{onVerified:()=>result.push('verified'),onCancel:()=>result.push('cancel')});
+            }""")
+            page.get_by_role("button", name="인증 앱 등록").click()
+            expect(page.get_by_text("FAKE-TEST-KEY")).to_be_visible()
+            otp=page.get_by_label("6자리 인증번호")
+            otp.fill("999999")
+            page.get_by_role("button",name="인증 확인").click()
+            expect(page.get_by_role("status")).to_contain_text("실패")
+            expect(otp).to_have_value("")
+            otp.fill("012345")
+            page.get_by_role("button",name="인증 확인").click()
+            expect(page.locator("#fixture")).to_be_empty()
+            assert page.evaluate("result") == ["verified"]
+            page.evaluate("panel.challenge('fixture')")
+            expect(page.locator("#fixture")).to_be_empty()
+            print(f"PASS MFA enrollment, retry, success, disposal {width}")
+            page.close()
+        browser.close()
+finally:
+    server.shutdown()
