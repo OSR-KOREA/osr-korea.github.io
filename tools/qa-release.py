@@ -23,3 +23,6 @@ for route in dict.fromkeys(routes):
             fixed=re.sub(r"<footer\b[^>]*>.*?</footer>",lambda m:re.sub(r"\bV\d+\.\d+\.\d+\b","V1.8.0",m.group()),source,flags=re.S|re.I)
             p.write_text(fixed,encoding="utf-8")
 print("Stale release labels:",len(stale))
+
+if stale and not args.fix:
+    raise SystemExit('Stale footer release labels detected')
