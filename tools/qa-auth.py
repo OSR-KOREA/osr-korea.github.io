@@ -8,7 +8,7 @@ threading.Thread(target=server.serve_forever,daemon=True).start()
 base=f"http://127.0.0.1:{server.server_port}"
 with sync_playwright() as p:
     browser=p.chromium.launch()
-    for scenario in ("logout_failure","unauthorized","expiry","idle","warning"):
+    for scenario in ("logout_failure","unauthorized","expiry","idle","warning","purge_history","editor_no_purge"):
         page=browser.new_page()
         state={"reject":False}
         def mock(route):
@@ -18,7 +18,9 @@ with sync_playwright() as p:
             elif "/auth/v1/logout" in url:
                 return route.fulfill(status=503,body="mock unavailable")
             elif "/rest/v1/osr_admins" in url:
-                data=[{"role":"owner"}]
+                data=[{"role":"editor" if scenario=="editor_no_purge" else "owner"}]
+            elif "/rest/v1/osr_purge_log" in url:
+                data=[{"run_at":"2026-12-04T00:00:00Z","purged_count":3}]
             elif "/rest/v1/osr_posts" in url:
                 data=[]
             elif "/rest/v1/osr_audit" in url and state["reject"]:
@@ -33,6 +35,16 @@ with sync_playwright() as p:
         page.locator("#cms-login").evaluate("(f)=>f.requestSubmit()")
         page.locator("#cms-admin").wait_for(state="visible")
         page.get_by_role("button",name="로그아웃",exact=True).wait_for()
+        if scenario in ("purge_history","editor_no_purge"):
+            button=page.get_by_role("button",name="개인정보 파기 이력 조회",exact=True)
+            if scenario=="purge_history":
+                button.click()
+                page.get_by_text("3건 파기",exact=False).wait_for()
+            else:
+                assert button.count()==0
+            print("PASS",scenario)
+            page.close()
+            continue
         if scenario=="logout_failure":
             page.get_by_role("button",name="로그아웃",exact=True).click()
         elif scenario=="unauthorized":
