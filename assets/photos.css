@@ -51,3 +51,10 @@
 .osr-photo-title .eyebrow{opacity:1}
 @media(max-width:760px){#main .hero.osr-photo-surface .wrap{min-height:340px;padding-block:44px}#main .hero.osr-photo-surface::before{background:linear-gradient(90deg,rgba(12,39,29,.95),rgba(12,39,29,.82))}#main .hero.osr-photo-surface>.osr-design-image{object-position:66% center}.osr-inline-visual{grid-template-columns:minmax(0,1fr)}.osr-photo-title{min-height:150px}.osr-photo-title p{max-width:100%}}
 @media(max-width:480px){.osr-photo-title{padding:20px 16px}.osr-inline-visual>.osr-design-image{max-height:180px}.osr-field-thumb{height:125px}.osr-small-thumb{height:96px}}
+
+.osr-profile-ice{display:block;width:100%;height:clamp(190px,27vw,300px);object-fit:cover;object-position:50% 58%;border-radius:12px}
+.osr-climb-winter,.osr-climb-winter h3,.osr-climb-winter p,.osr-climb-winter .eyebrow{color:#fff!important}
+.osr-climb-winter::before{background:linear-gradient(90deg,rgba(15,44,32,.95),rgba(15,44,32,.77))}
+.osr-photo-surface.contact h2,.osr-photo-surface.contact p,.osr-photo-surface.contact small,.osr-photo-surface.contact .eyebrow,.osr-photo-surface.contact small a{color:#fff}
+.osr-photo-title+.portal-card{margin-top:18px}
+@media(max-width:480px){.osr-profile-ice{height:210px}}
