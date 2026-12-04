@@ -45,6 +45,7 @@ with sync_playwright() as pw:
                     for section in ('expertise','career','education','qualifications','activities'):
                         if p.locator('#'+section).count()!=1: errors.append(f'{route} {width}: missing profile section {section}')
                     if p.locator('.expert-intro strong').count()!=1 or '전문위원' not in p.locator('.expert-intro strong').inner_text(): errors.append(f'{route} {width}: expert role missing')
+                    if p.locator('.expert-intro img.expert-avatar').count()!=1: errors.append(f'{route} {width}: expert character image missing')
                 if route=='/partners/':
                     for section in ('institutions','people','activities','join'):
                         if p.locator('#'+section).count()!=1: errors.append(f'{route} {width}: missing network section {section}')
