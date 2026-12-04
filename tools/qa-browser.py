@@ -1,12 +1,24 @@
 """Run from repo root: pip install playwright; playwright install chromium; python tools/qa-browser.py"""
 import http.server, threading, json
+from pathlib import Path
+from urllib.parse import urlsplit
+from xml.etree import ElementTree as ET
 from playwright.sync_api import sync_playwright
 class Handler(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
 server=http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler)
 threading.Thread(target=server.serve_forever,daemon=True).start()
 base=f"http://127.0.0.1:{server.server_port}"
-paths=["/","/about/","/greeting/","/history/","/roadmap/","/members/","/members/nodeul-kim/","/fields/","/projects/","/events/","/library/","/communication/","/notices/","/usage/","/sitemap/","/404.html"]
+ns={"s":"http://www.sitemaps.org/schemas/sitemap/0.9"}
+root=ET.parse(Path(__file__).resolve().parent.parent/"sitemap.xml")
+paths=[]
+for loc in root.findall("s:url/s:loc",ns):
+    url=urlsplit(loc.text or "")
+    if url.scheme!="https" or url.hostname!="osr.co.kr":
+        raise ValueError(f"Unexpected sitemap URL: {loc.text}")
+    paths.append(url.path or "/")
+if not paths: raise ValueError("Empty sitemap")
+paths=list(dict.fromkeys(paths+["/404.html"]))
 errors=[]
 with sync_playwright() as p:
     browser=p.chromium.launch()
