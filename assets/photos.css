@@ -24,8 +24,8 @@
 .osr-photo-surface{position:relative;isolation:isolate;overflow:hidden;min-width:0;background-color:#153a2b}
 .osr-photo-surface>.osr-design-image{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2;pointer-events:none}
 .osr-photo-surface::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,42,31,.96),rgba(14,42,31,.80) 50%,rgba(14,42,31,.43));z-index:-1;pointer-events:none}
-#main .hero.osr-photo-surface>.osr-design-image{object-position:58% 52%}
-#main .hero.osr-photo-surface::before{background:linear-gradient(90deg,rgba(12,39,29,.99) 0%,rgba(12,39,29,.96) 30%,rgba(12,39,29,.86) 51%,rgba(12,39,29,.19) 100%)}
+#main .hero.osr-photo-surface>.osr-design-image{object-position:60% 48%;filter:contrast(1.06) saturate(1.03)}
+#main .hero.osr-photo-surface::before{background:linear-gradient(90deg,rgba(12,39,29,.95) 0%,rgba(12,39,29,.87) 30%,rgba(12,39,29,.56) 46%,rgba(12,39,29,.16) 62%,rgba(12,39,29,.05) 100%)}
 #main .hero.osr-photo-surface .wrap{grid-template-columns:minmax(0,1fr);min-height:380px;align-content:center}
 #main .hero.osr-photo-surface .hero-copy{max-width:630px}
 #main .hero.osr-photo-surface .hero-copy p{max-width:500px}
@@ -49,7 +49,7 @@
 .osr-photo-surface.portal-cta .button.primary{color:#152e22}
 .osr-photo-surface .osr-design-image{border-radius:0}
 .osr-photo-title .eyebrow{opacity:1}
-@media(max-width:760px){#main .hero.osr-photo-surface .wrap{min-height:340px;padding-block:44px}#main .hero.osr-photo-surface::before{background:linear-gradient(90deg,rgba(12,39,29,.95),rgba(12,39,29,.82))}#main .hero.osr-photo-surface>.osr-design-image{object-position:66% center}.osr-inline-visual{grid-template-columns:minmax(0,1fr)}.osr-photo-title{min-height:150px}.osr-photo-title p{max-width:100%}}
+@media(max-width:760px){#main .hero.osr-photo-surface .wrap{min-height:340px;padding-block:44px}#main .hero.osr-photo-surface::before{background:linear-gradient(90deg,rgba(12,39,29,.93) 0%,rgba(12,39,29,.78) 45%,rgba(12,39,29,.18) 100%)}#main .hero.osr-photo-surface>.osr-design-image{object-position:66% 48%.osr-inline-visual{grid-template-columns:minmax(0,1fr)}.osr-photo-title{min-height:150px}.osr-photo-title p{max-width:100%}}
 @media(max-width:480px){.osr-photo-title{padding:20px 16px}.osr-inline-visual>.osr-design-image{max-height:180px}.osr-field-thumb{height:125px}.osr-small-thumb{height:96px}}
 
 .osr-profile-ice{display:block;width:100%;height:clamp(190px,27vw,300px);object-fit:cover;object-position:50% 58%;border-radius:12px}
