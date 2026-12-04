@@ -34,6 +34,12 @@ with sync_playwright() as p:
                 data=[]
             route.fulfill(status=200,content_type="application/json",body=json.dumps(data))
         page.route("https://*.supabase.co/**",mock)
+        if scenario in ("analytics","contact","editor_contact_denied"):
+            def test_config(route):
+                response=route.fetch()
+                source=response.text().replace("analyticsEnabled:false","analyticsEnabled:true").replace("contactEnabled:false","contactEnabled:true")
+                route.fulfill(response=response,body=source)
+            page.route("**/cms/config.js*",test_config)
         page.goto(base+"/admin/")
         page.locator("#cms-login input[name=email]").fill("mock@example.invalid")
         page.locator("#cms-login input[name=password]").fill("mock-only")
