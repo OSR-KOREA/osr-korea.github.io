@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://osr.co.kr/</loc></url>
-  <url><loc>https://osr.co.kr/about/</loc></url>
-  <url><loc>https://osr.co.kr/greeting/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://osr.co.kr/</loc><image:image><image:loc>https://osr.co.kr/assets/photos/winter-ridge.jpg</image:loc></image:image><image:image><image:loc>https://osr.co.kr/assets/photos/green-ridges.jpg</image:loc></image:image><image:image><image:loc>https://osr.co.kr/assets/photos/climbing-equipment.jpg</image:loc></image:image><image:image><image:loc>https://osr.co.kr/assets/photos/underwater-school.jpg</image:loc></image:image></url>
+  <url><loc>https://osr.co.kr/about/</loc><image:image><image:loc>https://osr.co.kr/assets/photos/autumn-mountains.jpg</image:loc></image:image><image:image><image:loc>https://osr.co.kr/assets/photos/green-ridges.jpg</image:loc></image:image></url>
+  <url><loc>https://osr.co.kr/greeting/</loc><image:image><image:loc>https://osr.co.kr/assets/photos/mountain-sunrise.jpg</image:loc></image:image></url>
   <url><loc>https://osr.co.kr/history/</loc></url>
-  <url><loc>https://osr.co.kr/roadmap/</loc></url>
+  <url><loc>https://osr.co.kr/roadmap/</loc><image:image><image:loc>https://osr.co.kr/assets/photos/orange-sunrise.jpg</image:loc></image:image></url>
   <url><loc>https://osr.co.kr/members/</loc></url>
-  <url><loc>https://osr.co.kr/members/nodeul-kim/</loc></url>
-  <url><loc>https://osr.co.kr/fields/</loc></url>
+  <url><loc>https://osr.co.kr/members/nodeul-kim/</loc><image:image><image:loc>https://osr.co.kr/assets/photos/ice-wall.jpg</image:loc></image:image><image:image><image:loc>https://osr.co.kr/assets/photos/winter-ridge.jpg</image:loc></image:image><image:image><image:loc>https://osr.co.kr/assets/photos/winter-valley.jpg</image:loc></image:image></url>
+  <url><loc>https://osr.co.kr/fields/</loc><image:image><image:loc>https://osr.co.kr/assets/photos/winter-ridge.jpg</image:loc></image:image><image:image><image:loc>https://osr.co.kr/assets/photos/climbing-equipment.jpg</image:loc></image:image><image:image><image:loc>https://osr.co.kr/assets/photos/underwater-school.jpg</image:loc></image:image></url>
   <url><loc>https://osr.co.kr/projects/</loc></url>
   <url><loc>https://osr.co.kr/events/</loc></url>
   <url><loc>https://osr.co.kr/library/</loc></url>
@@ -21,12 +21,13 @@
   <url><loc>https://osr.co.kr/members/jeong/</loc></url>
   <url><loc>https://osr.co.kr/members/jo/</loc></url>
   <url><loc>https://osr.co.kr/members/gwon/</loc></url>
-  <url><loc>https://osr.co.kr/fields/outdoor/</loc></url>
-  <url><loc>https://osr.co.kr/fields/education/</loc></url>
+  <url><loc>https://osr.co.kr/fields/outdoor/</loc><image:image><image:loc>https://osr.co.kr/assets/photos/winter-ridge.jpg</image:loc></image:image><image:image><image:loc>https://osr.co.kr/assets/photos/dawn-ridge.jpg</image:loc></image:image><image:image><image:loc>https://osr.co.kr/assets/photos/winter-valley.jpg</image:loc></image:image></url>
+  <url><loc>https://osr.co.kr/fields/education/</loc><image:image><image:loc>https://osr.co.kr/assets/photos/climbing-equipment.jpg</image:loc></image:image></url>
   <url><loc>https://osr.co.kr/fields/disaster/</loc></url>
   <url><loc>https://osr.co.kr/fields/digital/</loc></url>
-  <url><loc>https://osr.co.kr/safety/</loc></url>
+  <url><loc>https://osr.co.kr/safety/</loc><image:image><image:loc>https://osr.co.kr/assets/photos/climbing-equipment.jpg</image:loc></image:image><image:image><image:loc>https://osr.co.kr/assets/photos/winter-ridge.jpg</image:loc></image:image></url>
   <url><loc>https://osr.co.kr/partners/</loc></url>
   <url><loc>https://osr.co.kr/faq/</loc></url>
   <url><loc>https://osr.co.kr/privacy/</loc></url>
+  <url><loc>https://osr.co.kr/photos/</loc><image:image><image:loc>https://osr.co.kr/assets/photos/winter-ridge.jpg</image:loc></image:image><image:image><image:loc>https://osr.co.kr/assets/photos/ice-wall.jpg</image:loc></image:image><image:image><image:loc>https://osr.co.kr/assets/photos/green-ridges.jpg</image:loc></image:image><image:image><image:loc>https://osr.co.kr/assets/photos/winter-valley.jpg</image:loc></image:image><image:image><image:loc>https://osr.co.kr/assets/photos/mountain-sunrise.jpg</image:loc></image:image><image:image><image:loc>https://osr.co.kr/assets/photos/dawn-ridge.jpg</image:loc></image:image><image:image><image:loc>https://osr.co.kr/assets/photos/orange-sunrise.jpg</image:loc></image:image><image:image><image:loc>https://osr.co.kr/assets/photos/underwater-school.jpg</image:loc></image:image><image:image><image:loc>https://osr.co.kr/assets/photos/climbing-equipment.jpg</image:loc></image:image><image:image><image:loc>https://osr.co.kr/assets/photos/autumn-mountains.jpg</image:loc></image:image></url>
 </urlset>
