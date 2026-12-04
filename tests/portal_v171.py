@@ -39,6 +39,9 @@ with sync_playwright() as pw:
                 if p.evaluate('document.documentElement.scrollWidth>innerWidth+2'): errors.append(f'{route} {width}: horizontal overflow')
                 if js_errors: errors.append(f'{route} {width}: {js_errors}')
                 if p.locator('#osr-site-menu').count() and p.locator('#osr-site-menu > a[href="/partners/"]').count()!=1: errors.append(f'{route} {width}: network navigation missing or duplicated')
+                if route=='/':
+                    root_colors=p.evaluate("()=>{const s=getComputedStyle(document.documentElement);return [s.getPropertyValue('--deep').trim(),s.getPropertyValue('--forest').trim(),s.getPropertyValue('--green').trim(),s.getPropertyValue('--green-soft').trim()]}")
+                    if len(set(root_colors))!=4: errors.append(f'{route} {width}: global green hierarchy missing')
                 if route=='/members/nodeul-kim/':
                     for section in ('expertise','mountaineering','career','qualifications','publications','honors'):
                         if p.locator('#'+section).count()!=1: errors.append(f'{route} {width}: missing director section {section}')
