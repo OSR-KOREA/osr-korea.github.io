@@ -13,7 +13,7 @@ try:
         for width in (390, 1440):
             page = browser.new_page(viewport={"width": width, "height": 900})
             page.route("**/*", lambda route: route.continue_() if route.request.url.startswith(f"http://127.0.0.1:{server.server_port}/") else route.abort())
-            page.goto(f"http://127.0.0.1:{server.server_port}/tools/mfa-panel.mjs")
+            page.goto(f"http://127.0.0.1:{server.server_port}/")
             page.set_content('<main id="fixture"></main>')
             page.evaluate("""async () => {
                 const {mountMfaPanel}=await import('/tools/mfa-panel.mjs');
