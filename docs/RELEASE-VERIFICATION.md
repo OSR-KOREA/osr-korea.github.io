@@ -28,3 +28,8 @@
 - 홈 CSS 6개를 원래 순서대로 assets/home-bundle.css에 통합. 원본 유지, 홈에서만 적용.
 - tools/qa-home-css.py로 원본 일치 확인. 수정 시 --fix로 재생성하고 index.html 캐시 버전을 갱신한다.
 - 개선 후 LCP 및 화면 회귀시험 결과 확인 전 성능 향상 확정 금지.
+
+## CSS 통합 후 회귀검증
+- Actions 47447011039 성공: CSS 원본 일치, footer 불일치 0, 브라우저 및 관리자 9/9, 검색 6/6 통과.
+- Actions 47447042517 성공: Google/Cloudflare DNS, TLS 1.3, apex/www/기존 주소 canonical 응답 정상. 인증서 만료 2027-03-04 UTC.
+- CSS 통합 후 반복 Lighthouse 결과는 별도 확인 필요.
