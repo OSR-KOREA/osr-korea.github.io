@@ -8,7 +8,7 @@ threading.Thread(target=server.serve_forever,daemon=True).start()
 base=f"http://127.0.0.1:{server.server_port}"
 with sync_playwright() as p:
     browser=p.chromium.launch()
-    for scenario in ("logout_failure","unauthorized","expiry","idle","warning","purge_history","editor_no_purge","analytics","contact","invalid_credentials","no_admin_role","invalid_session"):
+    for scenario in ("logout_failure","unauthorized","expiry","idle","warning","purge_history","editor_no_purge","analytics","contact","invalid_credentials","no_admin_role","invalid_session","editor_contact_denied"):
         page=browser.new_page()
         state={"reject":False}
         def mock(route):
@@ -19,7 +19,7 @@ with sync_playwright() as p:
             elif "/auth/v1/logout" in url:
                 return route.fulfill(status=503,body="mock unavailable")
             elif "/rest/v1/osr_admins" in url:
-                data=[] if scenario=="no_admin_role" else [{"role":"editor" if scenario=="editor_no_purge" else "owner"}]
+                data=[] if scenario=="no_admin_role" else [{"role":"editor" if scenario in ("editor_no_purge","editor_contact_denied") else "owner"}]
             elif "/rest/v1/osr_purge_log" in url:
                 data=[{"run_at":"2026-12-04T00:00:00Z","purged_count":3}]
             elif "/rest/v1/osr_daily_views" in url:
@@ -56,6 +56,27 @@ with sync_playwright() as p:
                 page.get_by_text("3건 파기",exact=False).wait_for()
             else:
                 assert button.count()==0
+            print("PASS",scenario)
+            page.close()
+            continue
+        if scenario=="analytics":
+            page.get_by_role("button",name="이용통계",exact=True).click()
+            page.get_by_text("기록된 조회수",exact=False).wait_for()
+            assert page.locator("meter").count()>=7
+            assert page.get_by_role("button",name="일자별 CSV 다운로드").is_visible()
+            print("PASS",scenario)
+            page.close()
+            continue
+        if scenario in ("contact","editor_contact_denied"):
+            page.get_by_role("button",name="문의 관리",exact=True).click()
+            if scenario=="editor_contact_denied":
+                page.get_by_text("문의 열람 권한이 없습니다.",exact=True).wait_for()
+                assert page.get_by_text("TEST-001",exact=False).count()==0
+            else:
+                page.get_by_text("TEST-001",exact=False).click()
+                page.get_by_text("접수 후 7일 이상 미종결",exact=False).wait_for()
+                assert page.get_by_role("button",name="다음 30건").is_disabled()
+                assert page.get_by_role("button",name="이전 30건").is_disabled()
             print("PASS",scenario)
             page.close()
             continue
