@@ -32,7 +32,7 @@ for r in STATIC_ROUTES:
     for tag,u in a.refs+[("og:image",v) for v in a.og]:
         if u.startswith(("data:","mailto:","tel:","javascript:")):continue
         parsed=urlparse(u)
-        if parsed.netloc and parsed.netloc!="osr-korea.github.io":continue
+        if parsed.netloc and parsed.netloc.lower() not in ("osr-korea.github.io","osr.co.kr","www.osr.co.kr"):continue
         if parsed.path.startswith("/RECARE/") or parsed.path=="RECARE/":continue
         target=(ROOT/unquote(parsed.path.lstrip("/"))) if parsed.path.startswith("/") else (p.parent/unquote(parsed.path))
         if not parsed.path:target=p
