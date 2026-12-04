@@ -36,7 +36,20 @@ try:
             assert page.evaluate("result") == ["verified"]
             page.evaluate("panel.challenge('fixture')")
             expect(page.locator("#fixture")).to_be_empty()
-            print(f"PASS MFA enrollment, retry, success, disposal {width}")
+            page.evaluate("""async () => {
+                const {mountMfaPanel}=await import('/tools/mfa-panel.mjs');
+                window.result=[];
+                window.panel=mountMfaPanel(document.querySelector('#fixture'),{
+                  enroll:()=>new Promise(resolve=>window.finishEnrollment=resolve),
+                  verify:async()=>{}
+                },{onCancel:()=>result.push('cancel')});
+            }""")
+            page.get_by_role("button",name="인증 앱 등록").click()
+            page.get_by_role("button",name="취소").click()
+            page.evaluate("finishEnrollment({id:'fixture',totp:{secret:'FAKE-LATE-KEY'}})")
+            expect(page.locator("#fixture")).to_be_empty()
+            assert page.evaluate("result") == ["cancel"]
+            print(f"PASS MFA enrollment, retry, success, disposal and late-response cancellation {width}")
             page.close()
         browser.close()
 finally:
