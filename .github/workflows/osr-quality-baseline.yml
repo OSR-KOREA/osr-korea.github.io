@@ -1,0 +1,74 @@
+name: OSR accessibility and performance baseline
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Install isolated audit tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/osr-audit" --no-audit --no-fund axe-core@4.10.3 playwright@1.51.0 @lhci/cli@0.14.0
+          "$RUNNER_TEMP/osr-audit/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Audit public sitemap with axe and Playwright
+        env:
+          AUDIT_MODULES: ${{ runner.temp }}/osr-audit/node_modules
+        run: |
+          mkdir -p "$RUNNER_TEMP/osr-reports"
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/osr-audit-http.log 2>&1 &
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8765/sitemap.xml > /dev/null
+          node <<'JS'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const modules = process.env.AUDIT_MODULES;
+          const { chromium } = require(path.join(modules, 'playwright'));
+          const axe = require(path.join(modules, 'axe-core'));
+          const routes = [...fs.readFileSync('sitemap.xml','utf8').matchAll(/<loc>(https:\/\/osr\.co\.kr\/[^<]*)<\/loc>/g)].map(m => new URL(m[1]).pathname);
+          if (!routes.length) throw new Error('No public sitemap routes');
+          (async () => {
+            const browser = await chromium.launch();
+            const results = [];
+            try {
+              for (const width of [390,1440]) {
+                const context = await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'});
+                await context.route('**/*', r => new URL(r.request().url()).origin === 'http://127.0.0.1:8765' ? r.continue() : r.abort());
+                const page = await context.newPage();
+                for (const route of [...new Set(routes)]) {
+                  const response = await page.goto('http://127.0.0.1:8765'+route,{waitUntil:'load'});
+                  if (!response?.ok()) throw new Error('HTTP failure: '+route);
+                  await page.addScriptTag({content:axe.source});
+                  const result = await page.evaluate(async () => window.axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}}));
+                  results.push({route,width,overflow:await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),violations:result.violations.map(v=>({id:v.id,impact:v.impact,help:v.help,nodes:v.nodes.map(n=>n.target)}))});
+                }
+                await context.close();
+              }
+            } finally { await browser.close(); }
+            fs.writeFileSync(path.join(process.env.RUNNER_TEMP,'osr-reports','axe.json'),JSON.stringify(results,null,2));
+            console.log('Audited',results.length,'page/viewport combinations; violations:',results.reduce((n,r)=>n+r.violations.length,0));
+            if(results.some(r=>r.overflow)) process.exitCode=1;
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
+      - name: Lighthouse CI baseline
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/osr-reports/lighthouse"
+          export CHROME_PATH="$(node -e "console.log(require('$RUNNER_TEMP/osr-audit/node_modules/playwright').chromium.executablePath())")"
+          "$RUNNER_TEMP/osr-audit/node_modules/.bin/lhci" collect --url=http://127.0.0.1:8765/ --url=http://127.0.0.1:8765/library/ --url=http://127.0.0.1:8765/contact/ --numberOfRuns=1 --settings.chromeFlags="--no-sandbox"
+          "$RUNNER_TEMP/osr-audit/node_modules/.bin/lhci" upload --target=filesystem --outputDir="$RUNNER_TEMP/osr-reports/lighthouse"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: osr-quality-baseline
+          path: ${{ runner.temp }}/osr-reports/
+          retention-days: 7
