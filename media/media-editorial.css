@@ -1,0 +1,20 @@
+/* OSR editorial press cards: contextual, not actual press photographs. */
+.osr-media-groups{display:grid;gap:36px}
+.osr-media-feature{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:150px;background:linear-gradient(110deg,#143b2b,#296444);border-radius:16px;color:#fff;margin-bottom:14px}
+.osr-media-feature:after{content:"OSR";position:absolute;right:16px;bottom:-25px;font-size:clamp(72px,14vw,138px);font-weight:900;letter-spacing:-.08em;color:#ffffff0b;z-index:-1;pointer-events:none}
+.osr-media-feature.has-photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 45%;z-index:-3}
+.osr-media-feature.has-photo:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#143b2bfa 0%,#143b2beb 43%,#143b2b80 100%);z-index:-2}
+.osr-media-feature-copy{padding:clamp(18px,3vw,30px);min-width:0;width:100%}
+.osr-media-feature .osr-media-kicker{color:#ffd39b;font-weight:750;font-size:12px;letter-spacing:.06em;margin:0 0 6px}
+.osr-media-group .osr-media-feature h2{color:#fff;font-size:clamp(20px,3vw,27px);line-height:1.4;margin:0 0 7px;overflow-wrap:anywhere}
+.osr-media-feature .osr-media-subtitle{color:#f3f6f1;font-size:14px;margin:0 0 8px}
+.osr-media-feature .osr-media-count{display:inline-block;background:#ffffff20;border:1px solid #ffffff40;border-radius:20px;padding:3px 10px;color:#fff;font-size:12px;margin:0}
+.osr-media-image-note{display:block;color:#e0ebdf;font-size:11px;margin-top:8px}
+.osr-media-group .cms-grid{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));align-items:stretch}
+.osr-media-group .cms-card{display:flex;flex-direction:column;gap:8px;border:1px solid #dae3d8;border-radius:14px;padding:20px;background:#fff;box-shadow:0 3px 14px #183b2b08}
+.osr-media-group .cms-card h3{font-size:18px;line-height:1.5;margin:0}
+.osr-media-group .cms-card p:not(.cms-meta){font-size:15px;line-height:1.75;color:#35483d;margin:0 0 8px;word-break:keep-all;overflow-wrap:anywhere}
+.osr-media-group .cms-card .cms-meta{color:#52645a;font-size:12px;line-height:1.6}
+.osr-media-group .cms-card a{font-size:14px;color:#126037;min-height:30px;align-self:flex-start}
+.osr-media-group .cms-card a:last-child{margin-top:auto;font-weight:700}
+@media(max-width:480px){.osr-media-feature{min-height:145px}.osr-media-feature.has-photo:before{background:linear-gradient(90deg,#143b2bfa,#143b2bbd)}.osr-media-group .cms-card{padding:16px}.osr-media-group .cms-card p:not(.cms-meta){font-size:14px}}
