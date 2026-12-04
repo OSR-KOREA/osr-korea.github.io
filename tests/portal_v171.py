@@ -54,7 +54,10 @@ with sync_playwright() as pw:
                             p.wait_for_function("(src)=>Array.from(document.images).some(i=>i.getAttribute('src')===src&&i.complete&&i.naturalWidth>0)",arg=im.get_attribute('src'),timeout=10000)
                             if im.get_attribute('alt') is None: errors.append(f'{route}: missing image alt attribute')
                         except Exception as exc: errors.append(f'{route} {width}: image load {im.get_attribute("src")} {exc}')
-                if route=='/contact/' and (p.locator('#contact-form').is_visible() or not p.locator('#contact-fields').is_disabled()): errors.append('contact not fail-closed')
+                if route=='/contact/':
+                    if p.locator('#contact-form').is_visible() or not p.locator('#contact-fields').is_disabled(): errors.append('contact not fail-closed')
+                    if not p.locator('#contact-email').get_attribute('href').startswith('mailto:'): errors.append('email contact link missing')
+                if p.locator('.osr-footer-info').count() and p.locator('.osr-footer-info a.osr-contact-email').count()!=1: errors.append(f'{route} {width}: footer email missing or duplicated')
                 if route=='/admin/' and p.locator('#cms-login').is_visible(): errors.append('admin not fail-closed')
                 if route=='/search/':
                     p.locator('[name=q]').fill('재난'); p.locator('#portal-search button').click()
