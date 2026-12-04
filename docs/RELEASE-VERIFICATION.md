@@ -41,3 +41,6 @@
 
 ## 관리자 시험 증적 정정
 기존 9개 관리자 시험 중 analytics/contact는 실제 해당 UI가 아닌 세션 종료 분기로 진행되었음을 소스 재검토에서 확인했다. 기존 실행 성공 기록은 보존하되 해당 두 기능의 실질 검증으로 인정하지 않는다. 40ccfec에서 UI 검증 및 미지정 editor 문의 접근 차단을 추가했다. 최신 13개 시험 결과 확인 전 누적 기능 검증 수치를 확정하지 않는다.
+
+## 관리자 정정 시험 최종 결과
+Actions 47448954172 (329c84e) 성공: 페이지 검사 150, 관리자 13, 검색 6 모두 통과. analytics는 격리 설정에서 CSV 다운로드 및 합계 12, date/views 열 검증까지 수행. contact는 상세 및 장기 미종결 표시, 미지정 editor 접근 차단을 검증했다. 운영 analyticsEnabled/contactEnabled는 false 유지. PostgreSQL 파기 재현 시험은 tools/qa-purge.sql 및 독립 CI로 분리하며 운영 함수 직접 실행과 구분한다.
