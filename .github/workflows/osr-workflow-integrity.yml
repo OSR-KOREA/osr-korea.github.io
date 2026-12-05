@@ -1,0 +1,42 @@
+name: OSR workflow integrity
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/**'
+      - 'tools/qa-workflow-integrity.py'
+      - 'tests/test_workflow_integrity.py'
+permissions:
+  contents: read
+concurrency:
+  group: osr-workflow-integrity-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  integrity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install pinned safe YAML parser
+        run: python -m pip install PyYAML==6.0.2
+      - name: Check workflow integrity against approved public site quality policy
+        run: python tools/qa-workflow-integrity.py
+      - name: Validate workflow manipulation contract tests
+        run: python -m unittest discover -s tests -p 'test_workflow_integrity.py' -v
+      - name: Summarize workflow policy
+        if: success()
+        run: |
+          {
+            echo '## OSR CI workflow integrity'
+            echo '- Five essential quality workflows retain required checks'
+            echo '- PR safeguards cannot be silently filtered by paths'
+            echo '- All checked job tokens have read-only permissions'
+            echo '- Note: repository branch protection is still a separate administrator setting'
+          } >> "$GITHUB_STEP_SUMMARY"
