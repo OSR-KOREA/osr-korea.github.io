@@ -135,6 +135,7 @@ class Tests(unittest.TestCase):
         code, report, summary = self._invoke_cli()
         self.assertEqual(code, 0)
         self.assertEqual(report["status"], "PASS")
+        self.assertEqual(report["schema_version"], 2)
         self.assertIn("GitHub 실행 결과", summary)
 
     def test_cli_fails_despite_success_logs_when_one_step_failed(self):
