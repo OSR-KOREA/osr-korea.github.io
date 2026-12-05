@@ -134,6 +134,33 @@ try:
             }""")
             expect(page.locator("#fixture")).to_be_empty()
             assert page.evaluate("ready") == [{"level":"aal1","mfa":False}]
+            page.evaluate("""async () => {
+                const {mountMfaPanel}=await import('/tools/mfa-panel.mjs');
+                window.cleanupCalls=[];
+                window.panel=mountMfaPanel(document.querySelector('#fixture'),{
+                  enroll:async()=>({id:'timeout-fixture',totp:{secret:'FAKE-TIMEOUT'}}),
+                  discardUnverified:async id=>cleanupCalls.push(id)
+                });
+            }""")
+            page.get_by_role("button",name="인증 앱 등록").click()
+            expect(page.get_by_text("FAKE-TIMEOUT")).to_be_visible()
+            page.evaluate("panel.dispose()")
+            expect(page.locator("#fixture")).to_be_empty()
+            page.wait_for_function("window.cleanupCalls.length===1")
+            page.evaluate("panel.dispose()")
+            assert page.evaluate("cleanupCalls") == ["timeout-fixture"]
+            page.evaluate("""async () => {
+                const {mountMfaPanel}=await import('/tools/mfa-panel.mjs');
+                window.cleanupCalls=[];
+                window.panel=mountMfaPanel(document.querySelector('#fixture'),{
+                  discardUnverified:async id=>cleanupCalls.push(id)
+                });
+                window.panel.challenge('previously-verified-fixture');
+                window.panel.dispose();
+            }""")
+            assert page.evaluate("cleanupCalls") == []
+            expect(page.locator("#fixture")).to_be_empty()
+            print(f"PASS MFA external session cleanup, verified-factor preservation {width}")
             print(f"PASS MFA preflight challenge, no-bypass and legacy selection {width}")
             print(f"PASS MFA QR safety, cleanup and uncertain-verification hold {width}")
             page.close()
