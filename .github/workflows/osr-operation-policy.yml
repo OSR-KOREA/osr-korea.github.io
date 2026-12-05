@@ -34,10 +34,10 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - name: Validate 15 operating-policy contracts
-        run: python -m unittest discover -s tests -p 'test_operation_policy.py' -v
       - name: Block unauthorized production mode and domain drift
         run: python tools/qa-operation-policy.py
+      - name: Validate 15 operating-policy contracts
+        run: python -m unittest discover -s tests -p 'test_operation_policy.py' -v
       - name: Summarize approved operating modes
         if: success()
         run: |
