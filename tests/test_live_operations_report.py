@@ -13,6 +13,7 @@ spec.loader.exec_module(monitor)
 
 def records(revision=41, pages=29, link_good=78, link_total=78, path_count=31):
     return {
+        "policy": "OSR configuration policy: PASS; checked files 8; findings 0\n",
         "exposure": "Public source exposure audit: PASS; 118 inspected files; 0 possible exposures\n",
         "revision": (f"PASS {revision} deployed public HTML, search/detail JS and interior CSS assets byte-identical to checked-out revision\n"),
         "public": (f"PASS live public domain smoke: {pages} public pages, SEO, image, 404, RE:CARE\n"),
@@ -26,6 +27,11 @@ class Tests(unittest.TestCase):
         self.assertEqual(result["status"], "PASS")
         self.assertEqual(result["checks"]["revision"]["count"], 41)
         self.assertEqual(result["checks"]["links"]["count"], 78)
+
+    def test_missing_policy_evidence_is_failure(self):
+        report = monitor.evaluate({**records(), "policy": ""})
+        self.assertEqual(report["status"], "FAIL")
+        self.assertEqual(report["checks"]["policy"]["status"], "FAIL")
 
     def test_missing_exposure_is_failure(self):
         report = monitor.evaluate({**records(), "exposure": ""})
