@@ -34,3 +34,19 @@
 - 화면 취소에 따른 서버 해제는 실패 가능하므로 별도 onCleanupError 결과 처리 및 미검증 factor 상태 확인 필요.
 - OTP 검증 요청이 시작되면 취소 버튼을 비활성화하여 모호한 중복 상태를 줄인다.
 - SDK 버전 고정, lockfile, 실제 복구수단, 실패 로그에서 비밀정보 누출 점검, 서버 AAL2 권한정책 및 롤백 준비를 마친 뒤 운영 적용한다.
+
+
+## AAL 로그인 사전검증 및 세션 종료 안전장치 (2026-12-05)
+- `tools/mfa-gate.mjs`: 공식 AAL `currentLevel/nextLevel` 조합에 따라 legacy / enroll / challenge / ready / blocked를 분리한다.
+- `aal1 → aal2`는 verified TOTP factor를 확인해야만 challenge로 진행한다. factor 조회 실패, 불일치, 지원하지 않는 상태는 기존 로그인으로 우회하지 않는다.
+- 사전검증이 진행되는 동안 로그아웃·세션 만료로 AbortSignal이 중단되면 이전 응답으로 인증 화면 또는 관리자 접근 콜백을 재실행하지 않는다.
+- `tools/mfa-panel.mjs` 외부 dispose(로그아웃·세션 만료)는 이번 등록에서 생성된 미검증 factor의 해제를 시도한다. challenge 모드의 기존 verified factor는 삭제하지 않는다.
+- Actions 47452823886: MFA 단위시험 총 23/23 및 320/390/1440px 사전검증 브라우저 시험 통과.
+- Actions 47452927147: 외부 세션 종료 시 신규 factor 정리·기존 factor 보존 Chromium 3개 뷰포트 통과.
+- AbortSignal을 이용한 지연 응답 시험은 추가 작성했으며 최신 실행 증적 확인이 필요하다.
+
+## 운영 인증 연동 전 필수 아키텍처 검토
+- 현재 `cms/api.js`는 Supabase GoTrue REST 로그인 결과의 access token만 메모리에 유지한다. MFA 검증 이후 서버가 발급한 새 AAL2 토큰을 기존 게시물·문의·통계 REST 요청이 사용하도록 통일해야 한다.
+- 공식 Supabase SDK를 별도로 초기화하더라도 SDK 세션과 기존 CMS 토큰이 독립적으로 남아 있으면 프런트엔드 AAL2 표시와 서버 RLS 권한이 일치하지 않을 수 있다. **인증 세션의 단일 소유자 또는 검증된 토큰 이관 규약이 확립되기 전 운영 연계 금지**.
+- 이 단계의 `onReady` 콜백은 UI 전용이며 서버 RLS 승인 및 실제 인증 검증을 대체하지 않는다.
+- 공식 SDK 의존성 버전·lockfile 및 자동 갱신·영구 저장 설정, 실제 로그인 후 토큰 교체·만료·로그아웃 회귀시험을 완료할 것.
