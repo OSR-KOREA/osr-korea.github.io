@@ -50,6 +50,15 @@ for(const url of urls){
   assert.doesNotMatch(footer,/조상일 강사|온라인 접수 상태는 문의 페이지 참고/);
  });
 }
+test('dynamic post route is noindex and uses current version/contact details',()=>{
+ const html=read('post/index.html');
+ assert.equal(canonical(html),site+'/post/');
+ assert.match(html,/<meta name="robots" content="noindex,follow">/);
+ assert.match(html,/<small>대외 소통 담당: 조상일 전문위원<\/small>/);
+ assert.match(html,/<a class="osr-contact-email" href="\/contact\/#email-inquiry">/);
+ assert.match(html,/© 2026 Korean Outdoor Safety Research · V1\.8\.0/);
+ assert.match(html,/src="\/portal\/post\.js\?v=20261205detail2"/);
+});
 test('404 social metadata uses canonical domain, but must not be indexed',()=>{
  const html=read('404.html');
  assert.equal(meta(html,'property','og:url'),site+'/404.html');
