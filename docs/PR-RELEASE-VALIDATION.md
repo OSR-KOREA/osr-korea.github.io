@@ -1,0 +1,57 @@
+# OSR 홈페이지 Pull Request 방식 배포 검증 운영기록
+
+기준일: 2026-12-06(KST)  
+적용 저장소: `OSR-KOREA/osr-korea.github.io`  
+사용 환경: 공개 홈페이지 `https://osr.co.kr/`, 별도 RE:CARE 데모 `https://osr-korea.github.io/RECARE/`
+
+## 1. 이 문서의 목적
+
+`main` 직접 커밋에 의존하던 기존 업무를 **변경 브랜치 → Pull Request → 3개 독립 필수 검사 확인 → 병합 → 운영 도메인 재검증**으로 전환할 수 있는지 실제 문서 변경을 통해 시험한다.
+
+이 기록은 GitHub 브랜치 보호를 무단 활성화하지 않으며, 서비스의 화면·CSS·DB·개인정보 안내·관리자 권한·RE:CARE 코드를 변경하지 않는다. PR 기능과 워크플로의 동작 검증만 다룬다.
+
+## 2. 검증 대상 변경
+
+- 작업 브랜치: `qa/pr-release-evidence-20261206`
+- 변경 범위: 이 운영기록 문서와 README의 관리 문서 색인 링크.
+- 공식 도메인·사이트맵·문의/통계/MFA 설정·RE:CARE 연결: 변경 없음.
+- 외부 비용·새 저장소·새 데이터베이스·실 사용자 데이터 처리: 없음.
+
+## 3. PR에서 확인할 세 가지 검사
+
+| GitHub Actions 워크플로 | 검사 Job 이름 | 수용 기준 |
+|---|---|---|
+| OSR operational governance | `osr-policy-check` | 운영 정책 15개 계약시험 통과·8개 운영 파일 불변 확인 |
+| OSR browser QA | `browser` | 비밀키 검사·핵심 CSS 동등성·150개 화면 조합·방문자 동선·검색·관리자 인증 모의시험 통과 |
+| OSR accessibility and performance baseline | `audit` | 접근성 자동검사 58개 조합 위반 0건·Lighthouse 3개 페이지 × 3회 성능 예산 통과 |
+
+**문서만 수정하는 PR에도 세 검사 모두 실행되는 것**이 핵심이다. 브라우저/거버넌스 필수 검사는 PR 경로 필터가 없으며 접근성 품질 워크플로도 모든 PR을 검사하도록 설정되어 있다.
+
+## 4. 검증 완료 후 병합 수용 절차
+
+1. [ ] 변경 파일이 운영기록·README 문서로 한정되는지 확인.
+2. [ ] 해당 PR의 세 검사에서 Job 상태가 모두 **success**인지 확인.
+3. [ ] 어떤 검사가 skip/pending/cancelled/failure이면 병합하지 않고 근거를 확인.
+4. [ ] 문서 내용에 실제 검증하지 않은 기능을 완료라고 기록하지 않았는지 검토.
+5. [ ] 3개 검사 통과와 변경 범위 제한이 확인되면 PR 병합을 검토.
+6. [ ] 병합 뒤 `main`의 공개 운영 정책 QA를 재확인하고, 운영 홈페이지의 화면·CMS·RE:CARE가 바뀌지 않았는지 점검.
+7. [ ] 실패 시 마지막 성공 커밋으로 되돌릴 수 있도록 PR 번호·병합 SHA·실행 URL을 관리 기록에 보존.
+
+## 5. 중요한 한계
+
+- Pull Request 검사가 성공해도 **실제 GitHub Branch Protection이 설정되었다는 의미는 아니다**. 강제 보호 설정은 운영 권한자의 별도 승인 및 GitHub 저장소 설정이 필요하다.
+- 실제 관리자 계정 MFA 강제·Supabase DB RLS 운영·이메일 발송·민감정보 처리는 이번 검증 대상이 아니다.
+- Lighthouse 결과는 GitHub Actions 로컬 환경의 **실험실 성능**이다. 공개 CrUX 실사용자 데이터는 별도 API 연계 전까지 확보를 주장하지 않는다.
+- 예약 실행은 GitHub Actions 자체 스케줄이며 메시지/이메일 자동 알림이 아니다.
+
+## 6. 실패 대응
+
+| 상태 | 우선 처리 |
+|---|---|
+| 거버넌스 실패 | 공개 설정 변경, CNAME·RE:CARE 링크·문의 양식·개인정보 안내 문구 수정 여부 검토 |
+| 브라우저 QA 실패 | 수정 파일 영향 확인, CSS 생성/스크린샷·자원 주소·콘텐츠 검색·인증 모의테스트 실패 원인 분리 |
+| 접근성·성능 QA 실패 | axe 위반 경로·요소 확인, LCP·CLS 3회 중앙값 비교, 임의로 허용 기준 상향 금지 |
+| PR 체크 미실행 | 워크플로 `pull_request` 이벤트와 Check job 이름·실행 권한을 확인. 임의 병합 금지 |
+| 배포 검증 실패 | 소스/실제 CDN 파일 비교, GitHub Pages 배포 상태 확인, 필요시 승인된 롤백 절차 |
+
+관련 운영 기준: [브랜치 보호 준비서](BRANCH-PROTECTION-READY.md), [성능 회귀 기준](PERFORMANCE-GATES.md), [정기 운영점검](OPERATIONS-MONITORING.md).
