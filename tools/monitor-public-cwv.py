@@ -41,7 +41,7 @@ def parse_record(body, scope, device):
             raise MonitorError("Unexpected CrUX percentile value")
         results[name] = {"p75": p75, "rating": "good" if p75 is not None and p75 <= good
                          else "needs_attention" if p75 is not None else "unavailable"}
-    period = record.get("collectionPeriod", {})
+    period = record.get("collectionPeriod") or {}
     def date_part(value):
         if not isinstance(value, dict):
             return None
@@ -130,6 +130,14 @@ def markdown(report):
                    + entry["status"] + " | " + " | ".join(values) + " |")
     if report["status"] == "not_configured":
         out.append("- 활성화 필요: OSR_CRUX_API_KEY GitHub Actions Secret 설정. 키가 없으면 외부 요청 0건.")
+    available_periods = [item.get("period") for item in report["records"]
+                         if item.get("status") == "available" and item.get("period")]
+    if available_periods:
+        dates = [(p.get("first"), p.get("last")) for p in available_periods
+                 if p.get("first") and p.get("last")]
+        if dates:
+            out.append("- 측정 집계 기간: " + min(p[0] for p in dates)
+                       + " ~ " + max(p[1] for p in dates))
     if report["status"] == "no_data":
         out.append("- 표본 부족은 속도 0ms나 100점이 아님. 과도한 방문자 트래킹 없이 차후 재확인.")
     if report["status"] == "error":
