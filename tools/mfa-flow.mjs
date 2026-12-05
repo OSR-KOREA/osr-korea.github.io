@@ -11,6 +11,8 @@ export function createMfaFlow(auth) {
     async factors(){return unwrap(await auth.mfa.listFactors())},
     async assurance(){return unwrap(await auth.mfa.getAuthenticatorAssuranceLevel())},
     async enroll(){return exclusive(async()=>unwrap(await auth.mfa.enroll({factorType:"totp",friendlyName:"OSR 관리자"})))},
+    // Only call for the factor ID returned by this enrollment attempt, before successful verification.
+    async discardUnverified(factorId){return exclusive(async()=>unwrap(await auth.mfa.unenroll({factorId:validId(factorId)})))},
     async verify(factorId,code){return exclusive(async()=>{
       validId(factorId);
       if(typeof code!=="string"||!/^\d{6}$/.test(code))throw new Error("6자리 인증번호를 입력하세요");
