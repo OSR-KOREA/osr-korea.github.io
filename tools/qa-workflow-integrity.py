@@ -188,10 +188,10 @@ def inspect(root: Path):
         got = _commands(steps)
         for cmd in expected["commands"]:
             candidates = [actual for actual in got if actual.startswith(cmd) and
-                          (len(actual) == len(cmd) or actual[len(cmd)] in " \\t\\|&;")]
+                          (len(actual) == len(cmd) or actual[len(cmd)] in " \t\\|&;")]
             if not candidates:
                 issues.append(prefix + "required check command missing: " + cmd)
-            elif any(re.search(r"\\|\\||;\\s*(?:true|:)(?=\\s|$)", actual) for actual in candidates):
+            elif any(re.search(r"\|\||;\s*(?:true|:)(?=\s|$)", actual) for actual in candidates):
                 issues.append(prefix + "mandatory check command may not ignore failure: " + cmd)
         names = {step.get("name") for step in steps if isinstance(step, dict)}
         for title in expected.get("step_names", []):
