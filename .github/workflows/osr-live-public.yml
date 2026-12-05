@@ -42,12 +42,14 @@ jobs:
           python-version: '3.12'
       - name: Verify approved operating policy for public deployment
         id: check_policy
+        shell: bash
         run: |
           set -o pipefail
           python tools/qa-operation-policy.py 2>&1 | tee "$RUNNER_TEMP/osr-policy.log"
           python -m unittest discover -s tests -p 'test_operation_policy.py' -v
       - name: Reject possible private credentials in publishable files
         id: check_exposure
+        shell: bash
         run: |
           set -o pipefail
           python -m unittest discover -s tests -p 'test_public_exposure.py' -v
@@ -56,17 +58,20 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_live_operations_report.py' -v
       - name: Wait for latest HTML and static asset revision on public CDN
         id: check_revision
+        shell: bash
         run: |
           set -o pipefail
           python -u tools/qa-live-revision.py 2>&1 | tee "$RUNNER_TEMP/osr-revision.log"
       - name: Verify published HTTPS domain, sitemap, social preview, 404 and RECARE
         id: check_public
+        shell: bash
         if: always()
         run: |
           set -o pipefail
           python -u tools/qa-live-public.py 2>&1 | tee "$RUNNER_TEMP/osr-public.log"
       - name: Verify deployed same-origin links and static resources
         id: check_links
+        shell: bash
         if: always()
         run: |
           set -o pipefail
