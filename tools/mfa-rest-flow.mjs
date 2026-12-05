@@ -60,7 +60,7 @@ export function createCmsRestMfaFlow(cms){
   })},
   async verify(id,code){return one(async()=>{
    const encoded=idOf(id);
-   if(typeof code!=="string"||!/^\\d{6}$/.test(code))throw Error("6자리 인증번호를 입력하세요");
+   if(typeof code!=="string"||!/^\d{6}$/.test(code))throw Error("6자리 인증번호를 입력하세요");
    sameSession();
    if(!pending.has(id)){
     const verified=(await user()).factors.some(f=>f.id===id&&f.status==="verified"&&f.factor_type==="totp");
