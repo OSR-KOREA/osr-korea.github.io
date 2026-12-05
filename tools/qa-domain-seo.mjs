@@ -39,12 +39,12 @@ for(const url of urls){
  });
 }
 for(const url of urls){
- const relative=new URL(url).pathname.replace(/^\\//,'');
+ const relative=new URL(url).pathname.replace(/^\//,'');
  test('static footer contact matches approved OSR role and mail route '+relative,()=>{
   const html=read(path.join(relative,'index.html'));
-  assert.match(html,/<small>대외 소통 담당: 조상일 전문위원<\\/small>/);
-  assert.match(html,/<a class="osr-contact-email" href="\\/contact\\/#email-inquiry">/);
-  assert.match(html,/<a href="\\/contact\\/">연구·교육 협력 안내<\\/a>/);
+  assert.match(html,/<small>대외 소통 담당: 조상일 전문위원<\/small>/);
+  assert.match(html,/<a class="osr-contact-email" href="\/contact\/#email-inquiry">/);
+  assert.match(html,/<a href="\/contact\/">연구·교육 협력 안내<\/a>/);
   assert.doesNotMatch(html,/조상일 강사|온라인 접수 상태는 문의 페이지 참고/);
  });
 }
