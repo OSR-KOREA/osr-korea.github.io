@@ -23,6 +23,7 @@ GitHub Pages 정적 홈페이지. 기존 콘텐츠와 디자인, 공개 승인�
 - [성능 회귀 방지 및 운영 판정 기준](docs/PERFORMANCE-GATES.md)
 - [통합 운영점검·사고 대응 매뉴얼](docs/OPERATIONS-MONITORING.md)
 - [브랜치 보호·필수 검사 적용 준비서](docs/BRANCH-PROTECTION-READY.md)
+- [PR 기반 변경 검증·병합 승인 체크리스트](docs/PR-RELEASE-VALIDATION.md)
 
 ## 현재 운영 기준 — V1.8.0 (2026-12-05 KST)
 - 운영 정책 전용 필수 검사 준비: `OSR operational governance / osr-policy-check`(15개 시험) 및 현장 공개 설정 8개 파일 검사. 모든 PR에서 거부·승인 여부와 관계없이 검사 실행. 브라우저 QA도 모든 PR에서 실행하도록 변경. **브랜치 보호 규칙 자체는 아직 활성화하지 않음**. [운영 정책 Actions](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47543854696), [배포 5대 증빙 Actions](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47543776802).
