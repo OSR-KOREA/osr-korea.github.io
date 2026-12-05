@@ -47,6 +47,19 @@ def expected_pages():
         url=BASE+"/"+endpoint
         if url not in known:
             pages.append((url,ROOT/relative))
+    # Include highest-risk public styles and hero imagery in deployment parity.
+    # The critical stylesheet is inlined in HTML but also committed as a
+    # reproducible build asset; it must match the deployed artifact.
+    for relative in (
+        "assets/home-bundle.css",
+        "assets/home-critical.css",
+        "assets/photos/geumgang-sejonbong.webp",
+        "assets/photos/geumgang-sejonbong-960.webp",
+        "assets/photos/geumgang-sejonbong-1280.webp",
+    ):
+        url = BASE + "/" + relative
+        if url not in {page_url for page_url, _ in pages}:
+            pages.append((url, ROOT / relative))
     return pages
 
 
