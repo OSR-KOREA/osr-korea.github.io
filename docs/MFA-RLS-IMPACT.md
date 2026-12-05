@@ -53,7 +53,7 @@
 ## 4. 실행과 롤백
 
 1. 현행 정책 DDL, `pg_policies`, GRANT, Storage 정책, RLS 상태를 백업하고 승인된 테스트 공간에 재현한다.
-2. `tools/qa-mfa-rls.sql`의 임시 PostgreSQL 17 시험을 통과시킨다. Storage 전용 격리시험은 `tools/qa-mfa-storage.sql`로 별도 검증한다.
+2. `tools/qa-mfa-rls.sql`과 `tools/qa-mfa-storage.sql`의 PostgreSQL 17 임시 데이터베이스 격리시험을 통과시킨다.
 3. 실제 인증 앱 2개와 각 기기 재로그인, AAL2 JWT 교체, 편집 기능·사진업로드·공개 열람 복합 시험을 완료한다.
 4. 최초 1개 계정만 존재할 때 서버 측 강제를 적용하지 않는다. 비상 관리자 및 장애복구 절차를 승인받는다.
 5. 승인된 유지보수 창에서만 단계별 배포한다. 각 단계 후 비로그인 공개열람과 관리자 기능을 점검한다.
@@ -71,3 +71,14 @@
 - [ ] 운영·보안 담당자의 정책 적용 및 롤백 승인
 
 참고: [Supabase MFA 공식 가이드](https://supabase.com/docs/guides/auth/auth-mfa) / [OSR 보안 승인 체크리스트](SECURITY-ACCEPTANCE.md) / [MFA 복구 검증서](MFA-RECOVERY-DRILL.md)
+
+## 6. 저장소 격리시험 및 운영 정책 분석 증적
+
+- Actions **47460834398** 통과. 독립 PostgreSQL 17에서 기존 `tools/qa-mfa-rls.sql`과 신규 `tools/qa-mfa-storage.sql` 모두 성공, 각각 트랜잭션 `ROLLBACK`.
+- 익명 방문자: OSR 공개 게시물에 연결된 이미지 열람 유지, 비공개 이미지 접근 불가
+- AAL1 인증 사용자: 공개 이미지와 **다른 버킷** 기존 접근 유지, OSR 초안 이미지 조회 및 `osr-media` 업로드 차단
+- AAL2 인증 사용자: 기존 owner/editor 허용정책 범위에서 초안 이미지 조회 및 원래의 UUID 기반 JPG 경로 규칙에 따른 업로드 가능
+- `storage.objects`의 기존 5개 permissive 격리 정책 보존을 확인했으며, 테스트용 다른 버킷 접근도 제한되지 않음을 확인했다.
+- Storage 및 콘텐츠 RLS 검사 모두 **가상 정책·가상 데이터** 재현시험이다. 운영 프로젝트에는 정책을 생성하거나 변경하지 않았다.
+
+2026-12-05 운영 읽기 전용 재진단에서는 미래 일자에 공개 예정인 공지와 그 이미지가 모두 0건이었다. 향후 공개예약 공지의 이미지 접근은 게시물 RLS와 Storage 정책이 동일한 공개 조건을 충족하는지 별도 확인한다.
