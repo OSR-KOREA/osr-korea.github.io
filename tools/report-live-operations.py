@@ -14,6 +14,10 @@ import re
 from zoneinfo import ZoneInfo
 
 CHECKS = {
+    "exposure": (
+        re.compile(r"^Public source exposure audit: PASS; (\d+) inspected files; 0 possible exposures$", re.M),
+        25,
+    ),
     "revision": (
         re.compile(r"^PASS (\d+) deployed public HTML, search/detail JS and interior CSS assets byte-identical to checked-out revision$", re.M),
         41,
@@ -79,13 +83,14 @@ def markdown(report):
         "- 점검 결과: **" + report["status"] + "**",
         "- 점검일시(KST): " + report["checked_kst"],
         "- 대상: https://osr.co.kr/",
-        "- 검증 유형: 배포 소스 일치 · HTTPS/공개 페이지 · 내부 링크·정적 자원",
+        "- 검증 유형: 공개 인증정보 노출 · 배포 소스 일치 · HTTPS/공개 페이지 · 내부 링크·정적 자원",
         "- 방문자 개인정보, 세션, 인증, 실제 이용자 Core Web Vitals를 측정하지 않음",
         "",
         "| 검사 | 판정 | 확인 개수 | 비고 |",
         "|---|---|---:|---|",
     ]
     labels = {
+        "exposure": "공개 코드·문서 비밀키 노출 검사",
         "revision": "실제 배포 파일/소스 일치",
         "public": "공개 페이지·SEO·RE:CARE",
         "links": "링크·정적 자원",
