@@ -16,6 +16,7 @@ on:
       - 'portal/**'
       - 'tools/qa-auth.py'
       - 'tools/qa-search.py'
+      - 'tools/qa-public-journeys.py'
       - 'tools/qa-release.py'
       - 'tools/qa-home-css.py'
       - 'site-menu.json'
@@ -51,3 +52,5 @@ jobs:
 
       - name: Verify library and integrated search
         run: python tools/qa-search.py
+      - name: Verify visitor navigation, contact and search journeys
+        run: python tools/qa-public-journeys.py
