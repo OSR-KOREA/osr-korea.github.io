@@ -1,5 +1,12 @@
 # OSR 홈페이지 변경이력
 
+## 공개 CrUX 실측 지표 자동 점검체계 — 2026-12-06 (KST)
+- Google CrUX 무료 공개 집계를 조회하는 읽기 전용 모니터링 코드 추가. LCP·INP·CLS(p75), origin·3개 공개 경로, 모바일·PC 구분, 주간 월요일 11:13(KST) 및 수동 점검 지원.
+- API 키는 GitHub Actions 비밀키(`OSR_CRUX_API_KEY`)만 사용. 미설정 시 외부 요청 0건·미설정 표시. 표본 부족 404, 기타 API 장애, 누락 지표를 구분하고 집계기간을 기록.
+- 오프라인 계약시험 **11/11** 및 API 키 부재 실운영 경로검사 통과([Actions 47541817548](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47541817548)). 방문자 추적, Supabase analytics, 이메일 기능 및 RE:CARE 미변경.
+- 연구자료실·문의 성능은 기존 Lighthouse 3회 100점(47503313924)으로 추가 CSS 비차단 변경은 보류. CrUX 실제 실측값 확보 후 병목에 맞춰 재판정.
+- 운영 등록 안내·기준: `docs/PUBLIC-CWV-OPERATIONS.md`. 현재 API 키 연결 및 실제 방문자 집계 수치 취득을 완료로 주장하지 않음.
+
 ## V1.8.0 메인 Critical CSS 비차단 전달 — 2026-12-05 (KST)
 - 메인 첫 화면 핵심 스타일 22,901B(285개 규칙) 인라인화, 전체 기존 CSS 62,515B는 미변경으로 유지하면서 비차단 로딩 전환. JavaScript 없는 환경에 `noscript` fallback 제공.
 - 320·390·768·1440px 최초 페인트/전체 CSS 완료 및 390px JavaScript 미사용 화면의 픽셀 차이 0%. CSS 중복 요청 없음(브라우저 QA 47503313992 성공).
