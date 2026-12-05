@@ -207,11 +207,17 @@ def inspect(root: Path):
                 issues.append(prefix + "mandatory CI step must not ignore failure: " + label)
         if filename == "osr-live-public.yml":
             joined = "\n".join(str(step.get("run", "")) for step in steps if isinstance(step, dict))
-            for needed in ('--policy ', '--exposure ', '--revision ', '--public ', '--links ', '--json ', '--md '):
+            for needed in ('--policy ', '--exposure ', '--revision ', '--public ', '--links ', '--json ', '--md ',
+                           '--outcome-policy ', '--outcome-exposure ', '--outcome-revision ',
+                           '--outcome-public ', '--outcome-links '):
                 if needed not in joined:
                     issues.append(prefix + "operator report missing evidence input " + needed)
             artifacts = [step for step in steps if isinstance(step, dict)
                          and str(step.get("uses", "")).startswith("actions/upload-artifact@")]
+            required_step_ids = {"check_policy", "check_exposure", "check_revision", "check_public", "check_links"}
+            present_step_ids = [step.get("id") for step in steps if isinstance(step, dict) and step.get("id")]
+            if not required_step_ids.issubset(present_step_ids) or len(present_step_ids) != len(set(present_step_ids)):
+                issues.append(prefix + "live monitoring stage IDs missing or duplicated")
             if not artifacts or not any(step.get("if") == "always()" for step in artifacts):
                 issues.append(prefix + "failure artifacts must be published on all runs")
     return {"status": "PASS" if not issues else "FAIL",
