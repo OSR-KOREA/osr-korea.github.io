@@ -13,9 +13,20 @@ export async function showBackupEnrollment({
   throw Error(initialMode?'기존 로그인 이후 첫 인증 앱을 등록하세요.':'추가 인증 완료 후 예비 인증 앱을 등록하세요.');
  if(signal?.aborted)throw Error('관리자 세션이 종료되었습니다.');
  const e=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
+ const expectedGeneration=cms.sessionGeneration();
+ // Do not rely on a button hidden in admin.js. RLS must validate owner role
+ // before this module offers enrollment, including when imported directly.
+ const owners=await cms.request('/rest/v1/osr_admins?select=role&role=eq.owner&limit=1',{auth:true});
+ if(signal?.aborted||cms.sessionGeneration()!==expectedGeneration||
+    cms.sessionLevel()!==(initialMode?'aal1':'aal2'))
+   throw Error('관리자 세션이 종료되었습니다.');
+ if(!Array.isArray(owners)||owners.length!==1||owners[0]?.role!=='owner')
+   throw Error('최고관리자 승인 계정만 인증 앱을 등록할 수 있습니다.');
  const flow=createCmsRestMfaFlow(cms);
  const initial=await flow.factors();
- if(signal?.aborted||cms.sessionLevel()!==(initialMode?'aal1':'aal2'))throw Error('관리자 세션이 종료되었습니다.');
+ if(signal?.aborted||cms.sessionGeneration()!==expectedGeneration||
+    cms.sessionLevel()!==(initialMode?'aal1':'aal2'))
+   throw Error('관리자 세션이 종료되었습니다.');
  const originals=new Set(initial.totp.map(f=>f.id));
  if(initialMode && initial.all.some(f=>f.status==='verified'))throw Error('이미 등록된 인증 앱을 먼저 확인하세요.');
  if(!initialMode && !originals.size)throw Error('기존 인증 앱 등록이 확인되지 않았습니다.');
