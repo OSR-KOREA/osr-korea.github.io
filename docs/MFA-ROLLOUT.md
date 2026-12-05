@@ -101,3 +101,14 @@
 - 게시물·Storage 제한정책: Actions **47460834398**, PostgreSQL 17 임시 DB 격리 검증 성공. 공개 이미지/다른 버킷 읽기 유지, AAL1 초안 이미지·업로드 차단, AAL2 허용정책 내 접근 유지. 운영 정책 변경은 없음.
 - 실제 `public` OSR 테이블 9개 및 `storage.objects` 미디어 관련 정책 3개 적용 영향분석은 [MFA-RLS-IMPACT.md](MFA-RLS-IMPACT.md)에 분리 기록했다.
 - **운영 적용 보류 조건 유지:** 최고관리자 실제 인증 앱 2대 등록·재로그인, 유출 비밀번호 보호 설정 보완, 문의 관리 별도 인증 연계, 서버 RLS 정책의 권한·공개 콘텐츠 보존 및 롤백 승인 필요.
+
+
+## 2026-12-05 MFA 등록 취소 경합 최종 보완 및 문의관리 권한
+
+- 명시적 등록 취소 과정에서 `tools/mfa-panel.mjs`는 대기 중인 `POST /auth/v1/factors` 응답과 해당 factor의 `DELETE` 결과를 확인한 후 세션 종료를 통지한다. 등록 중 취소 화면은 '등록 취소 중' 상태를 표시한다.
+- Actions **47461519525 성공**: MFA 단위시험 60/60, 등록·삭제 응답을 각각 지연시킨 Chromium 및 실제 CMS 로그인 화면 회귀시험 포함 관리자 인증 23/23 통과.
+- 네트워크 강제 단절/서버 응답 불명확/세션 만료의 경우 삭제 성공이 보장되지 않는다. 미검증 수단은 운영자가 `docs/MFA-RECOVERY-DRILL.md` 절차에 따라 확인한다.
+- `cms/contact-admin.js`는 별도 Supabase Auth 세션이 아닌 기존 CMS 세션을 공유한다. 문의 관련 데이터는 기존 `osr_private.can_contact()` 권한과 AAL2의 교집합을 검증해야 한다.
+- Actions **47461662999 성공**: PostgreSQL 17 격리 DB에서 문의 관리 익명/담당자 AAL1·AAL2/비담당 editor/owner 다섯 흐름의 RLS 정책 모의시험 통과. 기존 허용정책 보존·ROLLBACK 확인. **운영 RLS 변경 아님**.
+- 보안 함수 권한 검토: `role_for_current_user()`의 anon EXECUTE 권한 존재를 확인, 최소권한 재검토 필요. 해당 함수는 JWT 사용자 본인 역할을 조회하며 이 사실만으로 정보 유출은 확정할 수 없다.
+- 운영 기능 스위치 `mfaEnabled:false`, `mfaEnrollmentRequired:false` 유지. 관리자 계정 1, 인증 앱 verified 0, unverified 0 상태. 사용자 승인 없는 실제 factor 등록과 서버 강제 정책은 계속 금지한다.
