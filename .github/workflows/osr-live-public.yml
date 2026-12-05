@@ -13,14 +13,22 @@ on:
       - 'tools/qa-live-public.py'
       - 'tools/qa-live-links.py'
       - 'tools/qa-live-revision.py'
+      - 'tools/report-live-operations.py'
+      - 'tests/test_live_operations_report.py'
       - '.github/workflows/osr-live-public.yml'
   workflow_dispatch:
+  schedule:
+    # Monday and Thursday at 11:31 KST (02:31 UTC); time may be delayed by Actions.
+    - cron: '31 2 * * 1,4'
 permissions:
   contents: read
+concurrency:
+  group: osr-live-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v6
         with:
@@ -28,9 +36,32 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - name: Wait for latest HTML revision to appear on production CDN
-        run: python -u tools/qa-live-revision.py
-      - name: Verify deployed HTTPS domain, sitemap, social preview, 404, RECARE
-        run: python -u tools/qa-live-public.py
-      - name: Verify deployed same-origin page links and static assets
-        run: python -u tools/qa-live-links.py
+      - name: Verify report fail-closed contracts
+        run: python -m unittest discover -s tests -p 'test_live_operations_report.py' -v
+      - name: Wait for latest HTML and static asset revision on public CDN
+        run: python -u tools/qa-live-revision.py 2>&1 | tee "$RUNNER_TEMP/osr-revision.log"
+      - name: Verify published HTTPS domain, sitemap, social preview, 404 and RECARE
+        if: always()
+        run: python -u tools/qa-live-public.py 2>&1 | tee "$RUNNER_TEMP/osr-public.log"
+      - name: Verify deployed same-origin links and static resources
+        if: always()
+        run: python -u tools/qa-live-links.py 2>&1 | tee "$RUNNER_TEMP/osr-links.log"
+      - name: Issue operator-readable health verdict
+        if: always()
+        run: |
+          python tools/report-live-operations.py \
+            --revision "$RUNNER_TEMP/osr-revision.log" \
+            --public "$RUNNER_TEMP/osr-public.log" \
+            --links "$RUNNER_TEMP/osr-links.log" \
+            --json "$RUNNER_TEMP/osr-live-health.json" \
+            --md "$RUNNER_TEMP/osr-live-health.md"
+          cat "$RUNNER_TEMP/osr-live-health.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: osr-live-public-health
+          path: |
+            ${{ runner.temp }}/osr-live-health.json
+            ${{ runner.temp }}/osr-live-health.md
+          retention-days: 30
+          if-no-files-found: ignore
