@@ -78,7 +78,7 @@ try:
             assert page.get_by_role("img",name="인증 앱 등록용 QR코드").count() == 0
             page.get_by_role("button",name="취소").click()
             page.wait_for_function("window.result.length===2")
-            assert page.evaluate("result") == ["cancel","cleanup-error"]
+            assert page.evaluate("result") == ["cleanup-error","cancel"]
             assert page.evaluate("cleanupCalls") == ["unsafe-test"]
             page.evaluate("""async () => {
                 const {mountMfaPanel}=await import('/tools/mfa-panel.mjs');
