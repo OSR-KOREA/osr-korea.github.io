@@ -83,8 +83,10 @@ def main():
     sitemap = [x.text for x in root.findall("s:url/s:loc", ns)]
     if len(sitemap) < 25:
         raise AssertionError("Public sitemap missing entries")
+    # Functional public routes may intentionally be excluded from SEO indexing.
+    functional=[url for url in (BASE+"/search/",BASE+"/post/") if url not in sitemap]
     targets = {}
-    for page_url in sitemap:
+    for page_url in sitemap+functional:
         page = urllib.parse.urlsplit(page_url).path or "/"
         status, final, body = request(page_url)
         if status != 200 or urllib.parse.urlsplit(final).hostname != "osr.co.kr":
@@ -97,7 +99,7 @@ def main():
                 continue
             targets.setdefault(target, []).append((page, kind))
     # Avoid repeatedly fetching repeated site-wide headers/footers.
-    print(f"Public sitemap pages: {len(sitemap)}; unique internal links and assets: {len(targets)}", flush=True)
+    print(f"Public sitemap pages: {len(sitemap)}, functional routes: {len(functional)}; unique internal links and assets: {len(targets)}", flush=True)
     errors = []
     with ThreadPoolExecutor(max_workers=8) as pool:
         futures = [pool.submit(probe, url) for url in targets]
@@ -110,7 +112,7 @@ def main():
         print(f"FAIL {url} from {sources}: {error}", flush=True)
     if errors:
         raise AssertionError(f"{len(errors)} deployed internal links/assets failed out of {len(targets)}")
-    print(f"PASS deployed internal links and assets {len(targets)}/{len(targets)} across {len(sitemap)} public pages", flush=True)
+    print(f"PASS deployed internal links and assets {len(targets)}/{len(targets)} across {len(sitemap)+len(functional)} public pages", flush=True)
 
 
 if __name__ == "__main__":
