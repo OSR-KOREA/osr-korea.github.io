@@ -245,7 +245,7 @@ def inspect(root: Path):
                 if not any(line.startswith(command + " ") and
                            " | tee " in line for line in executable):
                     issues.append(prefix + "live probe logging pipeline changed: " + name)
-                if re.search(r"(?m)^\\s*set\\s+\\+e(?:\\s|$)", run_text):
+                if re.search(r"(?m)^\s*set\s+\+e(?:\s|$)", run_text):
                     issues.append(prefix + "live probe disables errexit: " + name)
                 if step.get("shell") != "bash":
                     issues.append(prefix + "live probe shell is not explicit bash: " + name)
