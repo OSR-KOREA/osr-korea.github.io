@@ -23,6 +23,7 @@ GitHub Pages 정적 홈페이지. 기존 콘텐츠와 디자인, 공개 승인�
 - [성능 회귀 방지 및 운영 판정 기준](docs/PERFORMANCE-GATES.md)
 - [통합 운영점검·사고 대응 매뉴얼](docs/OPERATIONS-MONITORING.md)
 - [브랜치 보호·필수 검사 적용 준비서](docs/BRANCH-PROTECTION-READY.md)
+- [GitHub Actions 검증체계 무결성 운영기준](docs/CI-WORKFLOW-INTEGRITY.md)
 - [PR 기반 변경 검증·병합 승인 체크리스트](docs/PR-RELEASE-VALIDATION.md)
 
 ## 현재 운영 기준 — V1.8.0 (2026-12-05 KST)
