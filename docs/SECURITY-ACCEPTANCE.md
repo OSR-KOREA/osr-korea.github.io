@@ -31,3 +31,11 @@
 - 2026-12-05 OSR Supabase 읽기 전용 검사: 관리자 1, verified MFA 0, unverified MFA 0. 운영 인증 변경 없음.
 - 보안 Advisor 경고 `auth_leaked_password_protection` 1건 유지. 지원 요금제/계정 정책 확인 후 활성화 검토.
 - 출시 전 필수: 인증 SDK 버전·lockfile, 인증 토큰 메모리 관리와 만료 대응, 실제 등록·재로그인·복구 확인, 정리 실패 메시지 운영 표시, AAL2 서버 RLS 승인 및 롤백 검증.
+
+
+## 2026-12-05 MFA 로그인 분기 및 세션 중단 검증
+- Actions 47453024022: MFA 단위시험 26/26, Playwright Chromium 320/390/1440px 통과. 등록된 TOTP의 OTP challenge, 미확인 factor의 우회 차단, AbortSignal에 의한 비동기 결과 폐기, 세션 외부 종료 후 신규 미검증 factor 정리·기존 verified factor 보존을 포함한다.
+- 운영 관리자 로그인은 계속 기존 `cms/api.js` GoTrue REST 메모리 토큰을 사용한다. 격리 MFA SDK 모듈과 운영 세션을 연결하지 않았으므로 실사용 MFA로 판정 금지.
+- **출시 차단조건:** AAL2 확인 후 REST 요청에 실제 AAL2 access token이 적용되는 단일 인증세션 구조를 구현·시험해야 한다. 두 개의 별도 클라이언트 토큰 상태로 MFA 적용 금지.
+- 공식 SDK 버전/lockfile, 오프라인 OTP/복구, 관리자 실계정 재로그인, 관리자 권한 및 RLS 회귀검증을 마치기 전 AAL2 restrictive RLS 정책 실행 금지.
+- 2026-12-05 읽기 전용 보안 진단: verified MFA 0, unverified MFA 0, `auth_leaked_password_protection` WARN 1 유지. 임의의 운영 설정 변경 없음.
