@@ -12,8 +12,8 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parent.parent
-EXTENSIONS = {".html", ".js", ".css", ".json", ".xml", ".txt", ".map"}
-SKIP_DIRS = {".git", ".github", "tools", "tests", "docs", "node_modules",
+EXTENSIONS = {".html", ".js", ".css", ".json", ".xml", ".txt", ".map", ".md", ".yml", ".yaml"}
+SKIP_DIRS = {".git", "tools", "tests", "node_modules",
              ".lighthouseci", ".venv", "venv", "__pycache__"}
 SKIP_FILES = {"package-lock.json", "pnpm-lock.yaml", "yarn.lock"}
 FORBIDDEN_FILES = {".env", ".env.local", ".env.production", ".env.development", ".npmrc"}
@@ -76,7 +76,7 @@ def inspect(root: Path):
             findings.append({"file": rel, "rule": "private_or_unknown_jwt"})
     return {"status": "PASS" if not findings else "FAIL",
             "checked_files": checked, "issues": findings,
-            "scope": "OSR static HTML/JS/CSS/JSON/XML/TXT/map (not RE:CARE separate repo)"}
+            "scope": "OSR website/public docs and CI YAML (excluding synthetic-test fixtures and Python audit code; RE:CARE is a separate repo)"}
 
 
 def main():
