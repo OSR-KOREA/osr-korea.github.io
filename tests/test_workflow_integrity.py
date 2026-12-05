@@ -188,7 +188,25 @@ class Tests(unittest.TestCase):
         self.mutate("osr-live-public.yml",
                     "        id: check_links\n        if: always()\n",
                     "        id: check_links\n        shell: sh\n        if: always()\n")
-        self.assertIn("live probe shell is not bash: links", self.flags())
+        self.assertIn("live probe shell is not explicit bash: links", self.flags())
+
+    def test_live_probe_without_explicit_bash_is_rejected(self):
+        self.mutate("osr-live-public.yml",
+                    "        shell: bash\n        if: always()\n",
+                    "        if: always()\n")
+        self.assertIn("live probe shell is not explicit bash", self.flags())
+
+    def test_live_probe_disabling_errexit_is_rejected(self):
+        self.mutate("osr-live-public.yml",
+                    "          set -o pipefail\n          python -u tools/qa-live-links.py",
+                    "          set -o pipefail\n          set +e\n          python -u tools/qa-live-links.py")
+        self.assertIn("live probe disables errexit: links", self.flags())
+
+    def test_live_probe_cannot_mask_pipeline_failure(self):
+        self.mutate("osr-live-public.yml",
+                    'python -u tools/qa-live-links.py 2>&1 | tee "$RUNNER_TEMP/osr-links.log"',
+                    'python -u tools/qa-live-links.py 2>&1 | tee "$RUNNER_TEMP/osr-links.log" || true')
+        self.assertIn("mandatory check command may not ignore failure: python -u tools/qa-live-links.py", self.flags())
 
     def test_bash_pipefail_propagates_producer_failure(self):
         with tempfile.TemporaryDirectory() as directory:
