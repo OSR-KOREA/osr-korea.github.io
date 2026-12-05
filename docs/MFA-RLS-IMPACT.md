@@ -92,4 +92,5 @@
 - `osr_private.can_contact()`: `SECURITY DEFINER`, 빈 `search_path`, authenticated EXECUTE 허용, anon EXECUTE 불허. 함수는 현재 JWT 사용자 ID를 기준으로 owner 또는 contact_staff 여부를 확인한다.
 - `osr_private.role_for_current_user()`: `SECURITY DEFINER`, 빈 `search_path`, 현재 사용자 ID의 역할만 반환한다. 다만 `anon`에도 스키마 USAGE와 함수 EXECUTE가 부여돼 있어 **최소권한 관점에서 권한 축소 영향검토가 필요**하다. 이것만으로 권한 상승이나 정보 노출이 확인된 것은 아니다. 실서비스 권한은 임의 변경하지 않았다.
 - 별도 SQL 격리시험 `tools/qa-mfa-contact.sql`: 공개 방문자, AAL1 문의 담당자, AAL2 문의 담당자, AAL2 일반 편집자, AAL2 owner를 구분하고 기존 권한 조건과 미래 AAL2 제한정책의 교집합을 검사한다.
+- GitHub Actions **47461662999 성공**: PostgreSQL 17에서 위 다섯 가지 문의 권한 분기와 기존 permissive 정책 보존·전체 ROLLBACK 검증 완료. *실제 운영 정책 적용은 별도 승인 전까지 금지한다.*
 - 문의 데이터 수집·접수는 별도 운영 경로가 포함될 수 있어, DB 내부의 문의 열람·수정 격리시험 통과만으로 실제 대외 문의 접수/이메일 발송까지 검증됐다고 주장하지 않는다.
