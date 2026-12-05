@@ -83,7 +83,7 @@ def test_contact(page, width):
     wait_page(page, "/contact/")
     # The personal-data collection form remains inactive until a separate approval.
     assert page.locator("#contact-form").is_hidden()
-    assert page.locator("#contact-fields").is_disabled()
+    assert page.locator("#contact-fields").get_attribute("disabled") is not None
     recipient = page.locator("#contact-address").input_value()
     assert "@" in recipient and recipient.endswith(".com")
     gmail = page.locator("#contact-gmail")
