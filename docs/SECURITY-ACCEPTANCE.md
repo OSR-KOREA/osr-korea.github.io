@@ -26,7 +26,7 @@
 
 ## 2026-12-05 MFA 격리 코드 검증 및 운영 비적용 확인
 - MFA 흐름/화면 소스는 `tools/mfa-flow.mjs`, `tools/mfa-panel.mjs`에만 있으며 운영 관리자 페이지에 연결하지 않았다.
-- 자동시험 Actions 47452059998: SDK 응답 mock 기반 단위시험 11/11 및 Chromium 390px·1440px 통과. 장문 수동 등록키 320px 모바일 시험은 후속 실행 확인 필요.
+- 자동시험 Actions 47452226375: SDK 응답 mock 기반 단위시험 11/11, Chromium 320px·390px·1440px 통과. 긴 수동 등록키 가로 넘침 없음. 최신 axe WCAG 검증은 결과 확인 대기.
 - 등록 취소 시 이번 등록으로 생성된 미검증 인증수단에만 해제를 요청한다. 확인 요청이 이미 발생해 상태가 불확실하면 자동 삭제를 보류하고 수동 확인한다.
 - 2026-12-05 OSR Supabase 읽기 전용 검사: 관리자 1, verified MFA 0, unverified MFA 0. 운영 인증 변경 없음.
 - 보안 Advisor 경고 `auth_leaked_password_protection` 1건 유지. 지원 요금제/계정 정책 확인 후 활성화 검토.
