@@ -32,7 +32,11 @@
 - **검증된 실행:** GitHub Actions [47468676794](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47468676794): OSR V1.8 포털 검증 성공
 - **전체 브라우저:** [Actions 47468672490](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47468672490) **성공**. 공개 페이지 150개 화면 조합, 관리자 인증 모의시험, 연구자료실 6종 상세정보 딥링크·키보드 Enter·제목 기반 접근성 명칭(390/1440px), 기존 12개 방문자 동선 및 신규 9개 검색/게시물 그룹을 통과했다.
 - **운영 배포:** [Actions 47468672514](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47468672514) **성공**. 공개 HTML·검색/게시물 JS 파일의 운영 배포 일치성과 내부 링크·정적 자원 정상 응답 확인.
-- **웹 접근성·성능 정밀검사**는 별도 Actions 최종 결론을 확인한다.
+- **웹 접근성·성능 정밀검사:** [Actions 47469023596](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47469023596) **성공**.
+  - 사이트맵 공개 경로 29개 × 390/1440px = **58개 조합**, axe WCAG 자동검사 위반 **0건**, 가로 넘침 **0건**.
+  - Lighthouse 3회 측정: 메인 성능 **94·94·96**, 연구자료실 **99·99·99**, 문의 **100·100·100**. 접근성·Best Practices·SEO는 세 경로 모두 각 실행에서 **100**.
+  - LCP: 메인 **2.70~3.15초**, 연구자료실 **1.73~1.81초**, 문의 **1.73초 수준**. CLS는 메인·문의 **0**, 연구자료실 약 **0.0056**.
+  - 메인 `assets/home-bundle.css`와 자료실·문의 공통 CSS의 렌더 차단 비용은 후속 성능 최적화 후보로 기록하되, 이번 수용시험의 기능·접근성 실패 사유는 아니다.
 
 ## 4. 운영 위험 및 제한
 
