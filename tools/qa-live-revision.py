@@ -38,6 +38,14 @@ def expected_pages():
         relative = urllib.parse.urlsplit(url).path.lstrip("/")
         pages.append((url, ROOT / relative / "index.html"))
     pages.append((BASE + "/404.html", ROOT / "404.html"))
+    # Search and dynamic post pages intentionally stay outside the SEO sitemap,
+    # but their public HTML and scripts still must match the deployed revision.
+    known={url for url, _ in pages}
+    for relative in ("search/index.html","post/index.html","portal/search.js","portal/post.js"):
+        endpoint=relative.removesuffix("index.html") if relative.endswith("index.html") else relative
+        url=BASE+"/"+endpoint
+        if url not in known:
+            pages.append((url,ROOT/relative))
     return pages
 
 
@@ -49,7 +57,7 @@ def compare(pages):
         try:
             deployed = fetch(url)
             if len(deployed) > 2_000_000:
-                raise AssertionError(f"Deployed HTML unexpectedly large: {url}")
+                raise AssertionError(f"Deployed public asset unexpectedly large: {url}")
         except (OSError, AssertionError, urllib.error.URLError) as exc:
             mismatches.append(f"{url} ({type(exc).__name__}: {exc})")
             continue
@@ -67,7 +75,7 @@ def main():
         attempt += 1
         mismatches = compare(pages)
         if not mismatches:
-            print(f"PASS {len(pages)} deployed HTML files byte-identical to checked-out revision", flush=True)
+            print(f"PASS {len(pages)} deployed HTML and search/detail JS assets byte-identical to checked-out revision", flush=True)
             return
         print(f"Waiting for GitHub Pages deployment (check {attempt}): "
               f"{len(mismatches)}/{len(pages)} files not yet matching; "
