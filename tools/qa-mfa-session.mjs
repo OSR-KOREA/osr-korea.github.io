@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
+import {createCmsMfaFlow} from './mfa-cms-bridge.mjs';
 const source=fs.readFileSync(new URL('../cms/api.js',import.meta.url),'utf8');
 const user='owner-fixture',origin='https://fake-osr-project.supabase.co';
 const jwt=(overrides={})=>{
@@ -96,4 +97,47 @@ test('explicit logout clears current AAL2 credentials and metadata',async()=>{
  await api.adoptMfaSession({access_token:jwt()});
  await api.logout();assert.equal(api.sessionLevel(),null);assert.equal(api.sessionExpiresAt(),0);
  await assert.rejects(api.request('/rest/v1/osr_probe',{auth:true}),/만료/);
+});
+
+function sdkFixture(token, {aal='aal2',verified=token}={}) {
+ return {mfa:{
+  async challenge({factorId}){assert.equal(factorId,'new-factor');return {data:{id:'challenge'},error:null}},
+  async verify({factorId,challengeId,code}){
+    assert.deepEqual({factorId,challengeId,code},{factorId:'new-factor',challengeId:'challenge',code:'012345'});
+    return {data:{access_token:verified},error:null};
+  },
+  async getAuthenticatorAssuranceLevel(){return {data:{currentLevel:aal,nextLevel:'aal2'},error:null}}
+ }};
+}
+test('SDK MFA bridge adopts validated AAL2 into the existing CMS REST client',async()=>{
+ const {api,calls}=fixture();await api.login('fixture@example.invalid','fake');
+ const candidate=jwt(),flow=createCmsMfaFlow(api,sdkFixture(candidate));
+ assert.equal(await flow.verify('new-factor','012345'),'aal2');
+ assert.equal(api.sessionLevel(),'aal2');
+ await api.request('/rest/v1/osr_probe',{auth:true});
+ assert.equal(calls.at(-1).auth,'Bearer '+candidate);
+});
+test('SDK MFA bridge fails when candidate lacks AAL2 and leaves AAL1 unchanged',async()=>{
+ const {api}=fixture();await api.login('fixture@example.invalid','fake');
+ const flow=createCmsMfaFlow(api,sdkFixture(jwt({aal:'aal1'})));
+ await assert.rejects(flow.verify('new-factor','012345'),/인증 수준/);
+ assert.equal(api.sessionLevel(),'aal1');
+});
+test('SDK MFA bridge refuses obsolete login generation after re-login',async()=>{
+ const {api}=fixture();await api.login('fixture@example.invalid','fake');
+ const flow=createCmsMfaFlow(api,sdkFixture(jwt()));
+ api.clear();
+ await api.login('fixture@example.invalid','fake');
+ await assert.rejects(flow.verify('new-factor','012345'),/세션이 변경/);
+ assert.equal(api.sessionLevel(),'aal1');
+});
+test('SDK MFA bridge declines AAL1 assurance even with a candidate token',async()=>{
+ const {api}=fixture();await api.login('fixture@example.invalid','fake');
+ const flow=createCmsMfaFlow(api,sdkFixture(jwt(),{aal:'aal1'}));
+ await assert.rejects(flow.verify('new-factor','012345'),/수준 확인 실패/);
+ assert.equal(api.sessionLevel(),'aal1');
+});
+test('SDK MFA bridge requires an existing CMS login',()=>{
+ const {api}=fixture();
+ assert.throws(()=>createCmsMfaFlow(api,sdkFixture(jwt())),/활성 관리자 세션/);
 });
