@@ -19,12 +19,13 @@ try:
                 const {mountMfaPanel}=await import('/tools/mfa-panel.mjs');
                 window.result=[];
                 window.panel=mountMfaPanel(document.querySelector('#fixture'),{
-                  enroll:async()=>({id:'fixture',totp:{secret:'FAKE-TEST-KEY'}}),
+                  enroll:async()=>({id:'fixture',totp:{secret:'FAKE-TEST-KEY',qr_code:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2 2"><rect x="0" y="0" width="2" height="2" fill="#000"/></svg>'}}),
                   verify:async(id,code)=>{if(code!=='012345')throw Error('fixture');}
                 },{onVerified:()=>result.push('verified'),onCancel:()=>result.push('cancel')});
             }""")
             page.get_by_role("button", name="인증 앱 등록").click()
             expect(page.get_by_text("FAKE-TEST-KEY")).to_be_visible()
+            expect(page.get_by_role("img", name="인증 앱 등록용 QR코드")).to_be_visible()
             otp=page.get_by_label("6자리 인증번호")
             otp.fill("999999")
             page.get_by_role("button",name="인증 확인").click()
@@ -39,7 +40,9 @@ try:
             page.evaluate("""async () => {
                 const {mountMfaPanel}=await import('/tools/mfa-panel.mjs');
                 window.result=[];
+                window.cleanupCalls=[];
                 window.panel=mountMfaPanel(document.querySelector('#fixture'),{
+                  discardUnverified:async id=>cleanupCalls.push(id),
                   enroll:()=>new Promise(resolve=>window.finishEnrollment=resolve),
                   verify:async()=>{}
                 },{onCancel:()=>result.push('cancel')});
@@ -49,7 +52,24 @@ try:
             page.evaluate("finishEnrollment({id:'fixture',totp:{secret:'FAKE-LATE-KEY'}})")
             expect(page.locator("#fixture")).to_be_empty()
             assert page.evaluate("result") == ["cancel"]
-            print(f"PASS MFA enrollment, retry, success, disposal and late-response cancellation {width}")
+            page.wait_for_function("window.cleanupCalls.length===1")
+            assert page.evaluate("cleanupCalls") == ["fixture"]
+            page.evaluate("""async () => {
+                const {mountMfaPanel}=await import('/tools/mfa-panel.mjs');
+                window.result=[];window.cleanupCalls=[];
+                window.panel=mountMfaPanel(document.querySelector('#fixture'),{
+                  enroll:async()=>({id:'unsafe-test',totp:{secret:'FAKE-MANUAL',qr_code:'<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>'}}),
+                  discardUnverified:async id=>{cleanupCalls.push(id);throw Error('fixture');}
+                },{onCancel:()=>result.push('cancel'),onCleanupError:()=>result.push('cleanup-error')});
+            }""")
+            page.get_by_role("button",name="인증 앱 등록").click()
+            expect(page.get_by_text("FAKE-MANUAL")).to_be_visible()
+            assert page.get_by_role("img",name="인증 앱 등록용 QR코드").count() == 0
+            page.get_by_role("button",name="취소").click()
+            page.wait_for_function("window.result.length===2")
+            assert page.evaluate("result") == ["cancel","cleanup-error"]
+            assert page.evaluate("cleanupCalls") == ["unsafe-test"]
+            print(f"PASS MFA QR safety, cancellation cleanup and error feedback {width}")
             page.close()
         browser.close()
 finally:
