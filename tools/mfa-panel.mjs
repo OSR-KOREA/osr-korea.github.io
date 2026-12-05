@@ -2,7 +2,7 @@
 // Do not log, persist, or transmit QR/secret data to third-party services.
 export function mountMfaPanel(root, flow, {onVerified=()=>{}, onCancel=()=>{}, onCleanupError=()=>{}}={}) {
  const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
- let generation=0, disposed=false, factorId="", verificationAttempted=false, verifying=false, verifiedChoices=[];
+ let generation=0, disposed=false, factorId="", verificationAttempted=false, verifying=false, verifiedChoices=[], pendingEnroll=null, cancelInProgress=false;
  const cleanupRequested=new Set();
  const heading=el("h2","관리자 추가 인증");
  const status=el("p");status.setAttribute("role","status");
@@ -30,8 +30,16 @@ export function mountMfaPanel(root, flow, {onVerified=()=>{}, onCancel=()=>{}, o
   catch{onCleanupError("미검증 인증수단 정리 실패");}
  }
  async function cancel(){
-  if(disposed)return;
+  if(disposed||cancelInProgress)return;
   if(verifying){status.textContent="인증 확인 중에는 취소할 수 없습니다.";return;}
+  cancelInProgress=true;
+  // A pending enrollment may create a server factor after the user clicks Cancel.
+  // Keep the CMS bearer valid until the enrollment response is cleaned up.
+  if(pendingEnroll){
+   status.textContent="등록 취소 중입니다. 서버 등록 결과를 확인하고 있습니다.";
+   body.replaceChildren();
+   await pendingEnroll;
+  }
   await dispose();
   onCancel();
  }
@@ -87,15 +95,18 @@ export function mountMfaPanel(root, flow, {onVerified=()=>{}, onCancel=()=>{}, o
   };
  }
  async function enroll(){
-  if(disposed)return;
+  if(disposed||cancelInProgress)return;
   reset();const g=generation;factorId="";verificationAttempted=false;
   body.append(button("취소",cancel));
   status.textContent="인증수단 등록 요청 중";
   try{
    const data=await flow.enroll();
-   if(disposed||g!==generation){if(data?.id)void cleanup(data.id);return;}
+   if(disposed||g!==generation||cancelInProgress){
+    if(data?.id)await cleanup(data.id);
+    return;
+   }
    if(typeof data?.id!=="string"||!data.id||typeof data.totp?.secret!=="string"){
-    if(data?.id)void cleanup(data.id);
+    if(data?.id)await cleanup(data.id);
     throw Error("invalid enrollment");
    }
    factorId=data.id;
@@ -110,11 +121,18 @@ export function mountMfaPanel(root, flow, {onVerified=()=>{}, onCancel=()=>{}, o
    body.append(el("p","수동 등록키"),key);
    otp(factorId);
   }catch{
-   if(!disposed&&g===generation){
+   if(!disposed&&g===generation&&!cancelInProgress){
     status.textContent="인증수단 등록에 실패했습니다.";
-    body.replaceChildren(button("다시 시도",enroll),button("취소",cancel));
+    body.replaceChildren(button("다시 시도",startEnrollment),button("취소",cancel));
    }
   }
+ }
+ function startEnrollment(){
+  if(disposed||cancelInProgress||pendingEnroll)return pendingEnroll||Promise.resolve();
+  const work=enroll();
+  pendingEnroll=work;
+  void work.finally(()=>{if(pendingEnroll===work)pendingEnroll=null;});
+  return work;
  }
  function challenge(id){if(disposed||verifying||typeof id!=="string"||!id)return;reset();factorId="";verificationAttempted=false;otp(id);}
  function chooseVerifiedFactors(ids){
@@ -129,6 +147,6 @@ export function mountMfaPanel(root, flow, {onVerified=()=>{}, onCancel=()=>{}, o
   }
   body.append(button("취소",cancel));
  }
- body.append(button("인증 앱 등록",enroll),button("취소",cancel));
- return Object.freeze({dispose:()=>dispose(),challenge,chooseVerifiedFactors,startEnrollment:enroll});
+ body.append(button("인증 앱 등록",startEnrollment),button("취소",cancel));
+ return Object.freeze({dispose:()=>dispose(),challenge,chooseVerifiedFactors,startEnrollment});
 }
