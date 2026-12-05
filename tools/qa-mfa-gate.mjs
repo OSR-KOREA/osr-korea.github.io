@@ -73,3 +73,24 @@ test("abort during factors prevents stale challenge",async()=>{
   ctl.abort();resolve({totp:[factor]});
   assert.deepEqual(await pending,{kind:"blocked",reason:"cancelled"});
 });
+
+test("two verified MFA factors offer a choice for lost primary device",async()=>{
+  const second={id:"backup-fixture",status:"verified",factor_type:"totp"};
+  const decision=await chooseMfaGate(flow("aal1","aal2",[factor,second]));
+  assert.equal(decision.kind,"challenge");
+  assert.equal(decision.factorId,"verified-fixture");
+  assert.deepEqual(decision.factorIds,["verified-fixture","backup-fixture"]);
+});
+test("duplicate factor IDs are collapsed to one challenge",async()=>{
+  const state=await chooseMfaGate(flow("aal1","aal2",[factor,{...factor}]));
+  assert.deepEqual(state,{kind:"challenge",factorId:"verified-fixture"});
+});
+test("unverified backup factor is never offered as login alternative",async()=>{
+  const state=await chooseMfaGate(flow("aal1","aal2",[factor,{id:"backup",status:"unverified",factor_type:"totp"}]));
+  assert.deepEqual(state,{kind:"challenge",factorId:"verified-fixture"});
+});
+test("unexpected excess factor list fails closed",async()=>{
+  const factors=Array.from({length:11},(_,i)=>({id:"factor-"+i,status:"verified",factor_type:"totp"}));
+  const state=await chooseMfaGate(flow("aal1","aal2",factors));
+  assert.equal(state.kind,"blocked");
+});
