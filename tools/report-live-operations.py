@@ -65,13 +65,13 @@ def evaluate(logs: dict[str, str], now: dt.datetime | None = None, revision: str
             detail = "GitHub step not successful: " + (step_status if step_status in ("failure", "cancelled", "skipped") else "missing or unknown")
         assessments[name] = {
             "status": "PASS" if valid else "FAIL",
-            "step_outcome": step_status or "missing", 
+            "step_outcome": step_status or "missing",
             "count": value,
             "detail": detail if not valid else "completed and checked",
         }
     status = "PASS" if all(v["status"] == "PASS" for v in assessments.values()) else "FAIL"
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "status": status,
         "checked_utc": now.astimezone(dt.timezone.utc).isoformat(timespec="seconds"),
         "checked_kst": now.astimezone(ZoneInfo("Asia/Seoul")).isoformat(timespec="seconds"),
