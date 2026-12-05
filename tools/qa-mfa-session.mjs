@@ -141,3 +141,11 @@ test('SDK MFA bridge requires an existing CMS login',()=>{
  const {api}=fixture();
  assert.throws(()=>createCmsMfaFlow(api,sdkFixture(jwt())),/활성 관리자 세션/);
 });
+
+test('production MFA pilot switches remain disabled until explicit rollout',()=>{
+ const settings={window:{}};
+ vm.runInNewContext(fs.readFileSync(new URL('../cms/config.js',import.meta.url),'utf8'),settings);
+ assert.equal(settings.window.OSR_CMS.mfaEnabled,false);
+ assert.equal(settings.window.OSR_CMS.mfaEnrollmentRequired,false);
+ assert.ok(Object.isFrozen(settings.window.OSR_CMS));
+});
