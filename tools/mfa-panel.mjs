@@ -130,5 +130,5 @@ export function mountMfaPanel(root, flow, {onVerified=()=>{}, onCancel=()=>{}, o
   body.append(button("취소",cancel));
  }
  body.append(button("인증 앱 등록",enroll),button("취소",cancel));
- return Object.freeze({dispose:()=>dispose(),challenge,chooseVerifiedFactors});
+ return Object.freeze({dispose:()=>dispose(),challenge,chooseVerifiedFactors,startEnrollment:enroll});
 }
