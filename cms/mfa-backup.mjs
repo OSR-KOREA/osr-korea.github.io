@@ -41,7 +41,7 @@ export async function showBackupEnrollment({
    },
    onCancel:renderStart,
    onCleanupError:message=>{onCleanupError(message)}
-  });});
+  });void panel.startEnrollment();});
   const back=e('button','관리자로 돌아가기');back.type='button';back.addEventListener('click',cancelHandler);
   host.replaceChildren(title,description,note,status,start,back);
  }
