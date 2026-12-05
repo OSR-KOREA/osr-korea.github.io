@@ -420,6 +420,18 @@ body,#main,.wrap,.osr-navwrap,.osr-site-header,.osr-site-menu,.osr-brandrow{min-
 @media(max-width:740px){#main .portal-grid{grid-template-columns:minmax(0,1fr)}#main .portal-card{grid-column:auto}}
 
 
+/* Search category navigation — compact and readable on mobile. */
+.portal-search-card .portal-result-type{display:inline-block;margin-bottom:8px;padding:3px 9px;
+ border:1px solid #9ab2a1;border-radius:999px;font-size:12px;font-weight:750;
+ color:#255239;background:#eef5ef}
+#main .portal-search-card h2{font-size:clamp(18px,2.1vw,22px);line-height:1.4;margin:0 0 8px}
+.portal-search-empty{padding:24px 0;color:#4d6253}
+.osr-pub-permalink{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;
+ text-underline-offset:3px}
+.osr-pub-permalink:focus-visible,.osr-pub-details summary:focus-visible{
+ outline:3px solid #b55c00;outline-offset:3px}
+
+
 /* assets/photos.css */
 /* OSR field photo presentation — preserve aspect ratio and existing design. */
 .osr-photo{margin:0;min-width:0;overflow:hidden;border-radius:14px;background:#fff;color:#253b30;border:1px solid #d9e2d8}
