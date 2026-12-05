@@ -69,3 +69,13 @@
 - `docs/MFA-RLS-IMPACT.md`: 실제 OSR 9개 테이블과 Storage 정책 3개 읽기 전용 영향분석. 문의 관리의 별도 로그인 기능에는 AAL2를 성급하게 강제하지 않는다.
 - GitHub MFA 자동검사 경로 필터는 `cms/mfa-backup.mjs`까지 확대하고 push/pull_request 범위를 통일했다.
 - 운영 DB/Storage/Auth 설정·계정·RLS 변경 없음. 최고관리자 1명, verified factor 0, unverified factor 0, 유출 비밀번호 보호 WARN 1 상태 유지. MFA 기능 스위치 비활성 유지.
+
+
+## 2026-12-05 신규 취소 경합·문의 권한 게이트 시험
+
+- Actions **47461519525** 성공: MFA Node.js 단위시험 **60/60**, Chromium 320/390/1440px 및 관리자 브라우저 회귀 **23/23** 성공. 추가 시나리오 `mfa_enroll_pending_cancel`은 서버의 인증수단 등록·삭제 응답을 각각 지연시켜 로그인 세션이 **삭제 완료 전에는 유지되고 삭제 후에만 종료되는지** 확인한다.
+- 사용자 직접 취소 시 `tools/mfa-panel.mjs`가 등록 요청 완료·미검증 factor 정리 결과를 순서대로 기다리게 수정. 강제 로그아웃·세션 만료 또는 통신 두절에서 서버 정리 성공을 보장하는 기능은 아니므로 운영 복구 절차 유지.
+- Actions **47461662999** 성공: PostgreSQL 17 격리 RLS 시험에 문의 관리 권한 5개 경로 추가. 비인증 접근 차단, AAL1 문의 담당자 읽기/쓰기 차단, AAL2 문의 담당자만 기존 권한 범위 안에서 읽기/쓰기, AAL2 비담당 editor 차단, AAL2 owner 권한 유지, 원래 permissive 정책 보존 및 롤백 확인.
+- `cms/contact-admin.js`는 **기존 CMS 로그인 세션을 공유**한다. 다만 문의 담당자 권한은 `osr_private.can_contact()`로 따로 검사하므로 AAL2 정책을 적용하려면 해당 역할검사와 함께 검증해야 한다. 별도 Supabase Auth 세션이라는 과거 설명을 바로잡았다.
+- 운영 `osr_private.role_for_current_user()` 함수는 `SECURITY DEFINER`·빈 search_path·자기 JWT 계정 역할 조회 구조다. 현재 anon의 스키마 USAGE·함수 EXECUTE 권한도 확인되므로 최소권한 축소의 영향 및 RLS 의존성을 검토할 것. 이 결과만으로 실제 취약점 또는 권한 상승이 증명된 것은 아니다.
+- 실서비스 관리자 1명, MFA verified 0, unverified 0, 유출 비밀번호 방지 WARN 1 등 보안 승인 차단조건 유지. 운영 Auth/DB/RLS 변경 없음.
