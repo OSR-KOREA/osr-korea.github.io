@@ -22,6 +22,7 @@ CrUX는 개별 방문자의 기록을 제공하지 않으며, 공개 집계에 �
 - Core Web Vitals p75 기준: LCP **2,500ms 이하**, INP **200ms 이하**, CLS **0.1 이하**.
 - API에서 원본 집계기간이 반환되는 경우 실제 firstDate / lastDate를 함께 기록한다.
 - 구조가 누락된 지표는 `unavailable`, CrUX 404 표본 부족은 `no_data`, 키 미설정은 `not_configured`, API 오류는 `error`로 구분한다.
+- 결과 보고에는 별도 `assessment` 운영 판정 제공: `setup_required`(키 필요), `request_error`(API 장애), `insufficient_sample`(표본 부족), `partial_data`(일부 지표만 수집), `needs_attention`(성능 기준 초과), `good`(제공된 모든 대상 양호). **부분 자료를 전체 양호로 판정하지 않는다.**
 - 가능한 외부 API 요청은 실행당 최대 **8건**(origin 2 + URL 3종 × 기기 2). origin에 자료가 없으면 필요한 2건만 수행한다.
 - 실측 데이터가 확인되면 향후 28일 간격으로 추이를 비교한다. 단일 조회 또는 Lighthouse 점수만으로 실제 사용자 경험 개선을 확정하지 않는다.
 
@@ -54,6 +55,7 @@ CrUX는 개별 방문자의 기록을 제공하지 않으며, 공개 집계에 �
 
 - `tools/monitor-public-cwv.py`: 읽기 전용 Google CrUX API 호출, 비밀키 보호, 지표 정규화, 표본 부족 처리
 - `tests/test_public_cwv.py`: 키 미설정 시 외부 호출 없음, 개인정보 미수집, API 404·403·파싱, 단말별 조건부 요청 등 계약시험
+- CrUX 판정과 날짜 필드 호환성 보강, **16개 계약시험 성공**: [GitHub Actions 47542160791](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47542160791).
 - `.github/workflows/osr-public-cwv.yml`: 주간/수동 실행 및 소스 변경 시 자동 오프라인 계약시험
 - 참고: [Chrome UX Report API 공식 문서](https://developer.chrome.com/docs/crux/api), [측정항목 설명](https://developer.chrome.com/docs/crux/methodology/metrics)
 
@@ -63,3 +65,4 @@ CrUX는 개별 방문자의 기록을 제공하지 않으며, 공개 집계에 �
 - 우선순위 2: 집계가 있을 경우 p75 수치·집계기간·기기별 차이를 월별 기록
 - 우선순위 3: LCP/INP/CLS가 나쁜 영역만 우선 선정해 브라우저·접근성 회귀검증을 거친 후 개선
 - 운영 승인 전 방문자별 추적, Supabase analytics, 이메일 문의 수집, MFA 강제는 활성화하지 않음
+- Lighthouse 실험실 회귀검증의 별도 기준은 [PERFORMANCE-GATES.md](PERFORMANCE-GATES.md)를 참고
