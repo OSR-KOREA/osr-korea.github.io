@@ -230,6 +230,41 @@ try:
             print(f"PASS MFA single-session GoTrue REST browser integration {width}")
             print(f"PASS MFA external session cleanup, verified-factor preservation {width}")
             print(f"PASS MFA preflight challenge, no-bypass and legacy selection {width}")
+            page.evaluate("""async () => {
+                const {startMfaGate}=await import('/tools/mfa-gate.mjs');
+                window.backupCalls=[];window.ready=[];
+                await startMfaGate(document.querySelector('#fixture'),{
+                  assurance:async()=>({currentLevel:'aal1',nextLevel:'aal2'}),
+                  factors:async()=>({totp:[
+                    {id:'primary-factor',status:'verified',factor_type:'totp'},
+                    {id:'backup-factor',status:'verified',factor_type:'totp'}
+                  ]}),
+                  verify:async(id,code)=>{
+                    backupCalls.push({id,code});
+                    if(id!=='backup-factor'||code!=='012345')throw Error('Wrong factor');
+                  }
+                },{onReady:state=>ready.push(state)});
+            }""")
+            assert page.get_by_label("6자리 인증번호").count() == 0
+            assert page.get_by_role("button",name="인증 앱 1",exact=True).count() == 1
+            assert page.get_by_role("button",name="인증 앱 2",exact=True).count() == 1
+            violations = page.evaluate("""async () => {
+                const result = await axe.run(document.querySelector('#fixture'),{
+                  runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}
+                });
+                return result.violations.map(v=>v.id);
+            }""")
+            assert not violations, f"Backup MFA selector accessibility violations: {violations}"
+            page.get_by_role("button",name="인증 앱 1",exact=True).click()
+            expect(page.get_by_label("6자리 인증번호")).to_be_visible()
+            page.get_by_role("button",name="다른 인증 앱 선택",exact=True).click()
+            page.get_by_role("button",name="인증 앱 2",exact=True).click()
+            page.get_by_label("6자리 인증번호").fill("012345")
+            page.get_by_role("button",name="인증 확인").click()
+            expect(page.locator("#fixture")).to_be_empty()
+            assert page.evaluate("backupCalls") == [{"id":"backup-factor","code":"012345"}]
+            assert page.evaluate("ready") == [{"level":"aal2","mfa":True}]
+            print(f"PASS MFA lost-primary backup selection and WCAG {width}")
             print(f"PASS MFA QR safety, cleanup and uncertain-verification hold {width}")
             page.close()
         browser.close()
