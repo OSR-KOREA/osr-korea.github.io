@@ -51,7 +51,7 @@ def parse_record(body, scope, device):
             return None
     return {"scope": scope, "device": device, "status": "available", "metrics": results,
             "period": {"first": date_part(period.get("firstDate")),
-                       "last": date_part(period.get("lastDate"))}}
+                       "last": date_part(period.get("lastDate") or period.get("endDate"))}}
 
 
 def fetch(key, scope, device, opener=urllib.request.urlopen):
