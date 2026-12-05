@@ -20,6 +20,7 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tools/qa-mfa.mjs
+      - run: npm install --prefix "$RUNNER_TEMP/osr-mfa-a11y" --no-save --package-lock=false axe-core@4.10.3
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
