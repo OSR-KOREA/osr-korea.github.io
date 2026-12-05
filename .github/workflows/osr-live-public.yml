@@ -55,13 +55,17 @@ jobs:
       - name: Issue operator-readable health verdict
         if: always()
         run: |
+          verdict=0
           python tools/report-live-operations.py \
             --revision "$RUNNER_TEMP/osr-revision.log" \
             --public "$RUNNER_TEMP/osr-public.log" \
             --links "$RUNNER_TEMP/osr-links.log" \
             --json "$RUNNER_TEMP/osr-live-health.json" \
-            --md "$RUNNER_TEMP/osr-live-health.md"
-          cat "$RUNNER_TEMP/osr-live-health.md" >> "$GITHUB_STEP_SUMMARY"
+            --md "$RUNNER_TEMP/osr-live-health.md" || verdict=$?
+          if [ -f "$RUNNER_TEMP/osr-live-health.md" ]; then
+            cat "$RUNNER_TEMP/osr-live-health.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit "$verdict"
       - uses: actions/upload-artifact@v6
         if: always()
         with:
