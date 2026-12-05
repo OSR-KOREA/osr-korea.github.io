@@ -91,3 +91,14 @@ where f.user_id in (
 - **실서비스 MFA 설정·인증수단·RLS·운영 DB 변경 없음**
 
 참고: [Supabase MFA 공식 가이드](https://supabase.com/docs/guides/auth/auth-mfa) / [OSR MFA 단계적 적용 기준](MFA-ROLLOUT.md) / [운영 보안 승인 체크리스트](SECURITY-ACCEPTANCE.md)
+
+
+## 7. 계정 역할 및 회수 후 등록 차단 점검
+
+- [ ] 최초 인증 앱 등록 진입 전 서버에서 현재 최고관리자 역할 확인
+- [ ] 예비 인증 앱 등록 진입 전 최고관리자 역할 확인
+- [ ] 등록 화면 진입 후 역할이 변경·회수됐다면 신규 인증수단 등록 요청 전 차단
+- [ ] 일반 콘텐츠 편집자가 URL/모듈을 직접 호출하더라도 등록 UI가 진입을 거부하는지 확인
+- [ ] 테스트 기록에는 실제 사용자 ID, TOTP 등록키, QR 코드, OTP 또는 JWT를 남기지 않음
+
+**구분:** 이 항목은 기존 PostgREST/RLS를 이용하는 CMS 화면의 인가 확인이다. 사용자 본인이 Supabase Auth 서비스를 통해 자신의 MFA 수단을 관리하는 기능과는 별개이며, OSR 게시물·문의 등 실제 데이터 접근권한은 해당 서버 RLS로 최종 통제한다.
