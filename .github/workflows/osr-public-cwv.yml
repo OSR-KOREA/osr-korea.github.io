@@ -28,6 +28,13 @@ jobs:
           python-version: '3.12'
       - name: Offline privacy and public metric parser contracts
         run: python -m unittest discover -s tests -p 'test_public_cwv.py' -v
+      - name: Verify absent-key behavior sends no external requests
+        if: github.event_name == 'push'
+        env:
+          OSR_CRUX_API_KEY: ''
+        run: |
+          python tools/monitor-public-cwv.py --output "$RUNNER_TEMP/osr-public-cwv-no-key.json"
+          python -c 'import json,os; p=json.load(open(os.environ["RUNNER_TEMP"]+"/osr-public-cwv-no-key.json")); assert p["status"]=="not_configured" and p["records"]==[]'
       - name: Read public CrUX aggregates (no visitor telemetry)
         if: github.event_name != 'push'
         env:
