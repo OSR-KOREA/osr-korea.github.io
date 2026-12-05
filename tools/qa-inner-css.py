@@ -31,7 +31,7 @@ for output, (header, paths) in BUNDLES.items():
     content = header
     for path in paths:
         source = (ROOT / path).read_text(encoding="utf-8")
-        if re.search(r"@import\\b|@charset\\b|url\\s*\\(", source, re.I):
+        if re.search(r"@import\b|@charset\b|url\s*\(", source, re.I):
             raise SystemExit(f"Recheck CSS URL resolution before bundling: {path}")
         content += "\n/* " + path + " */\n" + source + "\n"
     target = ROOT / output
@@ -40,7 +40,7 @@ for output, (header, paths) in BUNDLES.items():
     elif target.read_text(encoding="utf-8") != content:
         raise SystemExit(f"Stale {output}; run python tools/qa-inner-css.py --fix")
 
-style_tags = re.compile(r'<link\\b[^>]*rel="stylesheet"[^>]*>', re.I)
+style_tags = re.compile(r'<link\b[^>]*rel="stylesheet"[^>]*>', re.I)
 if not args.fix:
     for name in STANDARD_PAGES:
         source = (ROOT / name / "index.html").read_text(encoding="utf-8")
