@@ -20,6 +20,7 @@ on:
       - 'tools/qa-public-content.py'
       - 'tools/qa-release.py'
       - 'tools/qa-home-css.py'
+      - 'tools/qa-home-image.py'
       - 'tools/qa-inner-css.py'
       - 'site-menu.json'
       - 'sitemap.xml'
@@ -49,6 +50,8 @@ jobs:
         run: |
           python -m pip install playwright==1.51.0
           python -m playwright install --with-deps chromium
+      - name: Verify responsive hero selection and single image transfer
+        run: python tools/qa-home-image.py
       - name: Check sitemap pages and 404 at five screen widths
         run: python tools/qa-browser.py
       - name: Verify admin authentication failure scenarios
