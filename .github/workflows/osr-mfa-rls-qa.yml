@@ -1,0 +1,37 @@
+name: OSR isolated MFA RLS rehearsal
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/qa-mfa-rls.sql'
+      - '.github/workflows/osr-mfa-rls-qa.yml'
+  pull_request:
+    paths:
+      - 'tools/qa-mfa-rls.sql'
+      - '.github/workflows/osr-mfa-rls-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rehearse:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: fixture
+          POSTGRES_PASSWORD: fixture-only
+          POSTGRES_DB: osr_fixture
+        options: >-
+          --health-cmd "pg_isready -U fixture -d osr_fixture"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Verify public access and AAL2 restrictive policies in disposable database
+        run: |
+          docker exec -i "${{ job.services.postgres.id }}" psql -X -v ON_ERROR_STOP=1 -U fixture -d osr_fixture < tools/qa-mfa-rls.sql
