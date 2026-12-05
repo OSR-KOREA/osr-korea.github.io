@@ -25,6 +25,8 @@ on:
       - 'tools/qa-inner-css.py'
       - 'tools/qa-public-exposure.py'
       - 'tests/test_public_exposure.py'
+      - 'tools/qa-operation-policy.py'
+      - 'tests/test_operation_policy.py'
       - 'site-menu.json'
       - 'sitemap.xml'
   push:
@@ -52,6 +54,8 @@ on:
       - 'tools/qa-inner-css.py'
       - 'tools/qa-public-exposure.py'
       - 'tests/test_public_exposure.py'
+      - 'tools/qa-operation-policy.py'
+      - 'tests/test_operation_policy.py'
       - 'site-menu.json'
       - 'sitemap.xml'
 concurrency:
@@ -70,6 +74,10 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+      - name: Enforce approved public operating policy
+        run: |
+          python -m unittest discover -s tests -p 'test_operation_policy.py' -v
+          python tools/qa-operation-policy.py
       - name: Reject private credentials in public site assets
         run: |
           python -m unittest discover -s tests -p 'test_public_exposure.py' -v
