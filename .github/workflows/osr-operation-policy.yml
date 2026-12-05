@@ -1,0 +1,51 @@
+name: OSR operational governance
+on:
+  workflow_dispatch:
+  # Deliberately no path filters: the stable PR check must not disappear
+  # for documentation-only changes or newly introduced files.
+  pull_request:
+  push:
+    branches: [main]
+    paths:
+      - 'cms/config.js'
+      - 'contact/index.html'
+      - 'privacy/index.html'
+      - 'index.html'
+      - 'CNAME'
+      - 'robots.txt'
+      - 'site-menu.json'
+      - 'sitemap.xml'
+      - 'tools/qa-operation-policy.py'
+      - 'tests/test_operation_policy.py'
+      - '.github/workflows/osr-operation-policy.yml'
+permissions:
+  contents: read
+concurrency:
+  group: osr-governance-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Validate 15 operating-policy contracts
+        run: python -m unittest discover -s tests -p 'test_operation_policy.py' -v
+      - name: Block unauthorized production mode and domain drift
+        run: python tools/qa-operation-policy.py
+      - name: Summarize approved operating modes
+        if: success()
+        run: |
+          {
+            echo '## OSR homepage operational policy'
+            echo '- Status: **PASS**'
+            echo '- Public analytics and online contact intake: inactive'
+            echo '- MFA enforcement: unchanged, approval required'
+            echo '- Official domain and RE:CARE demo: maintained'
+            echo '- Confidential settings and GitHub secrets: never printed'
+          } >> "$GITHUB_STEP_SUMMARY"
