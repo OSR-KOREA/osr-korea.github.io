@@ -1,0 +1,99 @@
+// Isolated node-based contract tests. No real Supabase credentials or network.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+const source=fs.readFileSync(new URL('../cms/api.js',import.meta.url),'utf8');
+const user='owner-fixture',origin='https://fake-osr-project.supabase.co';
+const jwt=(overrides={})=>{
+ const payload={sub:user,aal:'aal2',exp:Math.floor(Date.now()/1000)+3600,...overrides};
+ return [Buffer.from('{"alg":"HS256"}').toString('base64url'),Buffer.from(JSON.stringify(payload)).toString('base64url'),'mock-signature'].join('.');
+};
+const response=(data,status=200)=>({ok:status>=200&&status<300,status,async text(){return JSON.stringify(data)},async json(){return data}});
+const defer=()=>{let resolve;const promise=new Promise(r=>resolve=r);return {promise,resolve}};
+function fixture({authUser=user,restHandler}={}){
+ const calls=[],events=[];
+ let loginGate=null,userGate=null;
+ const win={OSR_CMS:{url:origin,key:'sb_publishable_FIXTURE_only'},dispatchEvent:event=>events.push(event.type)};
+ async function fetch(url,options={}){
+  calls.push({url,auth:options.headers?.Authorization||''});
+  if(url.includes('/auth/v1/token?'))return loginGate?loginGate.promise:response({access_token:'original-AAL1-token',expires_in:3600,user:{id:user}});
+  if(url.endsWith('/auth/v1/user'))return userGate?userGate.promise:response({id:authUser});
+  if(url.endsWith('/auth/v1/logout'))return {ok:true,status:204,text:async()=>''};
+  if(restHandler)return restHandler(url,options);
+  return response([{id:'mock'}]);
+ }
+ const context={window:win,fetch,URL,AbortSignal,atob,Date,Event:class{constructor(type){this.type=type}},document:{querySelector:()=>null}};
+ vm.runInNewContext(source,context);
+ return {api:win.OSRCMS,calls,events,setLoginGate:g=>loginGate=g,setUserGate:g=>userGate=g};
+}
+test('MFA handoff validates candidate with Auth server and reuses one CMS token',async()=>{
+ const {api,calls}=fixture();await api.login('fixture@example.invalid','fake');
+ assert.equal(api.sessionLevel(),'aal1');
+ const candidate=jwt();const out=await api.adoptMfaSession({access_token:candidate,refresh_token:'MUST-NOT-BE-STORED'});
+ assert.equal(out.level,'aal2');assert.equal(api.sessionLevel(),'aal2');
+ const verification=calls.find(c=>c.url.endsWith('/auth/v1/user'));
+ assert.equal(verification.auth,'Bearer '+candidate);
+ await api.request('/rest/v1/osr_probe',{auth:true});
+ assert.equal(calls.at(-1).auth,'Bearer '+candidate);
+ assert.ok(api.sessionExpiresAt()>Date.now());
+ assert.ok(!Object.values(api).some(v=>v==='MUST-NOT-BE-STORED'));
+});
+test('AAL1, wrong subject, expired candidate do not replace original session',async()=>{
+ for(const changes of [{aal:'aal1'},{sub:'other-user'},{exp:1}]){
+  const {api,calls}=fixture();await api.login('fixture@example.invalid','fake');
+  await assert.rejects(api.adoptMfaSession({access_token:jwt(changes)}));
+  assert.equal(api.sessionLevel(),'aal1');
+  await api.request('/rest/v1/osr_probe',{auth:true});
+  assert.equal(calls.at(-1).auth,'Bearer original-AAL1-token');
+ }
+});
+test('server rejected candidate never replaces token',async()=>{
+ const {api,calls}=fixture({authUser:'other-user'});await api.login('fixture@example.invalid','fake');
+ await assert.rejects(api.adoptMfaSession({access_token:jwt()}),/불일치/);
+ assert.equal(api.sessionLevel(),'aal1');
+ await api.request('/rest/v1/osr_probe',{auth:true});
+ assert.equal(calls.at(-1).auth,'Bearer original-AAL1-token');
+});
+test('logout during pending MFA verification prevents session resurrection',async()=>{
+ const {api,setUserGate}=fixture();await api.login('fixture@example.invalid','fake');
+ const gate=defer();setUserGate(gate);
+ const pending=api.adoptMfaSession({access_token:jwt()});
+ api.clear();gate.resolve(response({id:user}));
+ await assert.rejects(pending,/종료/);
+ assert.equal(api.sessionLevel(),null);assert.equal(api.sessionExpiresAt(),0);
+});
+test('clear during slow password login prevents stale login resurrection',async()=>{
+ const {api,setLoginGate}=fixture();const gate=defer();setLoginGate(gate);
+ const pending=api.login('fixture@example.invalid','fake');
+ api.clear();gate.resolve(response({access_token:'old-token',expires_in:3600,user:{id:user}}));
+ await assert.rejects(pending,/변경/);
+ assert.equal(api.sessionLevel(),null);
+});
+test('late unauthorized response from old token cannot clear newer AAL2 token',async()=>{
+ const slow=defer();const {api,calls,events}=fixture({restHandler:async(url)=>url.endsWith('/old-request')?slow.promise:response([])});
+ await api.login('fixture@example.invalid','fake');
+ const old=api.request('/rest/v1/old-request',{auth:true});
+ const updated=jwt();await api.adoptMfaSession({access_token:updated});
+ slow.resolve(response({},401));
+ await assert.rejects(old);
+ assert.equal(api.sessionLevel(),'aal2');
+ assert.equal(events.includes('osr-session-expired'),false);
+ await api.request('/rest/v1/osr_probe',{auth:true});
+ assert.equal(calls.at(-1).auth,'Bearer '+updated);
+});
+test('late success response from previous token is ignored after handoff',async()=>{
+ const slow=defer();const {api}=fixture({restHandler:async(url)=>url.endsWith('/old-request')?slow.promise:response([])});
+ await api.login('fixture@example.invalid','fake');
+ const old=api.request('/rest/v1/old-request',{auth:true});
+ await api.adoptMfaSession({access_token:jwt()});
+ slow.resolve(response([{sensitive:'stale'}]));
+ await assert.rejects(old,/인증 상태/);
+ assert.equal(api.sessionLevel(),'aal2');
+});
+test('explicit logout clears current AAL2 credentials and metadata',async()=>{
+ const {api}=fixture();await api.login('fixture@example.invalid','fake');
+ await api.adoptMfaSession({access_token:jwt()});
+ await api.logout();assert.equal(api.sessionLevel(),null);assert.equal(api.sessionExpiresAt(),0);
+ await assert.rejects(api.request('/rest/v1/osr_probe',{auth:true}),/만료/);
+});
