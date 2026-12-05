@@ -79,3 +79,12 @@
 - `cms/contact-admin.js`는 **기존 CMS 로그인 세션을 공유**한다. 다만 문의 담당자 권한은 `osr_private.can_contact()`로 따로 검사하므로 AAL2 정책을 적용하려면 해당 역할검사와 함께 검증해야 한다. 별도 Supabase Auth 세션이라는 과거 설명을 바로잡았다.
 - 운영 `osr_private.role_for_current_user()` 함수는 `SECURITY DEFINER`·빈 search_path·자기 JWT 계정 역할 조회 구조다. 현재 anon의 스키마 USAGE·함수 EXECUTE 권한도 확인되므로 최소권한 축소의 영향 및 RLS 의존성을 검토할 것. 이 결과만으로 실제 취약점 또는 권한 상승이 증명된 것은 아니다.
 - 실서비스 관리자 1명, MFA verified 0, unverified 0, 유출 비밀번호 방지 WARN 1 등 보안 승인 차단조건 유지. 운영 Auth/DB/RLS 변경 없음.
+
+
+## 2026-12-05 MFA 등록 화면 권한검증 추가
+
+- 취약 가능성: MFA 등록 메뉴를 `role==='owner'`인 경우에만 노출하더라도, JS 모듈을 직접 호출할 때 내부 역할 검사가 없다면 등록 화면에 접근할 수 있다.
+- 조치: `cms/mfa-backup.mjs`에서 서버 RLS가 확인한 `osr_admins?select=role&role=eq.owner&limit=1` 결과로 owner 여부를 검사한다. 등록 실행 직전 한 번 더 검사하며 현재 로그인 세대 번호도 고정하여 재로그인/로그아웃 경합을 차단한다.
+- 브라우저 시험: 비관리자 직접 모듈 호출(초기/예비 각각), 등록 UI가 열린 뒤 owner 회수(초기/예비 각각), AAL 상태 미충족 시 차단을 검증한다.
+- 범위: **CMS UI가 소유자에게만 등록 절차를 제공하는 방어선**이다. Supabase Auth 서비스 자체의 MFA 등록 권한과 게시물·문의 데이터 RLS를 변경하지 않는다.
+- 자동시험 완료 여부는 신규 Actions의 실제 결론 확인 이후에 확정한다. MFA 운영 설정은 계속 비활성 상태이다.
