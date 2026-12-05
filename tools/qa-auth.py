@@ -103,6 +103,7 @@ with sync_playwright() as p:
                 assert page.locator("#cms-admin").is_hidden()
                 assert state["role_calls"]==0
             else:
+                page.get_by_role("button",name="인증 앱 등록").click()
                 page.get_by_text("FAKE-ENROLL-SECRET").wait_for()
                 assert state["role_calls"]==0
                 page.get_by_role("button",name="취소").click()
