@@ -14,15 +14,19 @@ export async function showBackupEnrollment({
  if(signal?.aborted)throw Error('관리자 세션이 종료되었습니다.');
  const e=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
  const expectedGeneration=cms.sessionGeneration();
- // Do not rely on a button hidden in admin.js. RLS must validate owner role
- // before this module offers enrollment, including when imported directly.
- const owners=await cms.request('/rest/v1/osr_admins?select=role&role=eq.owner&limit=1',{auth:true});
- if(signal?.aborted||cms.sessionGeneration()!==expectedGeneration||
-    cms.sessionLevel()!==(initialMode?'aal1':'aal2'))
-   throw Error('관리자 세션이 종료되었습니다.');
- if(!Array.isArray(owners)||owners.length!==1||owners[0]?.role!=='owner')
-   throw Error('최고관리자 승인 계정만 인증 앱을 등록할 수 있습니다.');
+ // Owner visibility is not enough: check server RLS before opening this view
+ // and again immediately before submitting a new factor enrollment.
+ async function requireOwner(){
+  const owners=await cms.request('/rest/v1/osr_admins?select=role&role=eq.owner&limit=1',{auth:true});
+  if(signal?.aborted||cms.sessionGeneration()!==expectedGeneration||
+     cms.sessionLevel()!==(initialMode?'aal1':'aal2'))
+    throw Error('관리자 세션이 종료되었습니다.');
+  if(!Array.isArray(owners)||owners.length!==1||owners[0]?.role!=='owner')
+    throw Error('최고관리자 승인 계정만 인증 앱을 등록할 수 있습니다.');
+ }
+ await requireOwner();
  const flow=createCmsRestMfaFlow(cms);
+ const guardedFlow=Object.freeze({...flow,async enroll(){await requireOwner();return flow.enroll();}});
  const initial=await flow.factors();
  if(signal?.aborted||cms.sessionGeneration()!==expectedGeneration||
     cms.sessionLevel()!==(initialMode?'aal1':'aal2'))
@@ -47,7 +51,7 @@ export async function showBackupEnrollment({
    :'두 번째 인증 앱을 실제로 재로그인 시험하기 전에는 서버 측 MFA 강제를 적용하지 마세요.');
   const status=e('p',message);status.setAttribute('role','status');
   const start=e('button',initialMode?'첫 인증 앱 등록 시작':'예비 인증 앱 등록 시작');start.type='button';
-  start.addEventListener('click',()=>{if(disposed)return;panel=mountMfaPanel(host,flow,{
+  start.addEventListener('click',()=>{if(disposed)return;panel=mountMfaPanel(host,guardedFlow,{
    onVerified:async()=>{
     if(disposed||checking)return;checking=true;
     try{
