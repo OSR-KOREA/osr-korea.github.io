@@ -55,3 +55,20 @@
 | 배포 검증 실패 | 소스/실제 CDN 파일 비교, GitHub Pages 배포 상태 확인, 필요시 승인된 롤백 절차 |
 
 관련 운영 기준: [브랜치 보호 준비서](BRANCH-PROTECTION-READY.md), [성능 회귀 기준](PERFORMANCE-GATES.md), [정기 운영점검](OPERATIONS-MONITORING.md).
+
+## 7. 실제 PR 양성·음성 시험 결과 (2026-12-06 KST)
+
+| 시나리오 | PR | 실제 결과 | 운영 처리 |
+|---|---|---|---|
+| 허용된 변경: README 및 운영문서만 수정 | [#2](https://github.com/OSR-KOREA/osr-korea.github.io/pull/2) | 정책 `osr-policy-check`, 브라우저 `browser`, 접근성·성능 `audit` 모두 success | 검증 후 Squash Merge, [db624da](https://github.com/OSR-KOREA/osr-korea.github.io/commit/db624da69e2197997eacdf824a163fad75144a0f) |
+| 비승인 변경: 별도 브랜치에서 `analyticsEnabled:false` → `true` | [#4](https://github.com/OSR-KOREA/osr-korea.github.io/pull/4) | [정책 검사](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47545218981) 및 [브라우저 정책 검사](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47545218984)에서 의도한 failure 발생 | **병합하지 않고 종료**, 시험 브랜치 설정을 `main`과 동일한 blob SHA로 복원 |
+
+음성 시험의 **failure는 검사 성공의 증거**이며 서비스 장애를 뜻하지 않는다. `main`과 실제 홈페이지·RE:CARE는 시험 과정에서 변경되지 않았다.
+
+**확인되지 않은 사항:** 비승인 코드에 대한 GitHub의 *강제 병합 차단*은 브랜치 보호/Ruleset을 활성화하지 않았으므로 아직 검증되지 않았다. 검사 실패를 정확하게 표시하는 코드와 GitHub 설정에 의한 병합 강제 차단은 서로 다른 통제이다.
+
+## 8. 오류 표시 우선순위 개선
+
+비승인 설정을 시험하는 과정에서 계약시험이 원본 설정값을 전제하여 먼저 실패하면, 실제 위반 설정의 위치와 원인이 로그 뒤쪽에 묻힐 수 있음을 확인하였다. 따라서 거버넌스·브라우저·배포점검 워크플로에서 **`python tools/qa-operation-policy.py`를 계약시험보다 먼저 실행**해, 수정 불가·승인 필요 항목을 즉시 `FLAG`로 알리도록 정렬한다. 정상 설정에서는 이후 계약시험을 수행하며, 부적절한 설정에서는 가장 먼저 검증을 중단한다.
+
+운영 정책 설정 변경이 정식 승인되기 전에는 이 검사 기준을 완화하지 않는다.
