@@ -1,5 +1,5 @@
 // Isolated adapter; not imported by production pages.
-export function createMfaFlow(auth) {
+export function createMfaFlow(auth,{adoptVerifiedSession}={}) {
   const unwrap = ({data,error}) => { if(error) throw new Error("추가 인증 요청 실패"); return data; };
   let pending = false;
   async function exclusive(fn) {
@@ -17,9 +17,13 @@ export function createMfaFlow(auth) {
       validId(factorId);
       if(typeof code!=="string"||!/^\d{6}$/.test(code))throw new Error("6자리 인증번호를 입력하세요");
       const challenge=unwrap(await auth.mfa.challenge({factorId}));
-      unwrap(await auth.mfa.verify({factorId,challengeId:validId(challenge.id),code}));
+      const verified=unwrap(await auth.mfa.verify({factorId,challengeId:validId(challenge.id),code}));
       const level=unwrap(await auth.mfa.getAuthenticatorAssuranceLevel());
       if(level.currentLevel!=="aal2")throw new Error("추가 인증 수준 확인 실패");
+      if(adoptVerifiedSession){
+        if(typeof verified?.access_token!=="string"||!verified.access_token)throw new Error("MFA 토큰 응답 오류");
+        await adoptVerifiedSession(verified);
+      }
       return level.currentLevel;
     })}
   });
