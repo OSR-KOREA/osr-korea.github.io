@@ -1,0 +1,48 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {chooseMfaGate} from "./mfa-gate.mjs";
+
+const flow=(currentLevel,nextLevel,totp=[])=>({
+  assurance:async()=>({currentLevel,nextLevel}),
+  factors:async()=>({totp})
+});
+const factor={id:"verified-fixture",status:"verified",factor_type:"totp"};
+
+test("no verified factor retains legacy mode during opt-in rollout",async()=>{
+  assert.deepEqual(await chooseMfaGate(flow("aal1","aal1")),{kind:"legacy",level:"aal1"});
+});
+test("enrollment explicitly required for no-factor user",async()=>{
+  assert.deepEqual(await chooseMfaGate(flow("aal1","aal1"),{enrollmentRequired:true}),{kind:"enroll",level:"aal1"});
+});
+test("AAL2 session is ready",async()=>{
+  assert.deepEqual(await chooseMfaGate(flow("aal2","aal2")),{kind:"ready",level:"aal2"});
+});
+test("registered verified TOTP requires challenge even with opt-in rollout",async()=>{
+  assert.deepEqual(await chooseMfaGate(flow("aal1","aal2",[factor])),{kind:"challenge",factorId:"verified-fixture"});
+});
+test("unverified factor cannot bypass challenge",async()=>{
+  const state=await chooseMfaGate(flow("aal1","aal2",[{...factor,status:"unverified"}]));
+  assert.equal(state.kind,"blocked");
+  assert.equal(state.reason,"registered-factor-unavailable");
+});
+test("missing list factors is blocked",async()=>{
+  assert.equal((await chooseMfaGate({assurance:async()=>({currentLevel:"aal1",nextLevel:"aal2"}),factors:async()=>({})})).kind,"blocked");
+});
+test("phone-only factor cannot bypass unsupported challenge",async()=>{
+  assert.equal((await chooseMfaGate(flow("aal1","aal2",[{...factor,factor_type:"phone"}]))).kind,"blocked");
+});
+test("AAL2 with stale next AAL1 blocked",async()=>{
+  assert.deepEqual(await chooseMfaGate(flow("aal2","aal1")),{kind:"blocked",reason:"stale-session"});
+});
+test("invalid assurance payload blocked",async()=>{
+  assert.deepEqual(await chooseMfaGate({assurance:async()=>({currentLevel:"aal1"})}),{kind:"blocked",reason:"invalid-assurance"});
+});
+test("unknown assurance level blocked",async()=>{
+  assert.equal((await chooseMfaGate(flow("aal0","aal1"))).kind,"blocked");
+});
+test("assurance error fails closed",async()=>{
+  assert.deepEqual(await chooseMfaGate({assurance:async()=>{throw Error("network")}}),{kind:"blocked",reason:"auth-check-failed"});
+});
+test("factor read error fails closed",async()=>{
+  assert.deepEqual(await chooseMfaGate({assurance:async()=>({currentLevel:"aal1",nextLevel:"aal2"}),factors:async()=>{throw Error("network")}}),{kind:"blocked",reason:"auth-check-failed"});
+});
