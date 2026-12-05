@@ -19,8 +19,10 @@ GitHub Pages 정적 홈페이지. 기존 콘텐츠와 디자인, 공개 승인�
 - [V1.8.0 CSS 로딩 구조 개선·검증](docs/CSS-DELIVERY-QA.md)
 - [메인 히어로 이미지·LCP 최적화](docs/HERO-LCP-QA.md)
 - [메인 Critical CSS 전달 구조·검증](docs/HOME-CRITICAL-CSS-QA.md)
+- [공개 실측 CWV 모니터링 운영 기준](docs/PUBLIC-CWV-OPERATIONS.md)
 
 ## 현재 운영 기준 — V1.8.0 (2026-12-05 KST)
+- 공개 CrUX 실측 모니터링 코드·주간 점검 워크플로 적용(월요일 11:13 KST). 방문자별 수집 없음. **API 키 미설정 시 외부 조회 없음**, API 표본 부족 시 결과를 0점으로 판단하지 않음. 내부 페이지 CSS는 Lighthouse 100점 수준과 캐스케이드 위험을 감안해 미변경. 세부: `docs/PUBLIC-CWV-OPERATIONS.md`.
 - 메인 Critical CSS: 기존 62.5KB 외부 번들 대신 상단 22.9KB 스타일을 HTML에 인라인하고 전체 번들은 비차단 로딩. 배포 QA [47503313876](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47503313876), 브라우저 [47503313992](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47503313992), 성능·접근성 [47503313924](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47503313924) 모두 성공. Lighthouse 메인 LCP 2.403→1.803초(약 24.9% 단축), CSS 렌더 차단 경고 0건, 접근성 axe 0/58, 픽셀 변화 0%.
 - 공개 홈페이지의 통합검색 분류, 연구자료실 상세정보 딥링크·키보드 접근성, 게시물 상세 장애격리까지 반영.
 - 기준 코드 상태 `ea3c074c6adaafc9073b028f116e020cbff93c91`에서 포털 검증 [Actions 47469023616](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47469023616) 성공.
