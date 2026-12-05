@@ -18,7 +18,7 @@
 | 1차 | `osr_audit` | owner/editor 조회 | 인증 관리자 AAL2에서만 감사기록 접근 |
 | 1차 | `osr_daily_views`, `osr_purge_log` | owner 조회 | 기존 owner 권한 + AAL2 |
 | 2차 | Storage `osr-media` | 게시된 사진의 공개 읽기, 인증 관리자 읽기/업로드 | **공개 이미지 유지**, 미공개 관리자 이미지 접근과 업로드만 AAL2 |
-| 별도 과업 | `osr_inquiries`, `osr_contact_history`, `osr_contact_outbox`, `osr_contact_staff` | 별도 문의 담당자 인증·권한 | **문의 관리 MFA 인증경로 완성 전 변경 금지** |
+| 별도 검증 | `osr_inquiries`, `osr_contact_history`, `osr_contact_outbox`, `osr_contact_staff` | CMS 인증 세션 공유, 별도 문의 담당자 권한 `can_contact()` | **담당자 권한과 AAL2 교집합 검증 전 변경 금지** |
 
 ### 1차: 콘텐츠 관리자
 
@@ -39,7 +39,9 @@
 
 ### 별도 과업: 문의 관리
 
-문의 관리 기능은 `cms/contact-admin.js`의 **별도 직원 인증경로**를 사용하므로, 콘텐츠 관리자 MFA만 도입된 상태에서 문의 관련 테이블 4개에 AAL2 강제를 적용하면 업무 중단 위험이 있다. 문의 관리 담당자의 인증수단 등록, 세션 교체, 연락처 및 문의 이력 조회·수정 권한 시험이 완료될 때까지 정책을 건드리지 않는다.
+추가 소스 점검 결과, `cms/contact-admin.js`는 **별도의 Supabase 인증 세션을 생성하지 않는다.** `cms/admin.js`가 전달한 기존 CMS REST 인증 세션을 사용하며, 문의 관리 권한은 `osr_private.can_contact()`로 별도 판정한다. 해당 함수는 기존 최고관리자이거나 `osr_contact_staff`에 등록된 사용자인지 확인한다. 앞선 문서의 '별도 직원 인증경로' 표현은 부정확하여 정정했다.
+
+따라서 MFA 제한 시에는 AAL2만 확인해서는 안 되며 **기존 문의 담당자 권한 + AAL2**를 동시에 검사해야 한다. `cms/config.js`의 문의 기능이 비활성 상태인 현 시점에 실제 문의 관리자 계정으로 로그인을 검증하지 않았으므로, 네 개 문의 테이블의 운영 RLS 변경은 별도 승인 전까지 금지한다.
 
 ## 3. 적용 전·후 최소 검증 매트릭스
 
@@ -82,3 +84,12 @@
 - Storage 및 콘텐츠 RLS 검사 모두 **가상 정책·가상 데이터** 재현시험이다. 운영 프로젝트에는 정책을 생성하거나 변경하지 않았다.
 
 2026-12-05 운영 읽기 전용 재진단에서는 미래 일자에 공개 예정인 공지와 그 이미지가 모두 0건이었다. 향후 공개예약 공지의 이미지 접근은 게시물 RLS와 Storage 정책이 동일한 공개 조건을 충족하는지 별도 확인한다.
+
+## 7. 문의 기능 및 권한 함수 정밀점검 (2026-12-05)
+
+- 소스 확인: `cms/contact-admin.js`는 CMS `rest` 함수를 전달받는 **동일 세션·별도 권한 흐름**이다. 별도 Auth 세션이라는 이전 설명을 정정한다.
+- Supabase `pg_policies` 읽기 전용 점검: `osr_inquiries` SELECT/UPDATE, `osr_contact_history` SELECT, `osr_contact_outbox` SELECT는 기존 `osr_private.can_contact()` 조건에 의존하며, `osr_contact_staff` SELECT는 본인 또는 owner 확인 조건을 사용한다.
+- `osr_private.can_contact()`: `SECURITY DEFINER`, 빈 `search_path`, authenticated EXECUTE 허용, anon EXECUTE 불허. 함수는 현재 JWT 사용자 ID를 기준으로 owner 또는 contact_staff 여부를 확인한다.
+- `osr_private.role_for_current_user()`: `SECURITY DEFINER`, 빈 `search_path`, 현재 사용자 ID의 역할만 반환한다. 다만 `anon`에도 스키마 USAGE와 함수 EXECUTE가 부여돼 있어 **최소권한 관점에서 권한 축소 영향검토가 필요**하다. 이것만으로 권한 상승이나 정보 노출이 확인된 것은 아니다. 실서비스 권한은 임의 변경하지 않았다.
+- 별도 SQL 격리시험 `tools/qa-mfa-contact.sql`: 공개 방문자, AAL1 문의 담당자, AAL2 문의 담당자, AAL2 일반 편집자, AAL2 owner를 구분하고 기존 권한 조건과 미래 AAL2 제한정책의 교집합을 검사한다.
+- 문의 데이터 수집·접수는 별도 운영 경로가 포함될 수 있어, DB 내부의 문의 열람·수정 격리시험 통과만으로 실제 대외 문의 접수/이메일 발송까지 검증됐다고 주장하지 않는다.
