@@ -77,7 +77,7 @@ class Tests(unittest.TestCase):
 
     def test_credential_persistence_rejected(self):
         self.mutate("osr-operation-policy.yml", "persist-credentials: false", "persist-credentials: true")
-        self.assertIn("checkout must disable persisted credentials", self.flags())
+        self.assertIn("checkout must use approved action and disable persisted credentials", self.flags())
 
     def test_critical_policy_command_removed_fails(self):
         self.mutate("osr-browser-qa.yml", "python tools/qa-operation-policy.py", "python -c 'print(1)'")
