@@ -240,7 +240,7 @@ def inspect(root: Path):
                               if line.strip() and not line.strip().startswith("#")]
                 if not executable or executable[0] != "set -o pipefail":
                     issues.append(prefix + "live probe pipefail guard missing: " + name)
-                if re.search(r"\\bset\\s+\\+o\\s+pipefail\\b", run_text):
+                if re.search(r"\bset\s+\+o\s+pipefail\b", run_text):
                     issues.append(prefix + "live probe disables pipefail: " + name)
                 if not any(line.startswith(command + " ") and
                            " | tee " in line for line in executable):
