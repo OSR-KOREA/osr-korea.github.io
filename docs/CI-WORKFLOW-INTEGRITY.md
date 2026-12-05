@@ -25,6 +25,7 @@
 - 필수 Job·Step의 임의 생략 조건, 오류를 무시하는 `continue-on-error` 또는 필수 명령 뒤 `|| true` 등 오류 은폐를 탐지.
 - 운영 도메인 검증은 정책·노출 검사·배포 파일·공개 HTTPS·자원 링크의 증빙을 누락 없이 운영자 보고서로 기록하고, 실패 시에도 보고 파일을 남김.
 - **운영보고서 단계 상태 위조 방지:** `--outcome-policy`·`--outcome-exposure`·`--outcome-revision`·`--outcome-public`·`--outcome-links`가 실제 `steps.check_*.outcome`에 연결됐는지 점검. 임의 `success` 하드코딩, 체크 ID 삭제·중복, 필수 판정 인자 제거를 탐지한다.
+- **운영 프로브의 실제 실패 전파 보장:** 5개 점검의 `shell: bash`와 `set -o pipefail` 선행 선언을 필수로 검사한다. 필수 명령을 `| tee`로 기록하면서 뒤쪽 명령의 종료코드만 반영하거나, `set +o pipefail`·`set +e`·`|| true`로 실패를 무시하는 구성을 차단한다. Bash 실행 계약시험은 실패한 Python 프로브가 `tee`에 가려지는 상황을 직접 재현한다.
 - YAML 중복 키와 구문 오류로 서로 다른 도구가 다르게 해석하는 상황을 실패 처리.
 
 ## 2. 검사 실행 체계
