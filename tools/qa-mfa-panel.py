@@ -354,6 +354,40 @@ try:
             assert page.evaluate("deniedFirst.hadEnrollment") is False
             expect(page.locator("#fixture")).to_be_empty()
             print(f"PASS direct-import MFA enrollment blocks non-owner for initial and backup {width}")
+            page.evaluate("""async () => {
+                const {showBackupEnrollment}=await import('/cms/mfa-backup.mjs');
+                backupState.level='aal2';backupState.generation=1;backupState.owner=true;
+                backupState.factors=[{id:'11111111-1111-4111-8111-111111111111',
+                    status:'verified',factor_type:'totp'}];
+                window.revokedView=await showBackupEnrollment({
+                  cms:backupCms,host:document.querySelector('#fixture')});
+                window.enrollBeforeRevoke=backupRequests.filter(
+                  x=>x.path==='/auth/v1/factors'&&x.method==='POST').length;
+                backupState.owner=false;
+            }""")
+            page.get_by_role("button",name="예비 인증 앱 등록 시작").click()
+            expect(page.get_by_role("status")).to_contain_text("등록에 실패")
+            assert page.evaluate("""backupRequests.filter(
+                x=>x.path==='/auth/v1/factors'&&x.method==='POST').length""") == page.evaluate("enrollBeforeRevoke")
+            page.evaluate("revokedView.dispose()")
+            expect(page.locator("#fixture")).to_be_empty()
+            page.evaluate("""async () => {
+                const {showBackupEnrollment}=await import('/cms/mfa-backup.mjs');
+                backupState.level='aal1';backupState.generation=1;backupState.owner=true;
+                backupState.factors=[];
+                window.revokedView=await showBackupEnrollment({
+                  cms:backupCms,mode:'initial',host:document.querySelector('#fixture')});
+                window.enrollBeforeRevoke=backupRequests.filter(
+                  x=>x.path==='/auth/v1/factors'&&x.method==='POST').length;
+                backupState.owner=false;
+            }""")
+            page.get_by_role("button",name="첫 인증 앱 등록 시작").click()
+            expect(page.get_by_role("status")).to_contain_text("등록에 실패")
+            assert page.evaluate("""backupRequests.filter(
+                x=>x.path==='/auth/v1/factors'&&x.method==='POST').length""") == page.evaluate("enrollBeforeRevoke")
+            page.evaluate("revokedView.dispose()")
+            expect(page.locator("#fixture")).to_be_empty()
+            print(f"PASS first and backup MFA enrollment blocked after owner-role revocation {width}")
             print(f"PASS MFA external session cleanup, verified-factor preservation {width}")
             print(f"PASS MFA preflight challenge, no-bypass and legacy selection {width}")
             page.evaluate("""async () => {
