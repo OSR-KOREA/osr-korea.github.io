@@ -1,0 +1,68 @@
+# OSR 홈페이지 V1.8.0 통합 운영점검·사고 대응 매뉴얼
+
+작성 기준: 2026-12-06(KST)  
+서비스: https://osr.co.kr/  
+저장소: `OSR-KOREA/osr-korea.github.io` (`main`)  
+관련 별도 서비스: https://osr-korea.github.io/RECARE/ (기능·데이터 수정 대상 아님)
+
+## 1. 운영 원칙
+
+- 공개 홈페이지의 가용성·배포 정합성·접근성·성능·정보노출 여부를 **구분하여 검증**한다.
+- 점검 스크립트는 공개 사이트의 응답과 저장소 공개 파일만 확인하며 관리자 계정으로 로그인하거나 개인정보를 제출하지 않는다.
+- 기존 CMS의 `analyticsEnabled:false`, `contactEnabled:false`, `mfaEnabled:false`를 임의로 변경하지 않는다. 특히 관리자 실제 인증 강화 여부는 별도 승인·실계정 검증 과업이다.
+- Google CrUX API 키는 공개 소스 또는 보고서에 기재하지 않고 `OSR_CRUX_API_KEY` GitHub Actions Secret으로만 제공한다.
+- GitHub Actions 결과의 `success`와 **실제 운영 기능의 완전한 무결성**은 동일하지 않다. 표본 부족·미측정은 양호로 표현하지 않는다.
+
+## 2. 정기점검 및 배포점검
+
+| 점검 | 주기·실행 조건 | 범위 | 증빙 |
+|---|---|---|---|
+| 실제 운영 도메인 정기점검 | 월·목 11:31 KST(GitHub 예약 실행 지연 가능), 수동 실행, 공개 소스 변경 | 운영 주소 파일·SEO·404·링크·정적 자원·RE:CARE 진입점·비밀키 노출 검사 | [live public smoke](https://github.com/OSR-KOREA/osr-korea.github.io/actions/workflows/osr-live-public.yml), 운영판정 JSON·Markdown(30일) |
+| CrUX 실제 방문자 집계 | 월 11:13 KST, 수동 실행 | LCP/INP/CLS p75, 모바일·PC, 메인·자료실·문의 | [public CWV](https://github.com/OSR-KOREA/osr-korea.github.io/actions/workflows/osr-public-cwv.yml), 집계 JSON(30일) |
+| 소스 변경 브라우저 QA | `main` 공개 화면 코드 변경과 Pull Request | 화면·반응형 메뉴·CSS 동일성·인증 오류 모의·검색·게시물·공개 비밀키 검사 | [browser QA](https://github.com/OSR-KOREA/osr-korea.github.io/actions/workflows/osr-browser-qa.yml) |
+| Lighthouse·접근성 | main 변경, Pull Request, 수동 | 29개 경로 × 2개 폭 접근성, 대표 3개 경로 × 3회 성능, 성능 예산 | [quality baseline](https://github.com/OSR-KOREA/osr-korea.github.io/actions/workflows/osr-quality-baseline.yml), 점검 아티팩트(7일) |
+
+예약 작업은 GitHub Actions 스케줄로 설정된 것이며 메시지·이메일 발송을 자동 보장하는 알림 서비스는 아니다. 반복적인 실행 여부와 성공·실패는 저장소 Actions 화면에서 확인한다.
+
+## 3. 공개 도메인 합격 기준과 해석
+
+- **Credential guard**: 공개 HTML/JS/CSS/JSON/문서/워크플로 YAML에 보안상 금지된 개인키·서비스 비밀키·액세스 토큰 형태가 없는지 확인. GitHub 공개키(`sb_publishable_`) 자체는 금지 비밀값이 아님. 검출시 로그는 *파일 경로·규칙명*만 보여주고 값은 숨긴다. 별도 RE:CARE 저장소는 검사 대상에 포함되지 않는다.
+- **Revision parity**: sitemap의 공개 HTML, 기능 페이지, 검색 JS, CSS와 주요 사진 등을 포함한 최소 41개 현재 배포 파일을 해당 커밋의 소스 바이트와 비교한다. GitHub Pages 배포 대기 중이면 제한 시간 동안 재검증한다.
+- **Domain/SEO smoke**: HTTPS, 공개 sitemap, robots, canonical/OG, OG 이미지, 404의 비색인 표기, RE:CARE 진입점.
+- **Links/assets**: 공개 페이지와 기능 경로에서 수집된 same-origin 링크·이미지·CSS/JS 경로가 정상인지 확인. 지난 기준 78개로, 페이지 증가에 따라 정상적으로 늘어날 수 있다.
+- 4종 검사의 **서로 독립적인 PASS 근거**가 있어야 통합 운영점검은 PASS. 중단된 실행·로그 누락·탐지 실패는 FAIL.
+- 이미 공개된 정보에 대하여 CI를 통과했다고 실사용자의 문의 접수·이메일 발송·관리자 MFA까지 검증됐다고 주장하지 않는다.
+
+## 4. 상황별 조치 및 판단 기준
+
+| 구분 | 경보 징후 | 담당자 우선조치 | 종료 근거 |
+|---|---|---|---|
+| **긴급(P0)** | 게시된 파일에서 실제 비밀키·인증토큰 발견 | 접근키 즉시 폐기·재발급, 노출 범위/시간대 점검, 공개 파일·배포 캐시 정리, 승인권자에게 보고. Git 기록 삭제만으로 노출 해소 간주 금지 | 키 폐기 확인, 새 공개 검사 통과, 처리 이력 기록 |
+| **높음(P1)** | 운영 도메인 HTTPS 불통, 다수 공개 페이지 오류, 배포 소스 불일치 지속 | GitHub Pages 상태·DNS·배포 워크플로 확인, 마지막 성공 커밋 비교, 필요 시 해당 변경 롤백 후 smoke 재실행 | 운영 도메인 응답·페이지·정적 자원 재검증 통과 |
+| **높음(P1)** | 중요 링크/이미지·RE:CARE 진입점 불통 | 원본 주소 및 승인된 연계 경로 확인, 링크 수정·재배포. 별도 RE:CARE 기능은 별도 저장소에서 검증 | 링크 검사·운영 페이지 통과 |
+| **보통(P2)** | 브라우저 레이아웃/접근성 회귀, Lighthouse 예산 초과 | 변경 자산·빌드 CSS·이미지 로딩 분석 → 수정 → 동일 환경 재측정. 무단으로 기준을 높이지 않음 | 150개 조합 브라우저 QA, 58개 접근성, 3×3 Lighthouse 예산 검증 |
+| **관찰** | CrUX API 키 미설정, 표본 부족, 기기별 부분 데이터 | 사용 승인과 API 키 등록 여부 확인. 표본 부족이면 기다려서 재조회하며 0ms/100점으로 단정 금지 | 키 설정 후 실제 데이터 조회 또는 표본 미제공 상태 기록 |
+
+P0/P1/P2는 **운영 대응 우선순위 제안**이며 기관의 별도 공식 보안사고 등급체계가 있다면 그 기준이 우선한다.
+
+## 5. 역할분담과 환류
+
+- **홈페이지 운영 담당자:** GitHub Actions 정기 결과 확인, 실패 항목 분류, 운영 기록 업데이트, 개선사항 담당자 지정.
+- **개발·기술 담당자:** 실패 재현, 원인 분석, 소스/이미지/CSS/링크 수정, 자동시험 추가 및 배포 후 검증.
+- **승인권자:** 공개 콘텐츠·비용·개인정보 처리·관리자 보안 정책 변경의 승인 판단, 비상 복구·외부 고지 필요 여부 결정.
+- **격주 운영 검토:** 실패 횟수·소스 일치·링크 검증·접근성·성능 예산·CrUX 자료 상태를 비교하고 다음 변경작업의 우선순위에 반영.
+
+## 6. 최근 확정 기준과 후속 과제
+
+- [운영 배포 검증 47542744850](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47542744850): 41개 배포 파일 원본 일치, 29개 공개 페이지 정상, 78/78 링크·정적 자원 정상, 기존 통합보고 자동시험 8/8 통과.
+- 공개 비밀키 검사와 4종 통합 판정은 이후 QA 증빙을 별도로 확인한다.
+- [Lighthouse 성능 기준](PERFORMANCE-GATES.md): 메인·연구자료실·문의 실험실 LCP 3회 중앙값 기준, 개별 CrUX 실측과 혼동 금지.
+- [CrUX 운영 기준](PUBLIC-CWV-OPERATIONS.md): 기존 모니터링 코드는 구축됐으나 API 키 및 실제 집계 확보는 별도 확인.
+- 기존 관리자 MFA 강제, 실제 이메일 알림, 개인정보 온라인 접수, 방문자별 원시 통계 수집은 미활성화 유지.
+
+## 7. 확인 경로
+
+- [OSR GitHub Actions](https://github.com/OSR-KOREA/osr-korea.github.io/actions)
+- [OSR 변경이력](../CHANGELOG.md)
+- [홈페이지 운영기준](OPERATIONS.md)
+- [재난대응 RE:CARE](https://osr-korea.github.io/RECARE/)
