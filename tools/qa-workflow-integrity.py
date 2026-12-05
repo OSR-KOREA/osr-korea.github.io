@@ -214,6 +214,10 @@ def inspect(root: Path):
                     issues.append(prefix + "operator report missing evidence input " + needed)
             artifacts = [step for step in steps if isinstance(step, dict)
                          and str(step.get("uses", "")).startswith("actions/upload-artifact@")]
+            for name in ("policy", "exposure", "revision", "public", "links"):
+                expected_binding = '--outcome-' + name + ' "${{ steps.check_' + name + '.outcome }}"'
+                if expected_binding not in joined:
+                    issues.append(prefix + "live step outcome binding missing or hardcoded: " + name)
             required_step_ids = {"check_policy", "check_exposure", "check_revision", "check_public", "check_links"}
             present_step_ids = [step.get("id") for step in steps if isinstance(step, dict) and step.get("id")]
             if not required_step_ids.issubset(present_step_ids) or len(present_step_ids) != len(set(present_step_ids)):
