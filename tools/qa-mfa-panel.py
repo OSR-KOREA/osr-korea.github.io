@@ -240,13 +240,15 @@ try:
                 const {showBackupEnrollment}=await import('/cms/mfa-backup.mjs');
                 const original='11111111-1111-4111-8111-111111111111';
                 const backup='22222222-2222-4222-8222-222222222222';
-                const state={level:'aal2',generation:1,factors:[{id:original,status:'verified',factor_type:'totp'}]};
+                const state={level:'aal2',generation:1,owner:true,factors:[{id:original,status:'verified',factor_type:'totp'}]};
                 window.backupState=state;window.backupEvents=[];window.backupRequests=[];
                 window.backupCms={
                   sessionLevel:()=>state.level,sessionGeneration:()=>state.generation,
                   request:async(path,{method='GET',data,auth}={})=>{
                     backupRequests.push({path,method});
                     if(!auth)throw Error('Invalid unauthenticated call');
+                    if(path==='/rest/v1/osr_admins?select=role&role=eq.owner&limit=1')
+                      return state.owner?[{role:'owner'}]:[];
                     if(path==='/auth/v1/user')return {factors:state.factors};
                     if(path==='/auth/v1/factors'&&method==='POST'){
                       state.factors.push({id:backup,status:'unverified',factor_type:'totp'});
@@ -314,6 +316,44 @@ try:
             assert page.evaluate("backupState.level")=="aal2"
             assert page.evaluate("backupState.factors.map(x=>x.status)")==["verified"]
             print(f"PASS MFA owner first-factor onboarding and AAL2 upgrade {width}")
+            page.evaluate("""async () => {
+                const {showBackupEnrollment}=await import('/cms/mfa-backup.mjs');
+                backupState.level='aal2';backupState.generation=1;backupState.owner=false;
+                const previous=backupRequests.length;
+                window.deniedBackup={blocked:false,hadEnrollment:false};
+                try{
+                  await showBackupEnrollment({cms:backupCms,mode:'backup',
+                    host:document.querySelector('#fixture')});
+                }catch(err){
+                  deniedBackup.blocked=String(err.message).includes('최고관리자');
+                }
+                deniedBackup.hadEnrollment=backupRequests.slice(previous).some(
+                  req=>req.path==='/auth/v1/factors'&&req.method==='POST'
+                );
+            }""")
+            assert page.evaluate("deniedBackup.blocked") is True
+            assert page.evaluate("deniedBackup.hadEnrollment") is False
+            expect(page.locator("#fixture")).to_be_empty()
+            page.evaluate("""async () => {
+                const {showBackupEnrollment}=await import('/cms/mfa-backup.mjs');
+                backupState.level='aal1';backupState.generation=1;backupState.owner=false;
+                const previous=backupRequests.length;
+                window.deniedFirst={blocked:false,hadEnrollment:false};
+                backupState.factors=[];
+                try{
+                  await showBackupEnrollment({cms:backupCms,mode:'initial',
+                    host:document.querySelector('#fixture')});
+                }catch(err){
+                  deniedFirst.blocked=String(err.message).includes('최고관리자');
+                }
+                deniedFirst.hadEnrollment=backupRequests.slice(previous).some(
+                  req=>req.path==='/auth/v1/factors'&&req.method==='POST'
+                );
+            }""")
+            assert page.evaluate("deniedFirst.blocked") is True
+            assert page.evaluate("deniedFirst.hadEnrollment") is False
+            expect(page.locator("#fixture")).to_be_empty()
+            print(f"PASS direct-import MFA enrollment blocks non-owner for initial and backup {width}")
             print(f"PASS MFA external session cleanup, verified-factor preservation {width}")
             print(f"PASS MFA preflight challenge, no-bypass and legacy selection {width}")
             page.evaluate("""async () => {
