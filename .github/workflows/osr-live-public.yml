@@ -42,8 +42,8 @@ jobs:
           python-version: '3.12'
       - name: Verify approved operating policy for public deployment
         run: |
-          python -m unittest discover -s tests -p 'test_operation_policy.py' -v
           python tools/qa-operation-policy.py 2>&1 | tee "$RUNNER_TEMP/osr-policy.log"
+          python -m unittest discover -s tests -p 'test_operation_policy.py' -v
       - name: Reject possible private credentials in publishable files
         run: |
           python -m unittest discover -s tests -p 'test_public_exposure.py' -v

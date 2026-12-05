@@ -61,3 +61,12 @@
 공식 참고:
 - [GitHub Managing protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches)
 - [GitHub Troubleshooting required status checks](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks)
+
+## 6. PR 안전성 양성·음성 실증 (2026-12-06 KST)
+
+- [정상 PR #2](https://github.com/OSR-KOREA/osr-korea.github.io/pull/2): 정책·브라우저·접근성/성능 3개 PR 체크 모두 성공. 승인 범위의 문서 2개만 변경한 뒤 Squash Merge 완료.
+- [거부 시험 PR #4](https://github.com/OSR-KOREA/osr-korea.github.io/pull/4): `qa/policy-negative-20261206` 브랜치에서 방문자 통계 설정을 의도적으로 활성화. [정책](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47545218981) 및 [브라우저](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47545218984) 체크 모두 의도한 failure. **병합 없이 PR 종료**, 변경 설정은 정확히 원상복구했으며 `main` 변경 없음.
+- 음성 시험이 검증한 것은 **정책 위반 탐지 및 체크 실패 신호**이다. GitHub 자체의 Merge 권한 강제 차단은 아직 적용·검증되지 않았다.
+- 관리자 승인 필요 이슈: [#3 — main 브랜치 보호](https://github.com/OSR-KOREA/osr-korea.github.io/issues/3) (열린 상태 유지). 실제 보호 규칙, 승인 인원, 비상복구 절차는 관리자가 결정한다.
+
+기본 권고: 실제 Branch Protection 사용을 결정하기 전까지도 새로운 변경은 **PR 생성 → 체크 3종 모두 성공 → 파일 변경 범위 검토 → 병합**의 절차를 지킨다.
