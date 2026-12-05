@@ -25,7 +25,7 @@ DYNAMIC = re.compile(
     r":(?:focus-visible|focus-within|hover|focus|active|visited|target|checked|disabled|enabled)\b",
     re.I,
 )
-PSEUDO_ELEMENT = re.compile(r"(?:::|:)(?:before|after|first-letter|first-line|marker|selection)(?:\([^()]*\))?", re.I)
+PSEUDO_ELEMENT = re.compile(r"::[-a-zA-Z]+(?:\([^()]*\))?|:(?:before|after|first-letter|first-line)\b", re.I)
 BROAD = re.compile(r"^(?:\*|:root|html|body)(?:\s|[,:.#\[]|$)", re.I)
 
 
