@@ -24,8 +24,9 @@ token=candidate;expiresAt=expiry;userId=s.user.id;sessionAal='aal1';sessionGener
 },
 // Opt-in session handoff only. No production UI calls this until real-account acceptance.
 // A server-validated Supabase AAL2 access token replaces, never duplicates, the CMS token.
-async adoptMfaSession(session){
+async adoptMfaSession(session,{expectedGeneration}={}){
 if(!ready||!token||!userId||Date.now()>=expiresAt)throw Error('유효한 관리자 로그인 세션이 없습니다.');
+if(expectedGeneration!==undefined&&expectedGeneration!==sessionGeneration)throw Error('MFA 인증 시작 이후 로그인 세션이 변경되었습니다.');
 const previous=token,generation=sessionGeneration,candidate=session?.access_token;
 if(typeof candidate!=='string'||candidate.length>8192)throw Error('MFA 인증 세션 응답 오류');
 const c=claimsOf(candidate),now=Date.now();
@@ -41,7 +42,7 @@ token=candidate;expiresAt=candidateExpiry;sessionAal='aal2';sessionGeneration++;
 return Object.freeze({level:'aal2',expiresAt});
 },
 async logout(){try{if(token)await request('/auth/v1/logout',{method:'POST',auth:true})}finally{clear()}},
-clear,sessionExpiresAt(){return expiresAt},sessionLevel(){return token&&expiresAt>Date.now()?sessionAal:null},
+clear,sessionExpiresAt(){return expiresAt},sessionLevel(){return token&&expiresAt>Date.now()?sessionAal:null},sessionGeneration(){return sessionGeneration},
 async rows(kind,auth=false){const fields='id,kind,title,event_date,category,body,location,organizer,audience,source_name,source_url,image_path,image_alt,status,pinned,updated_at';const all=[];for(let offset=0;;offset+=500){const part=await request('/rest/v1/osr_posts?select='+fields+(kind?'&kind=eq.'+encodeURIComponent(kind):'')+(!auth?'&status=eq.published':'')+'&order=pinned.desc,event_date.desc,id.asc&limit=500&offset='+offset,{auth});if(!Array.isArray(part))throw Error('자료 응답 오류');all.push(...part);if(part.length<500)return all}},
 async sign(path,auth=false){if(!path)return null;const r=await request('/storage/v1/object/sign/osr-media/'+path.split('/').map(encodeURIComponent).join('/'),{method:'POST',data:{expiresIn:300},auth});const s=r.signedURL||r.signedUrl;if(typeof s!=='string'||!s.startsWith('/object/sign/osr-media/'))throw Error('사진 주소 오류');return cfg.url+'/storage/v1'+s},
 async publicRows(kind){if(!ready)return [];const rows=await api.rows(kind);return Promise.all(rows.map(async r=>({...r,image_url:r.image_path?await api.sign(r.image_path).catch(()=>null):null})))},
