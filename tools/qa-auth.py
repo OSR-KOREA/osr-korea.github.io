@@ -9,10 +9,12 @@ threading.Thread(target=server.serve_forever,daemon=True).start()
 base=f"http://127.0.0.1:{server.server_port}"
 with sync_playwright() as p:
     browser=p.chromium.launch()
-    for scenario in ("logout_failure","unauthorized","expiry","idle","warning","purge_history","editor_no_purge","analytics","contact","invalid_credentials","no_admin_role","invalid_session","editor_contact_denied","mfa_legacy","mfa_verified","mfa_blocked","mfa_enroll_cancel"):
+    for scenario in ("logout_failure","unauthorized","expiry","idle","warning","purge_history","editor_no_purge","analytics","contact","invalid_credentials","no_admin_role","invalid_session","editor_contact_denied","mfa_legacy","mfa_verified","mfa_blocked","mfa_enroll_cancel","mfa_backup","mfa_editor_no_backup"):
         page=browser.new_page()
         state={"reject":False,"factor_ops":[],"role_calls":0}
         factor_id="22222222-2222-4222-8222-222222222222"
+        backup_id="33333333-3333-4333-8333-333333333333"
+        state["factors"]=[{"id":factor_id,"status":"verified","factor_type":"totp"}] if scenario in ("mfa_backup","mfa_editor_no_backup") else []
         def encoded(payload):
             return base64.urlsafe_b64encode(json.dumps(payload,separators=(",",":")).encode()).decode().rstrip("=")
         aal2_token=encoded({"alg":"HS256"})+"."+encoded({"sub":"00000000-0000-4000-8000-000000000001","aal":"aal2","exp":int(time.time())+3600})+".MOCK"
@@ -26,11 +28,15 @@ with sync_playwright() as p:
                 return route.fulfill(status=503,body="mock unavailable")
             elif "/auth/v1/user" in url:
                 data={"id":"00000000-0000-4000-8000-000000000001",
-                      "factors":[{"id":factor_id,"status":"verified","factor_type":"totp" if scenario=="mfa_verified" else "phone"}] if scenario in ("mfa_verified","mfa_blocked") else []}
+                      "factors":state["factors"] if scenario in ("mfa_backup","mfa_editor_no_backup") else (
+                         [{"id":factor_id,"status":"verified","factor_type":"totp" if scenario=="mfa_verified" else "phone"}]
+                         if scenario in ("mfa_verified","mfa_blocked") else [])}
             elif "/auth/v1/factors" in url:
                 state["factor_ops"].append((route.request.method,url))
                 if url.endswith("/factors") and route.request.method=="POST":
-                    data={"id":factor_id,"type":"totp","totp":{"secret":"FAKE-ENROLL-SECRET","qr_code":"<svg xmlns='http://www.w3.org/2000/svg'><rect x='0' y='0' width='2' height='2'/></svg>"}}
+                    new_id=backup_id if scenario=="mfa_backup" else factor_id
+                    if scenario=="mfa_backup": state["factors"].append({"id":backup_id,"status":"unverified","factor_type":"totp"})
+                    data={"id":new_id,"type":"totp","totp":{"secret":"FAKE-SECOND-SECRET" if scenario=="mfa_backup" else "FAKE-ENROLL-SECRET","qr_code":"<svg xmlns='http://www.w3.org/2000/svg'><rect x='0' y='0' width='2' height='2'/></svg>"}}
                 elif route.request.method=="DELETE":
                     data={"id":factor_id}
                 elif url.endswith("/challenge"):
@@ -38,14 +44,17 @@ with sync_playwright() as p:
                 elif url.endswith("/verify"):
                     body=json.loads(route.request.post_data)
                     assert body=={"challenge_id":"mock-challenge","code":"012345"}
+                    if scenario=="mfa_backup" and url.endswith(backup_id+"/verify"):
+                        for f in state["factors"]:
+                            if f["id"]==backup_id: f["status"]="verified"
                     data={"access_token":aal2_token,"expires_in":3600}
                 else:
                     raise AssertionError("Unexpected MFA route "+url)
             elif "/rest/v1/osr_admins" in url:
                 state["role_calls"]+=1
-                if scenario=="mfa_verified" and route.request.headers.get("authorization")!="Bearer "+aal2_token:
+                if scenario in ("mfa_verified","mfa_backup","mfa_editor_no_backup") and route.request.headers.get("authorization")!="Bearer "+aal2_token:
                     return route.fulfill(status=403,body="AAL2 required")
-                data=[] if scenario=="no_admin_role" else [{"role":"editor" if scenario in ("editor_no_purge","editor_contact_denied") else "owner"}]
+                data=[] if scenario=="no_admin_role" else [{"role":"editor" if scenario in ("editor_no_purge","editor_contact_denied","mfa_editor_no_backup") else "owner"}]
             elif "/rest/v1/osr_purge_log" in url:
                 data=[{"run_at":"2026-12-04T00:00:00Z","purged_count":3}]
             elif "/rest/v1/osr_daily_views" in url:
@@ -85,8 +94,8 @@ with sync_playwright() as p:
             print("PASS",scenario)
             page.close()
             continue
-        if scenario in ("mfa_verified","mfa_blocked","mfa_enroll_cancel"):
-            if scenario=="mfa_verified":
+        if scenario in ("mfa_verified","mfa_blocked","mfa_enroll_cancel","mfa_backup","mfa_editor_no_backup"):
+            if scenario in ("mfa_verified","mfa_backup","mfa_editor_no_backup"):
                 otp=page.get_by_label("6자리 인증번호")
                 otp.wait_for(state="visible")
                 assert page.locator("#cms-admin").is_hidden()
@@ -98,6 +107,18 @@ with sync_playwright() as p:
                 assert state["role_calls"]==1
                 assert any(url.endswith("/challenge") for method,url in state["factor_ops"])
                 assert any(url.endswith("/verify") for method,url in state["factor_ops"])
+                if scenario=="mfa_editor_no_backup":
+                    assert page.get_by_role("button",name="예비 인증 앱 등록").count()==0
+                elif scenario=="mfa_backup":
+                    page.get_by_role("button",name="예비 인증 앱 등록").click()
+                    page.get_by_text("현재 인증 앱 1개가 확인됐습니다.",exact=False).wait_for()
+                    page.get_by_role("button",name="예비 인증 앱 등록 시작").click()
+                    page.get_by_text("FAKE-SECOND-SECRET").wait_for()
+                    page.get_by_label("6자리 인증번호").fill("012345")
+                    page.get_by_role("button",name="인증 확인").click()
+                    page.get_by_text("등록된 인증 앱 2개",exact=False).wait_for()
+                    assert sorted(f["status"] for f in state["factors"])==["verified","verified"]
+                    assert not any(method=="DELETE" for method,url in state["factor_ops"])
             elif scenario=="mfa_blocked":
                 page.get_by_text("로그인 또는 권한 확인 실패. 승인된 계정을 확인하세요.",exact=True).wait_for()
                 assert page.locator("#cms-admin").is_hidden()
@@ -121,6 +142,7 @@ with sync_playwright() as p:
             page.locator("#cms-admin").wait_for(state="visible")
             assert page.evaluate("OSRCMS.sessionLevel()")=="aal1"
             assert state["role_calls"]==1
+            assert page.get_by_role("button",name="예비 인증 앱 등록").count()==0
             print("PASS",scenario)
             page.close()
             continue
