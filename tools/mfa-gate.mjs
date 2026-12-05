@@ -3,9 +3,11 @@
 import {mountMfaPanel} from "./mfa-panel.mjs";
 
 const blocked=reason=>Object.freeze({kind:"blocked",reason});
-export async function chooseMfaGate(flow,{enrollmentRequired=false}={}){
+export async function chooseMfaGate(flow,{enrollmentRequired=false,signal}={}){
+  if(signal?.aborted)return blocked("cancelled");
   try{
     const a=await flow.assurance();
+    if(signal?.aborted)return blocked("cancelled");
     if(!a||typeof a.currentLevel!=="string"||typeof a.nextLevel!=="string")
       return blocked("invalid-assurance");
     if(a.currentLevel==="aal2"&&a.nextLevel==="aal2")
@@ -16,6 +18,7 @@ export async function chooseMfaGate(flow,{enrollmentRequired=false}={}){
       return blocked("stale-session");
     if(a.currentLevel==="aal1"&&a.nextLevel==="aal2"){
       const factors=await flow.factors();
+      if(signal?.aborted)return blocked("cancelled");
       const verified=(Array.isArray(factors?.totp)?factors.totp:[]).find(f=>
         typeof f?.id==="string"&&f.id.length>0&&
         (!f.status||f.status==="verified")&&
@@ -25,14 +28,16 @@ export async function chooseMfaGate(flow,{enrollmentRequired=false}={}){
         : blocked("registered-factor-unavailable");
     }
     return blocked("unsupported-assurance");
-  }catch{return blocked("auth-check-failed")}
+  }catch{return blocked(signal?.aborted?"cancelled":"auth-check-failed")}
 }
 
 export async function startMfaGate(root,flow,{
-  enrollmentRequired=false,onReady=()=>{},onBlocked=()=>{},
+  enrollmentRequired=false,signal,onReady=()=>{},onBlocked=()=>{},
   onCancel=()=>{},onCleanupError=()=>{}
 }={}){
-  const gate=await chooseMfaGate(flow,{enrollmentRequired});
+  const gate=await chooseMfaGate(flow,{enrollmentRequired,signal});
+  // An old asynchronous login check must not revive UI after logout or session expiry.
+  if(signal?.aborted)return Object.freeze({gate:blocked("cancelled")});
   if(gate.kind==="blocked"){
     // Do not present an unsafe alternative login path when factor checks fail.
     const notice=document.createElement("p");
@@ -52,5 +57,6 @@ export async function startMfaGate(root,flow,{
     onCancel,onCleanupError
   });
   if(gate.kind==="challenge")panel.challenge(gate.factorId);
+  signal?.addEventListener("abort",()=>panel.dispose(),{once:true});
   return Object.freeze({gate,panel});
 }
