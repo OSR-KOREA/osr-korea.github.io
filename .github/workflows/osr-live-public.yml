@@ -12,6 +12,7 @@ on:
       - 'CNAME'
       - 'tools/qa-live-public.py'
       - 'tools/qa-live-links.py'
+      - 'tools/qa-live-revision.py'
       - '.github/workflows/osr-live-public.yml'
   workflow_dispatch:
 permissions:
@@ -27,6 +28,8 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+      - name: Wait for latest HTML revision to appear on production CDN
+        run: python -u tools/qa-live-revision.py
       - name: Verify deployed HTTPS domain, sitemap, social preview, 404, RECARE
         run: python -u tools/qa-live-public.py
       - name: Verify deployed same-origin page links and static assets
