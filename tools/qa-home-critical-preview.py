@@ -27,9 +27,20 @@ LOADER = (
     '<noscript><link rel="stylesheet" href="/assets/home-bundle.css?v=20261205a"></noscript>'
 )
 original = INDEX.read_text(encoding="utf-8")
-if original.count(ORIGINAL_LINK) != 1 or 'id="osr-home-critical"' in original:
-    raise SystemExit("Unexpected current homepage CSS delivery scheme")
-PREVIEW.write_text(original.replace(ORIGINAL_LINK, LOADER), encoding="utf-8")
+if 'id="osr-home-critical"' in original:
+    # Production has been activated. Compare synthetic original at /__preview with live candidate at /.
+    if original.count(LOADER) != 1:
+        raise SystemExit("Production critical CSS does not exactly match the pinned generated candidate")
+    PREVIEW.write_text(original.replace(LOADER, ORIGINAL_LINK), encoding="utf-8")
+    BASELINE_PATH = "/__home_critical_preview__.html"
+    CANDIDATE_PATH = "/"
+else:
+    # Before activation, leave production untouched and compare a synthetic candidate.
+    if original.count(ORIGINAL_LINK) != 1:
+        raise SystemExit("Unexpected current homepage CSS delivery scheme")
+    PREVIEW.write_text(original.replace(ORIGINAL_LINK, LOADER), encoding="utf-8")
+    BASELINE_PATH = "/"
+    CANDIDATE_PATH = "/__home_critical_preview__.html"
 
 class Handler(SimpleHTTPRequestHandler):
     def log_message(self, *_args):
@@ -63,7 +74,7 @@ def shot(browser, path, width, height, *, critical_only=False, javascript=True):
                 "() => {const x=document.querySelector('.hero.osr-photo-surface>img');return x?.complete && x.naturalWidth>0}",
                 timeout=20000
             )
-            if not critical_only and path.endswith("__home_critical_preview__.html"):
+            if not critical_only and path == CANDIDATE_PATH:
                 page.wait_for_function(
                     "() => document.querySelector('link[media=all][onload]')!==null",
                     timeout=15000
@@ -98,17 +109,17 @@ try:
         browser = p.chromium.launch()
         try:
             for width,height in [(320,800),(390,844),(768,900),(1440,900)]:
-                baseline, rect0=shot(browser,"/",width,height)
-                critical, rect1=shot(browser,"/__home_critical_preview__.html",width,height,critical_only=True)
+                baseline, rect0=shot(browser,BASELINE_PATH,width,height)
+                critical, rect1=shot(browser,CANDIDATE_PATH,width,height,critical_only=True)
                 compare(baseline,critical,width,"critical-css-alone")
                 if abs(rect0["menuHeight"]-rect1["menuHeight"])>1 or abs(rect0["heroHeight"]-rect1["heroHeight"])>1:
                     raise AssertionError(f"First fold geometry changed at {width}px: {rect0} vs {rect1}")
-                completed, rect2=shot(browser,"/__home_critical_preview__.html",width,height)
+                completed, rect2=shot(browser,CANDIDATE_PATH,width,height)
                 compare(baseline,completed,width,"deferred-css-loaded",limit=0.002)
                 if rect2["overflow"]:
                     raise AssertionError(f"Horizontal overflow with deferred CSS: {width}px")
-            base_noscript,_=shot(browser,"/",390,844,javascript=False)
-            candidate_noscript,_=shot(browser,"/__home_critical_preview__.html",390,844,javascript=False)
+            base_noscript,_=shot(browser,BASELINE_PATH,390,844,javascript=False)
+            candidate_noscript,_=shot(browser,CANDIDATE_PATH,390,844,javascript=False)
             compare(base_noscript,candidate_noscript,390,"noscript-fallback",limit=0.002)
         finally:
             browser.close()
