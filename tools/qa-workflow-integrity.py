@@ -93,7 +93,7 @@ class UniqueLoader(yaml.BaseLoader):
 
 
 def unique_mapping(loader, node):
-    loader.flatten_mapping(node)
+    # BaseLoader intentionally does not expand YAML merge mappings.
     result = {}
     for key, val in node.value:
         k = loader.construct_object(key, deep=True)
