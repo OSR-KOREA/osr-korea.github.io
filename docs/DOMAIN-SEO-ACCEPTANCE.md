@@ -39,3 +39,18 @@ GitHub Actions 증적: https://github.com/OSR-KOREA/osr-korea.github.io/actions/
 - 이번 자동시험은 **저장소의 정적 HTML/사이트맵/이미지 참조의 정합성**을 검사한 것이며, 검색엔진의 실제 색인 완료 또는 카카오톡 공유 미리보기 캐시 갱신을 입증하지 않는다.
 - 실제 HTTPS/DNS 배포 상태, 크롤러 반영, 구글·네이버 검색엔진 등록 등은 외부 서비스의 최신 상태와 별도 확인이 필요하다.
 - OSR 관리자 MFA 기능 스위치, Supabase Auth, 운영 DB/Storage RLS, RE:CARE 저장소는 이번 SEO 작업으로 변경되지 않았다.
+
+
+## 5. 실제 운영 도메인 통합 스모크 검사 (2026-12-05)
+
+정적 파일 정합성 검사만으로는 운영 DNS·HTTPS·실제 공개 파일 배포를 확인할 수 없어 별도 공개 네트워크 검사를 구축했다.
+
+- `tools/qa-live-public.py`: 운영 `https://osr.co.kr`의 실제 HTTPS 연결 및 인증서, 사이트맵 29개 페이지의 canonical/Open Graph, `robots.txt`, 대표 PNG, 404 `noindex`, 별도 RE:CARE 홈페이지 접근을 직접 검사한다.
+- `tools/qa-live-links.py`: 29개 공개 페이지의 `a[href]`, `img[src]`, `script[src]`, 스타일시트, 파비콘, `srcset`에서 공식 도메인 내부 링크를 추출하고 중복 제거 후 배포된 자원을 조회한다. 관리자 API/인증 엔드포인트 및 외부 서비스 링크는 접근하지 않는다.
+- GitHub Actions `OSR live public deployment smoke`는 공개 HTML·CSS·JS·이미지 자원, 도메인 설정, 검사 코드의 변경 시 수행하도록 설정했다.
+- Actions **47463723225 성공**: 실제 운영 HTTPS 접속, 29개 공개 페이지, 사이트맵·공유 이미지·404·RE:CARE 모두 통과.
+- Actions **47463841664 성공**: 배포된 공개 페이지 29개에서 고유 내부 링크·이미지·정적 자원 72개를 추출하여 **72/72 정상 HTTP 응답** 확인. 공개 HTML 페이지 및 해당 페이지가 참조하는 same-origin 자원에 한정된 결과다.
+
+**검사 범위의 한계:** 실제 브라우저에서 모든 버튼·폼의 동작을 보장하는 시험이 아니며, 외부 사이트 링크·민감한 관리자 API·데이터베이스 쓰기·문의 접수·RE:CARE 내부 사용자 흐름은 대상에서 제외한다. 기존 Playwright 및 MFA·RLS 검사를 별도로 유지한다.
+
+연계: [운영 접속 검증 실행](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47463841664), [정적 SEO 31개 시험](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47463340143).
