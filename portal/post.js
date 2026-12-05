@@ -1,1 +1,73 @@
-(async()=>{'use strict';const q=new URLSearchParams(location.search),k=q.get('kind'),id=q.get('id'),s=document.getElementById('post-status'),c=document.getElementById('post-content'),share=document.getElementById('post-share'),A=window.OSRCMS;if(!['event','notice','media'].includes(k)||!id||!/^[a-zA-Z0-9-]{1,80}$/.test(id)){s.textContent='올바른 게시물 주소가 아닙니다.';return}let rows=[];try{if(k==='event')rows=(window.OSR_EVENTS||[]).map(r=>({...r,body:r.summary,event_date:r.date}));if(k==='notice'){const r=await fetch('/notices/notices.json');if(r.ok)rows=(await r.json()).filter(r=>r.status==='published'&&r.date<=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date())).map(r=>({...r,event_date:r.date}))}if(A?.ready)rows.push(...await A.publicRows(k));const r=rows.find(x=>x.id===id);if(!r){s.textContent='공개 게시물을 찾을 수 없습니다.';return}const e=(tag,t)=>{const n=document.createElement(tag);n.textContent=t;return n};c.append(e('h2',r.title),e('p',[r.event_date,r.category,r.source_name,r.location,r.organizer,r.audience].filter(Boolean).join(' · ')),e('p',r.body||''));for(const p of [r.image_url?{src:r.image_url,alt:r.image_alt}:null,...(r.photos||[])].filter(Boolean)){try{const u=new URL(p.src,location.origin+'/events/');if(!['http:','https:'].includes(u.protocol)||u.username||u.password)continue;const im=e('img','');im.src=u.href;im.alt=p.alt||r.title;c.append(im)}catch{}}for(const l of [r.source_url?{href:r.source_url,label:'원문 또는 관련 자료'}:null,...(r.links||[])].filter(Boolean)){try{const u=new URL(l.href,location.origin+(k==='event'?'/events/':'/notices/'));if(!['https:','http:'].includes(u.protocol)||u.username||u.password)continue;const a=e('a',l.label||'관련 자료');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';c.append(a)}catch{}}c.hidden=false;s.textContent='공개 게시물';share.hidden=false;share.addEventListener('click',async()=>{const url=location.origin+'/post/?kind='+k+'&id='+encodeURIComponent(id);try{if(navigator.share)await navigator.share({title:r.title,url});else{await navigator.clipboard.writeText(url);s.textContent='링크를 복사했습니다.'}}catch{s.textContent='공유가 완료되지 않았습니다. 주소창의 링크를 복사해 주세요.'}})}catch{s.textContent='게시물 조회 실패. 새로고침해 주세요.'}})();
+(async()=>{
+ 'use strict';
+ const params=new URLSearchParams(location.search);
+ const kind=params.get('kind'),id=params.get('id');
+ const status=document.getElementById('post-status');
+ const container=document.getElementById('post-content');
+ const share=document.getElementById('post-share');
+ const cms=window.OSRCMS;
+ const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date());
+ const el=(tag,text)=>{const node=document.createElement(tag);if(text!==undefined)node.textContent=text;return node};
+ if(!['event','notice','media'].includes(kind)||!id||!/^[a-zA-Z0-9-]{1,80}$/.test(id)){
+  status.textContent='올바른 게시물 주소가 아닙니다.';return;
+ }
+ let local=[],partial=false;
+ if(kind==='event'){
+  local=(window.OSR_EVENTS||[]).map(item=>({...item,body:item.summary,event_date:item.date}));
+ }else if(kind==='notice'){
+  try{
+   const response=await fetch('/notices/notices.json',{cache:'no-store'});
+   if(!response.ok)throw Error('notice source unavailable');
+   const all=await response.json();
+   if(!Array.isArray(all))throw Error('invalid notice source');
+   local=all.filter(item=>item?.status==='published'&&typeof item.date==='string'&&item.date<=today())
+     .map(item=>({...item,event_date:item.date}));
+  }catch{partial=true}
+ }
+ let record=local.find(item=>item.id===id);
+ if(!record&&cms?.ready){
+  try{
+   const remote=await cms.publicRows(kind);
+   record=remote.find(item=>item.id===id&&item.status==='published'&&
+     (kind!=='notice'||(typeof item.event_date==='string'&&item.event_date<=today())));
+  }catch{partial=true}
+ }
+ if(!record){
+  status.textContent=partial?'게시물을 확인할 수 없습니다. 일부 온라인 자료 조회에 실패했습니다.':'공개 게시물을 찾을 수 없습니다.';
+  return;
+ }
+ container.append(
+  el('h2',record.title),
+  el('p',[record.event_date,record.category,record.source_name,record.location,record.organizer,record.audience].filter(Boolean).join(' · ')),
+  el('p',record.body||'')
+ );
+ for(const photo of [record.image_url?{src:record.image_url,alt:record.image_alt}:null,...(record.photos||[])].filter(Boolean)){
+  try{
+   const url=new URL(photo.src,location.origin+'/events/');
+   if(!['http:','https:'].includes(url.protocol)||url.username||url.password)continue;
+   const image=el('img');
+   image.src=url.href;image.alt=photo.alt||record.title;image.loading='lazy';
+   container.append(image);
+  }catch{}
+ }
+ for(const source of [record.source_url?{href:record.source_url,label:'원문 또는 관련 자료'}:null,...(record.links||[])].filter(Boolean)){
+  try{
+   const url=new URL(source.href,location.origin+(kind==='event'?'/events/':'/notices/'));
+   if(!['http:','https:'].includes(url.protocol)||url.username||url.password)continue;
+   const link=el('a',source.label||'관련 자료');link.href=url.href;
+   link.target='_blank';link.rel='noopener noreferrer';
+   container.append(link);
+  }catch{}
+ }
+ document.title=record.title+' | 한국아웃도어안전연구소';
+ container.hidden=false;
+ status.textContent=partial?'공개 게시물 · 일부 온라인 자료 조회 실패':'공개 게시물';
+ share.hidden=false;
+ share.addEventListener('click',async()=>{
+  const url=location.origin+'/post/?kind='+kind+'&id='+encodeURIComponent(id);
+  try{
+   if(navigator.share)await navigator.share({title:record.title,url});
+   else{await navigator.clipboard.writeText(url);status.textContent='링크를 복사했습니다.'}
+  }catch{status.textContent='공유가 완료되지 않았습니다. 주소창의 링크를 복사해 주세요.'}
+ });
+})();
