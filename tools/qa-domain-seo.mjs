@@ -1,0 +1,51 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const site='https://osr.co.kr';
+const read=p=>fs.readFileSync(path.join(root,p),'utf8');
+const xml=read('sitemap.xml');
+const urls=[...xml.matchAll(/<loc>(https:\/\/osr\.co\.kr\/[^<]*)<\/loc>/g)].map(m=>m[1]);
+const attr=(html,fragment)=>html.match(fragment)?.[1]||null;
+const meta=(html,kind,name)=>attr(html,new RegExp('<meta\\s+'+(kind==='property'?'property':'name')+'="'+name.replace(':','\\:')+'"\\s+content="([^"]+)"','i'));
+const canonical=html=>attr(html,/<link\s+rel="canonical"\s+href="([^"]+)"/i);
+function checkImage(url){
+ assert.ok(url?.startsWith(site+'/assets/'), 'Social image must be hosted on the OSR domain');
+ const target=path.join(root,new URL(url).pathname);
+ assert.ok(fs.existsSync(target),'Social image missing: '+url);
+}
+test('sitemap and robots use the production HTTPS domain',()=>{
+ assert.ok(urls.length>=25,'Expected complete OSR sitemap');
+ assert.equal(new Set(urls).size,urls.length,'Duplicate sitemap entries');
+ assert.match(read('robots.txt'),/^Sitemap: https:\/\/osr\.co\.kr\/sitemap\.xml$/m);
+});
+for(const url of urls){
+ const relative=new URL(url).pathname.replace(/^\//,'');
+ test('canonical and social metadata '+relative,()=>{
+  assert.ok(url.startsWith(site+'/'));
+  assert.ok(relative===''||relative.endsWith('/'),'Sitemap path must have trailing slash');
+  const file=path.join(root,relative,'index.html');
+  const html=fs.readFileSync(file,'utf8');
+  assert.equal(canonical(html),url,'Canonical URL should match sitemap');
+  assert.equal(meta(html,'property','og:url'),url,'Open Graph URL should match sitemap');
+  const ogImg=meta(html,'property','og:image');
+  checkImage(ogImg);
+  const twitterImg=meta(html,'name','twitter:image');
+  assert.equal(twitterImg,ogImg,'Twitter image should match OG image');
+  assert.ok(!/<meta\s+name="robots"\s+content="[^"]*noindex/i.test(html),'Sitemap page marked noindex');
+ });
+}
+test('404 social metadata uses canonical domain, but must not be indexed',()=>{
+ const html=read('404.html');
+ assert.equal(meta(html,'property','og:url'),site+'/404.html');
+ const image=meta(html,'property','og:image');
+ checkImage(image);
+ assert.equal(meta(html,'name','twitter:image'),image);
+ assert.match(html,/<meta\s+name="robots"\s+content="noindex,follow"/i);
+ assert.ok(!urls.includes(site+'/404.html'));
+ // RE:CARE remains a separately hosted app, not an obsolete OSR canonical URL.
+ assert.match(html,/href="https:\/\/osr-korea\.github\.io\/RECARE\/"/);
+});
