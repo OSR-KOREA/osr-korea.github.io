@@ -41,7 +41,7 @@ jobs:
       - name: Reject possible private credentials in publishable files
         run: |
           python -m unittest discover -s tests -p 'test_public_exposure.py' -v
-          python tools/qa-public-exposure.py
+          python tools/qa-public-exposure.py 2>&1 | tee "$RUNNER_TEMP/osr-exposure.log"
       - name: Verify report fail-closed contracts
         run: python -m unittest discover -s tests -p 'test_live_operations_report.py' -v
       - name: Wait for latest HTML and static asset revision on public CDN
@@ -57,6 +57,7 @@ jobs:
         run: |
           verdict=0
           python tools/report-live-operations.py \
+            --exposure "$RUNNER_TEMP/osr-exposure.log" \
             --revision "$RUNNER_TEMP/osr-revision.log" \
             --public "$RUNNER_TEMP/osr-public.log" \
             --links "$RUNNER_TEMP/osr-links.log" \
