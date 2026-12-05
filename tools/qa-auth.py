@@ -70,7 +70,7 @@ with sync_playwright() as p:
                 data=[]
             route.fulfill(status=200,content_type="application/json",body=json.dumps(data))
         page.route("https://*.supabase.co/**",mock)
-        if scenario in ("analytics","contact","editor_contact_denied","mfa_legacy","mfa_verified","mfa_blocked","mfa_enroll_cancel"):
+        if scenario in ("analytics","contact","editor_contact_denied","mfa_legacy","mfa_verified","mfa_blocked","mfa_enroll_cancel","mfa_backup","mfa_editor_no_backup","mfa_first","mfa_editor_no_first"):
             def test_config(route):
                 response=route.fetch()
                 source=response.text()
