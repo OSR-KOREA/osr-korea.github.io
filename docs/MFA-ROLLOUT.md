@@ -43,7 +43,7 @@
 - `tools/mfa-panel.mjs` 외부 dispose(로그아웃·세션 만료)는 이번 등록에서 생성된 미검증 factor의 해제를 시도한다. challenge 모드의 기존 verified factor는 삭제하지 않는다.
 - Actions 47452823886: MFA 단위시험 총 23/23 및 320/390/1440px 사전검증 브라우저 시험 통과.
 - Actions 47452927147: 외부 세션 종료 시 신규 factor 정리·기존 factor 보존 Chromium 3개 뷰포트 통과.
-- AbortSignal을 이용한 지연 응답 시험은 추가 작성했으며 최신 실행 증적 확인이 필요하다.
+- AbortSignal을 이용한 지연 응답 검증 포함 Actions 47453024022 통과: MFA 단위시험 26/26, 320·390·1440px 브라우저 시험 완료. 관리 포털 통합검사도 같은 시점 별도 성공.
 
 ## 운영 인증 연동 전 필수 아키텍처 검토
 - 현재 `cms/api.js`는 Supabase GoTrue REST 로그인 결과의 access token만 메모리에 유지한다. MFA 검증 이후 서버가 발급한 새 AAL2 토큰을 기존 게시물·문의·통계 REST 요청이 사용하도록 통일해야 한다.
