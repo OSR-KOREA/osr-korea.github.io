@@ -13,7 +13,7 @@ export function createMfaFlow(auth) {
     async enroll(){return exclusive(async()=>unwrap(await auth.mfa.enroll({factorType:"totp",friendlyName:"OSR 관리자"})))},
     async verify(factorId,code){return exclusive(async()=>{
       validId(factorId);
-      if(!/^\d{6}$/.test(code))throw new Error("6자리 인증번호를 입력하세요");
+      if(typeof code!=="string"||!/^\d{6}$/.test(code))throw new Error("6자리 인증번호를 입력하세요");
       const challenge=unwrap(await auth.mfa.challenge({factorId}));
       unwrap(await auth.mfa.verify({factorId,challengeId:validId(challenge.id),code}));
       const level=unwrap(await auth.mfa.getAuthenticatorAssuranceLevel());
