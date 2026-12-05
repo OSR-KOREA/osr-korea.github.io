@@ -17,6 +17,24 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 WORKFLOWS = {
+    "osr-rollback-preview.yml": {
+        "name": "OSR rollback impact preview",
+        "job": "preview",
+        "pr": False,
+        "commands": [
+            "python -m unittest discover -s tests -p 'test_rollback_preview.py' -v",
+            "python tools/preview-rollback.py",
+        ],
+        "step_names": [
+            "Reject manual requests on branches other than main",
+            "Preview reviewed candidate against checked-out main (never deploy)",
+            "Smoke-test Git comparison using PR base (not a healthy-deployment claim)",
+        ],
+        "allowed_conditions": [
+            "github.event_name == 'workflow_dispatch'",
+            "github.event_name == 'pull_request'",
+        ],
+    },
     "osr-workflow-integrity.yml": {
         "name": "OSR workflow integrity",
         "job": "integrity",
@@ -201,10 +219,33 @@ def inspect(root: Path):
             if not isinstance(step, dict):
                 continue
             label = str(step.get("name") or step.get("uses") or "unnamed")
-            if "if" in step and step["if"] not in ("always()", "success()"):
+            allowed_conditions = {"always()", "success()", *expected.get("allowed_conditions", [])}
+            if "if" in step and step["if"] not in allowed_conditions:
                 issues.append(prefix + "step has unreviewed conditional: " + label)
             if step.get("continue-on-error") not in (None, "false"):
                 issues.append(prefix + "mandatory CI step must not ignore failure: " + label)
+        if filename == "osr-rollback-preview.yml":
+            dispatcher = events.get("workflow_dispatch")
+            inputs = dispatcher.get("inputs", {}) if isinstance(dispatcher, dict) else {}
+            candidate_input = inputs.get("candidate_sha", {}) if isinstance(inputs, dict) else {}
+            if (not isinstance(candidate_input, dict) or
+                    candidate_input.get("required") != "true" or
+                    "pull_request" not in events):
+                issues.append(prefix + "manual SHA input or PR smoke trigger missing")
+            if len(checkouts) == 1 and checkouts[0].get("with", {}).get("fetch-depth") != "0":
+                issues.append(prefix + "full Git history fetch-depth 0 required")
+            joined = "\n".join(str(step.get("run", "")) for step in steps if isinstance(step, dict))
+            if 'git reset' in joined or 'git push' in joined or 'git checkout -' in joined:
+                issues.append(prefix + "read-only preview workflow contains prohibited Git write")
+            for expected_env in ("${{ inputs.candidate_sha }}", "${{ github.sha }}",
+                                 "${{ github.event.pull_request.base.sha }}"):
+                environment = "\n".join(str(step.get("env", "")) for step in steps
+                                        if isinstance(step, dict))
+                if expected_env not in environment:
+                    issues.append(prefix + "candidate or current SHA binding missing")
+            if not any(str(step.get("uses", "")).startswith("actions/upload-artifact@") and
+                       step.get("if") == "always()" for step in steps if isinstance(step, dict)):
+                issues.append(prefix + "rollback report artifact required on all results")
         if filename == "osr-live-public.yml":
             joined = "\n".join(str(step.get("run", "")) for step in steps if isinstance(step, dict))
             for needed in ('--policy ', '--exposure ', '--revision ', '--public ', '--links ', '--json ', '--md ',
