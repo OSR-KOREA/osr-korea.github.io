@@ -98,7 +98,7 @@ with sync_playwright() as pw:
                     if not p.locator('#cms-login').is_visible() or p.locator('#cms-admin').is_visible():
                         errors.append('admin initial login state incorrect')
                 if route=='/search/':
-                    p.locator('[name=q]').fill('재난'); p.locator('#portal-search button').click()
+                    p.locator('[name=q]').fill('재난'); p.locator('#portal-search button[type=submit]').click()
                     p.wait_for_function("document.querySelectorAll('#portal-search-results article').length>0")
                 if route=='/library/':
                     p.locator('#library-search [name=type]').select_option('학위논문')
