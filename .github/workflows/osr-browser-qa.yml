@@ -21,6 +21,8 @@ on:
       - 'tools/qa-release.py'
       - 'tools/qa-home-css.py'
       - 'tools/qa-home-image.py'
+      - 'tools/build-home-critical.py'
+      - 'tools/qa-home-critical-preview.py'
       - 'tools/qa-inner-css.py'
       - 'site-menu.json'
       - 'sitemap.xml'
@@ -48,10 +50,14 @@ jobs:
         run: python tools/qa-release.py
       - name: Install Chromium test dependencies
         run: |
-          python -m pip install playwright==1.51.0
+          python -m pip install playwright==1.51.0 'Pillow==11.3.0' 'tinycss2==1.4.0' 'beautifulsoup4==4.13.4' 'soupsieve==2.8'
           python -m playwright install --with-deps chromium
       - name: Verify responsive hero selection and single image transfer
         run: python tools/qa-home-image.py
+      - name: Verify critical CSS reproducibility and pixel parity
+        run: |
+          python tools/build-home-critical.py
+          python tools/qa-home-critical-preview.py
       - name: Check sitemap pages and 404 at five screen widths
         run: python tools/qa-browser.py
       - name: Verify admin authentication failure scenarios
