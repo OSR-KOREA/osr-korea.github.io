@@ -111,6 +111,29 @@ class Tests(unittest.TestCase):
                     "      - name: Enforce approved public operating policy\n        if: false\n")
         self.assertIn("step has unreviewed conditional", self.flags())
 
+    def test_masked_failure_command_rejected(self):
+        self.mutate("osr-operation-policy.yml",
+                    "run: python tools/qa-operation-policy.py",
+                    "run: python tools/qa-operation-policy.py || true")
+        self.assertIn("mandatory check command may not ignore failure", self.flags())
+
+    def test_job_continue_on_error_rejected(self):
+        self.mutate("osr-operation-policy.yml",
+                    "  osr-policy-check:\n",
+                    "  osr-policy-check:\n    continue-on-error: true\n")
+        self.assertIn("required CI job must not ignore failures", self.flags())
+
+    def test_step_continue_on_error_rejected(self):
+        self.mutate("osr-operation-policy.yml",
+                    "      - name: Block unauthorized production mode and domain drift\n",
+                    "      - name: Block unauthorized production mode and domain drift\n        continue-on-error: true\n")
+        self.assertIn("mandatory CI step must not ignore failure", self.flags())
+
+    def test_unreviewed_checkout_version_rejected(self):
+        self.mutate("osr-operation-policy.yml",
+                    "uses: actions/checkout@v6", "uses: actions/checkout@v5")
+        self.assertIn("checkout must use approved action", self.flags())
+
     def test_test_isolation_preserves_repository_workflows(self):
         self.mutate("osr-browser-qa.yml", "  pull_request:\n", "  # remove in fixture\n")
         self.assertIn("  pull_request:\n",
