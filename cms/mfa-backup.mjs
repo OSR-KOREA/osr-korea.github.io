@@ -5,16 +5,20 @@ import {createCmsRestMfaFlow} from '../tools/mfa-rest-flow.mjs';
 import {mountMfaPanel} from '../tools/mfa-panel.mjs';
 
 export async function showBackupEnrollment({
-  cms,host,signal,onReturn=()=>{},onComplete=()=>{},onCleanupError=()=>{}
+  cms,host,signal,mode='backup',onReturn=()=>{},onComplete=()=>{},onCleanupError=()=>{}
 }={}){
- if(!cms||!host||cms.sessionLevel()!=='aal2')throw Error('추가 인증 완료 후 예비 인증 앱을 등록하세요.');
+ const initialMode=mode==='initial';
+ if(!['initial','backup'].includes(mode))throw Error('인증 앱 등록 모드 오류');
+ if(!cms||!host||cms.sessionLevel()!==(initialMode?'aal1':'aal2'))
+  throw Error(initialMode?'기존 로그인 이후 첫 인증 앱을 등록하세요.':'추가 인증 완료 후 예비 인증 앱을 등록하세요.');
  if(signal?.aborted)throw Error('관리자 세션이 종료되었습니다.');
  const e=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
  const flow=createCmsRestMfaFlow(cms);
  const initial=await flow.factors();
- if(signal?.aborted||cms.sessionLevel()!=='aal2')throw Error('관리자 세션이 종료되었습니다.');
+ if(signal?.aborted||cms.sessionLevel()!==(initialMode?'aal1':'aal2'))throw Error('관리자 세션이 종료되었습니다.');
  const originals=new Set(initial.totp.map(f=>f.id));
- if(!originals.size)throw Error('기존 인증 앱 등록이 확인되지 않았습니다.');
+ if(initialMode && initial.all.some(f=>f.status==='verified'))throw Error('이미 등록된 인증 앱을 먼저 확인하세요.');
+ if(!initialMode && !originals.size)throw Error('기존 인증 앱 등록이 확인되지 않았습니다.');
  if(initial.all.length>=10)throw Error('등록 가능한 인증수단 수의 상한을 확인하세요.');
  let panel=null,disposed=false,checking=false;
  const cancelHandler=()=>{if(disposed)return;dispose();onReturn();};
@@ -23,11 +27,15 @@ export async function showBackupEnrollment({
  signal?.addEventListener('abort',abortHandler,{once:true});
  function renderStart(message=''){
   if(disposed)return;
-  const title=e('h2','예비 인증 앱 등록');
-  const description=e('p','현재 인증 앱 '+originals.size+'개가 확인됐습니다. 기존 인증 앱과 별도의 기기에 예비 인증 앱을 등록하세요. QR코드나 등록키를 공유하거나 저장하지 마세요.');
-  const note=e('p','두 번째 인증 앱을 실제로 재로그인 시험하기 전에는 서버 측 MFA 강제를 적용하지 마세요.');
+  const title=e('h2',initialMode?'첫 인증 앱 등록':'예비 인증 앱 등록');
+  const description=e('p',initialMode
+   ?'현재 인증 앱이 등록되지 않았습니다. 본인 소유의 인증 앱을 등록하세요. QR코드나 등록키를 공유하거나 저장하지 마세요.'
+   :'현재 인증 앱 '+originals.size+'개가 확인됐습니다. 기존 인증 앱과 별도의 기기에 예비 인증 앱을 등록하세요. QR코드나 등록키를 공유하거나 저장하지 마세요.');
+  const note=e('p',initialMode
+   ?'첫 인증 앱을 등록한 뒤에는 별도 기기에 예비 인증 앱을 추가하고 실제 재로그인을 확인하세요.'
+   :'두 번째 인증 앱을 실제로 재로그인 시험하기 전에는 서버 측 MFA 강제를 적용하지 마세요.');
   const status=e('p',message);status.setAttribute('role','status');
-  const start=e('button','예비 인증 앱 등록 시작');start.type='button';
+  const start=e('button',initialMode?'첫 인증 앱 등록 시작':'예비 인증 앱 등록 시작');start.type='button';
   start.addEventListener('click',()=>{if(disposed)return;panel=mountMfaPanel(host,flow,{
    onVerified:async()=>{
     if(disposed||checking)return;checking=true;
