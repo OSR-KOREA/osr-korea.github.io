@@ -41,7 +41,8 @@ def expected_pages():
     # Search and dynamic post pages intentionally stay outside the SEO sitemap,
     # but their public HTML and scripts still must match the deployed revision.
     known={url for url, _ in pages}
-    for relative in ("search/index.html","post/index.html","portal/search.js","portal/post.js"):
+    for relative in ("search/index.html","post/index.html","portal/search.js","portal/post.js",
+                     "assets/inner-bundle.css","assets/library-tail-bundle.css"):
         endpoint=relative.removesuffix("index.html") if relative.endswith("index.html") else relative
         url=BASE+"/"+endpoint
         if url not in known:
@@ -75,14 +76,14 @@ def main():
         attempt += 1
         mismatches = compare(pages)
         if not mismatches:
-            print(f"PASS {len(pages)} deployed HTML and search/detail JS assets byte-identical to checked-out revision", flush=True)
+            print(f"PASS {len(pages)} deployed public HTML, search/detail JS and interior CSS assets byte-identical to checked-out revision", flush=True)
             return
         print(f"Waiting for GitHub Pages deployment (check {attempt}): "
               f"{len(mismatches)}/{len(pages)} files not yet matching; "
               + ", ".join(mismatches[:3]), flush=True)
         if time.monotonic() >= deadline:
             raise AssertionError(
-                f"Live site did not converge to checked-out HTML after {attempt} checks. "
+                f"Live site did not converge to checked-out public assets after {attempt} checks. "
                 f"Different/missing pages: {len(mismatches)}. Examples: {mismatches[:5]}"
             )
         time.sleep(12)
