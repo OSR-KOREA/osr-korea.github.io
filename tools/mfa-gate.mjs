@@ -19,13 +19,16 @@ export async function chooseMfaGate(flow,{enrollmentRequired=false,signal}={}){
     if(a.currentLevel==="aal1"&&a.nextLevel==="aal2"){
       const factors=await flow.factors();
       if(signal?.aborted)return blocked("cancelled");
-      const verified=(Array.isArray(factors?.totp)?factors.totp:[]).find(f=>
-        typeof f?.id==="string"&&f.id.length>0&&
-        (!f.status||f.status==="verified")&&
-        (!f.factor_type||f.factor_type==="totp"));
-      return verified
-        ? Object.freeze({kind:"challenge",factorId:verified.id})
-        : blocked("registered-factor-unavailable");
+      // Permit recovery with a second verified TOTP device. Do not silently
+      // pick the first device when multiple distinct factors are enrolled.
+      const ids=[...new Set((Array.isArray(factors?.totp)?factors.totp:[])
+        .filter(f=>typeof f?.id==="string"&&f.id.length>0&&
+          (!f.status||f.status==="verified")&&
+          (!f.factor_type||f.factor_type==="totp")).map(f=>f.id))];
+      if(ids.length===0||ids.length>10)return blocked("registered-factor-unavailable");
+      return ids.length===1
+        ? Object.freeze({kind:"challenge",factorId:ids[0]})
+        : Object.freeze({kind:"challenge",factorId:ids[0],factorIds:Object.freeze(ids)});
     }
     return blocked("unsupported-assurance");
   }catch{return blocked(signal?.aborted?"cancelled":"auth-check-failed")}
@@ -56,7 +59,10 @@ export async function startMfaGate(root,flow,{
     onVerified:()=>onReady(Object.freeze({level:"aal2",mfa:true})),
     onCancel,onCleanupError
   });
-  if(gate.kind==="challenge")panel.challenge(gate.factorId);
+  if(gate.kind==="challenge"){
+    if(gate.factorIds?.length>1)panel.chooseVerifiedFactors(gate.factorIds);
+    else panel.challenge(gate.factorId);
+  }
   signal?.addEventListener("abort",()=>panel.dispose(),{once:true});
   return Object.freeze({gate,panel});
 }
