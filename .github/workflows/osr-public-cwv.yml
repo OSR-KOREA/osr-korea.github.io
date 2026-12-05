@@ -1,0 +1,44 @@
+name: OSR public Core Web Vitals (privacy-aggregated CrUX)
+on:
+  workflow_dispatch:
+  schedule:
+    # Every Monday 11:13 KST (02:13 UTC). No API calls if no key.
+    - cron: '13 2 * * 1'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/osr-public-cwv.yml'
+      - 'tools/monitor-public-cwv.py'
+      - 'tests/test_public_cwv.py'
+permissions:
+  contents: read
+concurrency:
+  group: osr-public-cwv
+  cancel-in-progress: false
+jobs:
+  public-field:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Offline privacy and public metric parser contracts
+        run: python -m unittest discover -s tests -p 'test_public_cwv.py' -v
+      - name: Read public CrUX aggregates (no visitor telemetry)
+        if: github.event_name != 'push'
+        env:
+          OSR_CRUX_API_KEY: ${{ secrets.OSR_CRUX_API_KEY }}
+        run: |
+          python tools/monitor-public-cwv.py --output "$RUNNER_TEMP/osr-public-cwv.json" --summary "$RUNNER_TEMP/osr-public-cwv.md"
+          cat "$RUNNER_TEMP/osr-public-cwv.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v6
+        if: github.event_name != 'push' && always()
+        with:
+          name: osr-public-crux-aggregated
+          path: ${{ runner.temp }}/osr-public-cwv.json
+          retention-days: 30
+          if-no-files-found: ignore
