@@ -9,7 +9,7 @@ threading.Thread(target=server.serve_forever,daemon=True).start()
 base=f"http://127.0.0.1:{server.server_port}"
 with sync_playwright() as p:
     browser=p.chromium.launch()
-    for scenario in ("logout_failure","unauthorized","expiry","idle","warning","purge_history","editor_no_purge","analytics","contact","invalid_credentials","no_admin_role","invalid_session","editor_contact_denied","mfa_legacy","mfa_verified","mfa_blocked","mfa_enroll_cancel","mfa_backup","mfa_editor_no_backup","mfa_first","mfa_editor_no_first"):
+    for scenario in ("logout_failure","logout_pending","unauthorized","expiry","idle","warning","purge_history","editor_no_purge","analytics","contact","invalid_credentials","no_admin_role","invalid_session","editor_contact_denied","mfa_legacy","mfa_verified","mfa_blocked","mfa_enroll_cancel","mfa_backup","mfa_editor_no_backup","mfa_first","mfa_editor_no_first"):
         page=browser.new_page()
         state={"reject":False,"factor_ops":[],"role_calls":0}
         factor_id="22222222-2222-4222-8222-222222222222"
@@ -25,6 +25,9 @@ with sync_playwright() as p:
                 if scenario=="invalid_credentials": return route.fulfill(status=400,body="mock rejected")
                 data={"access_token":"mock-only","expires_in":0 if scenario=="invalid_session" else 3600,"user":{"id":"00000000-0000-4000-8000-000000000001"}}
             elif "/auth/v1/logout" in url:
+                if scenario=="logout_pending":
+                    state["pending_logout"]=route
+                    return
                 return route.fulfill(status=503,body="mock unavailable")
             elif "/auth/v1/user" in url:
                 data={"id":"00000000-0000-4000-8000-000000000001",
@@ -195,6 +198,22 @@ with sync_playwright() as p:
                 page.get_by_text("접수 후 7일 이상 미종결",exact=False).wait_for()
                 assert page.get_by_role("button",name="다음 30건").is_disabled()
                 assert page.get_by_role("button",name="이전 30건").is_disabled()
+            print("PASS",scenario)
+            page.close()
+            continue
+        if scenario=="logout_pending":
+            page.get_by_role("button",name="로그아웃",exact=True).click()
+            for _ in range(20):
+                if state.get("pending_logout"): break
+                page.wait_for_timeout(50)
+            assert state.get("pending_logout") is not None
+            assert page.locator("#cms-admin").is_hidden()
+            assert page.locator("#cms-admin").inner_html()==""
+            assert page.locator("#cms-login").is_visible()
+            assert page.locator("#cms-login input[name=password]").input_value()==""
+            assert page.evaluate("OSRCMS.sessionLevel()") is None
+            state["pending_logout"].fulfill(status=204,body="")
+            page.get_by_text("로그아웃했습니다.",exact=True).wait_for()
             print("PASS",scenario)
             page.close()
             continue
