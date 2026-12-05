@@ -87,7 +87,8 @@ def shot(browser, path, width, height, *, critical_only=False, javascript=True):
           return {
             menuHeight:Math.round(menu.getBoundingClientRect().height),
             heroHeight:Math.round(hero.getBoundingClientRect().height),
-            overflow:document.documentElement.scrollWidth>window.innerWidth+1
+            overflow:document.documentElement.scrollWidth>window.innerWidth+1,
+            bundleFetches:performance.getEntriesByType('resource').filter(x=>x.name.includes('/assets/home-bundle.css')).length
           };
         }""") if javascript else {}
         return img, info
@@ -118,6 +119,8 @@ try:
                 compare(baseline,completed,width,"deferred-css-loaded",limit=0.002)
                 if rect2["overflow"]:
                     raise AssertionError(f"Horizontal overflow with deferred CSS: {width}px")
+                if rect2["bundleFetches"] != 1:
+                    raise AssertionError(f"Full CSS must be fetched exactly once at {width}px, got {rect2['bundleFetches']}")
             base_noscript,_=shot(browser,BASELINE_PATH,390,844,javascript=False)
             candidate_noscript,_=shot(browser,CANDIDATE_PATH,390,844,javascript=False)
             compare(base_noscript,candidate_noscript,390,"noscript-fallback",limit=0.002)
