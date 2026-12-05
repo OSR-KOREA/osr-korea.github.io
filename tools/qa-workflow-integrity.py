@@ -222,6 +222,31 @@ def inspect(root: Path):
             present_step_ids = [step.get("id") for step in steps if isinstance(step, dict) and step.get("id")]
             if not required_step_ids.issubset(present_step_ids) or len(present_step_ids) != len(set(present_step_ids)):
                 issues.append(prefix + "live monitoring stage IDs missing or duplicated")
+            for name, command in (
+                ("policy", "python tools/qa-operation-policy.py"),
+                ("exposure", "python tools/qa-public-exposure.py"),
+                ("revision", "python -u tools/qa-live-revision.py"),
+                ("public", "python -u tools/qa-live-public.py"),
+                ("links", "python -u tools/qa-live-links.py"),
+            ):
+                hits = [step for step in steps if isinstance(step, dict)
+                        and step.get("id") == "check_" + name]
+                if len(hits) != 1:
+                    issues.append(prefix + "live pipeline check stage missing or duplicated: " + name)
+                    continue
+                step = hits[0]
+                run_text = str(step.get("run", ""))
+                executable = [line.strip() for line in run_text.splitlines()
+                              if line.strip() and not line.strip().startswith("#")]
+                if not executable or executable[0] != "set -o pipefail":
+                    issues.append(prefix + "live probe pipefail guard missing: " + name)
+                if re.search(r"\\bset\\s+\\+o\\s+pipefail\\b", run_text):
+                    issues.append(prefix + "live probe disables pipefail: " + name)
+                if not any(line.startswith(command + " ") and
+                           " | tee " in line for line in executable):
+                    issues.append(prefix + "live probe logging pipeline changed: " + name)
+                if step.get("shell") not in (None, "bash"):
+                    issues.append(prefix + "live probe shell is not bash: " + name)
             if not artifacts or not any(step.get("if") == "always()" for step in artifacts):
                 issues.append(prefix + "failure artifacts must be published on all runs")
     return {"status": "PASS" if not issues else "FAIL",
