@@ -38,3 +38,10 @@
 ## 운영 승인 보류
 - 관리자 MFA 강제, 개인정보 온라인 접수, 실 이메일 송수신은 미변경.
 - Supabase 실제 게시물 접근권한/RLS 검증과 개인정보 파기는 CSS 변경과 별개 승인 및 실환경 검증이 필요.
+
+## 실제 회귀 및 배포 검증 결과
+- [Actions 47470355458](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47470355458) **성공**: 브라우저 150/150, 관리자 인증 모의시험, 연구자료실·검색, 방문자 동선 12그룹, 검색·게시물 회귀 9그룹, 신규 CSS 일치·순서 검사 통과.
+- [Actions 47470355422](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47470355422) **성공**: 포털 기능·도메인·SEO 검사 통과.
+- [Actions 47470532943](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47470532943) **성공**: 실제 `https://osr.co.kr/` 원본 바이트 일치 36/36(신규 CSS 2개 포함), 공개·기능 경로 내부 링크/정적 자원 76/76, 공개 29개 페이지, HTTPS·OG·404·RE:CARE 진입점 확인.
+- Lighthouse 3회 재측정(로컬): 메인 성능 96·94·94, 연구자료실 100·100·100, 문의 100·100·100. 연구자료실 LCP 중앙값은 변경 전 약 1,729ms에서 약 1,655ms로 감소(약 73ms). 58개 공개 페이지/화면 조합 axe 위반 0건. 이 수치는 [Actions 47470355453](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47470355453)에서 측정 완료된 작업 로그 기준이며, 해당 워크플로는 **후속 커밋으로 최종 cancelled** 처리되었다. 최신 전체 워크플로의 성공 판정은 별도로 확인해야 한다.
+- 주의: 로컬 Lighthouse 값은 운영 사용자 Core Web Vitals(field) 값이 아니며 실행별 변동이 있다. 성능 개선은 요청 수 감소와 연구자료실 실험실 LCP 소폭 개선으로 한정하여 판단한다.
