@@ -46,3 +46,30 @@ test("assurance error fails closed",async()=>{
 test("factor read error fails closed",async()=>{
   assert.deepEqual(await chooseMfaGate({assurance:async()=>({currentLevel:"aal1",nextLevel:"aal2"}),factors:async()=>{throw Error("network")}}),{kind:"blocked",reason:"auth-check-failed"});
 });
+test("already aborted request never reads assurance",async()=>{
+  const ctl=new AbortController();ctl.abort();
+  let calls=0;
+  const state=await chooseMfaGate({assurance:async()=>{calls++}},{signal:ctl.signal});
+  assert.deepEqual(state,{kind:"blocked",reason:"cancelled"});
+  assert.equal(calls,0);
+});
+test("abort during assurance prevents stale success",async()=>{
+  const ctl=new AbortController();
+  let resolve;
+  const pending=chooseMfaGate({assurance:()=>new Promise(r=>resolve=r)},{signal:ctl.signal});
+  ctl.abort();
+  resolve({currentLevel:"aal2",nextLevel:"aal2"});
+  assert.deepEqual(await pending,{kind:"blocked",reason:"cancelled"});
+});
+test("abort during factors prevents stale challenge",async()=>{
+  const ctl=new AbortController();
+  let resolve;
+  const pending=chooseMfaGate({
+    assurance:async()=>({currentLevel:"aal1",nextLevel:"aal2"}),
+    factors:()=>new Promise(r=>resolve=r)
+  },{signal:ctl.signal});
+  for(let i=0;i<10&&!resolve;i++)await Promise.resolve();
+  assert.equal(typeof resolve,"function");
+  ctl.abort();resolve({totp:[factor]});
+  assert.deepEqual(await pending,{kind:"blocked",reason:"cancelled"});
+});
