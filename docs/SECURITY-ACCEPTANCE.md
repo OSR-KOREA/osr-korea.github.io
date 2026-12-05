@@ -47,5 +47,5 @@
 - `cms/mfa-optin.mjs`와 `cms/admin.js`: **MFA 로그인 검증이 끝나기 전에는 osr_admins 역할 조회를 실행하지 않도록 연결**. 동작시간 상한 5분, 취소 및 기존 세션 종료 처리.
 - `cms/config.js` 기본값 `mfaEnabled:false`, `mfaEnrollmentRequired:false`. 운영 토큰·관리자 계정·Auth 설정·RLS 정책에 대한 실제 변경 없음.
 - Actions 47454019822: 격리 MFA/세션/GoTrue REST 단위시험 50/50 성공. Actions 47454107877: Chromium 320/390/1440px GoTrue REST 단일 세션 연계 성공.
-- 관리자 화면에서 기능 스위치만 시험상 켠 4가지 MFA 회귀 시나리오 및 기존 13개 인증 테스트는 신규 workflow `OSR isolated MFA QA`에도 연동하였으며 최신 통합 실행 결과를 확인해야 한다.
+- 관리자 화면에서 기능 스위치만 시험상 켠 4가지 MFA 시나리오 및 기존 13개 인증 테스트는 Actions 47454907976에서 17/17 성공. 동일 실행의 MFA 단위시험 51/51, PC·모바일 브라우저 검사 성공. 운영 설정은 비활성 유지.
 - **MFA 실서비스 사용 및 강제 적용은 승인 전 금지.** 현재 검증된 관리자 MFA 수단 0건, 유출 비밀번호 보호 WARN 유지. 실제 사용자 본인의 인증 앱 등록·백업 수단·분실 복구 및 AAL2 제한 RLS 검증이 별도 필요.
