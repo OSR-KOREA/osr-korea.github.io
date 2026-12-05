@@ -4,10 +4,12 @@ on:
     branches: [main]
     paths:
       - 'tools/qa-mfa-rls.sql'
+      - 'tools/qa-mfa-storage.sql'
       - '.github/workflows/osr-mfa-rls-qa.yml'
   pull_request:
     paths:
       - 'tools/qa-mfa-rls.sql'
+      - 'tools/qa-mfa-storage.sql'
       - '.github/workflows/osr-mfa-rls-qa.yml'
   workflow_dispatch:
 permissions:
@@ -35,3 +37,6 @@ jobs:
       - name: Verify public access and AAL2 restrictive policies in disposable database
         run: |
           docker exec -i "${{ job.services.postgres.id }}" psql -X -v ON_ERROR_STOP=1 -U fixture -d osr_fixture < tools/qa-mfa-rls.sql
+      - name: Verify MFA storage permissions without affecting other buckets
+        run: |
+          docker exec -i "${{ job.services.postgres.id }}" psql -X -v ON_ERROR_STOP=1 -U fixture -d osr_fixture < tools/qa-mfa-storage.sql
