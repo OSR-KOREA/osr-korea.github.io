@@ -50,3 +50,20 @@
 - 공식 Supabase SDK를 별도로 초기화하더라도 SDK 세션과 기존 CMS 토큰이 독립적으로 남아 있으면 프런트엔드 AAL2 표시와 서버 RLS 권한이 일치하지 않을 수 있다. **인증 세션의 단일 소유자 또는 검증된 토큰 이관 규약이 확립되기 전 운영 연계 금지**.
 - 이 단계의 `onReady` 콜백은 UI 전용이며 서버 RLS 승인 및 실제 인증 검증을 대체하지 않는다.
 - 공식 SDK 의존성 버전·lockfile 및 자동 갱신·영구 저장 설정, 실제 로그인 후 토큰 교체·만료·로그아웃 회귀시험을 완료할 것.
+
+## 운영 CMS 단일 토큰 MFA 사전연동 (2026-12-05)
+- 공식 소스 확인: Supabase Auth `supabase/auth` OpenAPI `/factors` 및 `supabase/auth-js`의 `_enroll`, `_challenge`, `_verify`, `_listFactors`, `_getAuthenticatorAssuranceLevel` 구현.
+- `cms/api.js`는 서버 `GET /auth/v1/user`로 AAL2 후보 토큰의 사용자 신원을 검증하고 JWT `aal=aal2` 및 `sub`/만료를 확인한 다음 기존 CMS access token 하나만 교체한다. 재검증 도중 logout/재로그인이 발생하면 변경을 차단한다.
+- 과거 access token으로 시작한 요청의 늦은 HTTP 401 또는 성공 응답은 새 세션을 종료하거나 오래된 데이터를 화면에 전달하지 못하도록 무효화한다.
+- 권장 경로 `tools/mfa-rest-flow.mjs`: 기존 CMS 인증 토큰으로 GoTrue REST MFA 요청(등록, 목록, challenge, verify, 미검증 해제)을 실행한다. 새 SDK 및 영속 인증저장소를 생성하지 않는다.
+- 대체 경로 `tools/mfa-cms-bridge.mjs`: 격리 SDK 계약 검증용. 운영에서는 직접 REST 경로를 우선 검토한다. SDK 경로 채택 시 별도 버전 고정/lockfile 및 세션 중복 검증 필요.
+- `cms/mfa-optin.mjs` 및 `cms/admin.js`: MFA 옵션이 활성화된 경우에만 기존 로그인 **후·관리자 역할 조회 전** 인증 절차를 수행한다. 세션 종료/취소/5분 제한으로 화면을 정리한다.
+- `cms/config.js` 기본값: `mfaEnabled:false`, `mfaEnrollmentRequired:false`. 실제 관리자 로그인/DB/Auth/RLS/계정 MFA 수단은 변경하지 않았다.
+- Actions 47454019822: 기존 MFA + CMS 단일 토큰 + GoTrue REST 계약 단위시험 **50/50 통과**. Actions 47454107877: 320/390/1440px Chromium에서 GoTrue REST MFA challenge 및 AAL2 CMS 인증전환 통과.
+- opt-in CMS 관리자 페이지 로그인 4개 시나리오(미등록, 등록됨, 불일치 차단, 등록 취소) 브라우저 회귀시험 코드를 작성했으며 Actions 결과 확인이 필요하다.
+- 출시 차단조건은 그대로 유지: 단일 관리자 실계정 등록·복구, 실서버 인증 및 재로그인, 유출 비밀번호 차단, 민감정보 노출·로그 점검, RLS AAL2 정책 별도 승인 및 롤백 검증.
+
+## 직접 REST 방식 구현 시 주의
+- `/auth/v1/user`의 `factors`가 배열이 아니거나 API 응답이 불명확하면 MFA 판정을 실패로 처리한다.
+- 새로운 미검증 factor의 등록 응답이 로그아웃·네트워크 실패로 소실되면 클라이언트가 서버 해제를 재시도할 식별자를 확보하지 못할 수 있다. 실제 운영 전 미검증 factor 정리·복구 절차를 별도로 마련한다.
+- 클라이언트의 AAL 판정만으로 접근제어가 완료되지 않는다. 서버 Auth가 토큰을 검증하고 RLS가 최종 접근을 제한해야 한다.
