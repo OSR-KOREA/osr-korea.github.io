@@ -1,4 +1,5 @@
 from pathlib import Path
+import os
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from threading import Thread
 from functools import partial
@@ -27,6 +28,15 @@ try:
             expect(page.get_by_text("FAKE-TEST-KEY")).to_be_visible()
             expect(page.get_by_role("img", name="인증 앱 등록용 QR코드")).to_be_visible()
             assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), f"mobile horizontal overflow at {width}px"
+            axe_script = Path(os.environ["RUNNER_TEMP"]) / "osr-mfa-a11y" / "node_modules" / "axe-core" / "axe.min.js"
+            page.add_script_tag(path=str(axe_script))
+            violations = page.evaluate("""async () => {
+                const result = await axe.run(document.querySelector('#fixture'), {
+                  runOnly: {type:'tag', values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}
+                });
+                return result.violations.map(v=>({id:v.id, targets:v.nodes.map(n=>n.target.join(','))}));
+            }""")
+            assert not violations, f"MFA WCAG violations {width}px: {violations}"
             otp=page.get_by_label("6자리 인증번호")
             otp.fill("999999")
             page.get_by_role("button",name="인증 확인").click()
