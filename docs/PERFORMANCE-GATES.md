@@ -51,3 +51,14 @@
 5. 기록은 승인된 GitHub 문서와 Actions 아티팩트에 보관하고 원시 방문자 정보를 생성하지 않는다.
 
 참조: [CrUX API](https://developer.chrome.com/docs/crux/api), [Lighthouse CI](https://googlechrome.github.io/lighthouse-ci/docs/configuration.html), [이전 메인 최적화](HOME-CRITICAL-CSS-QA.md), [공개 실측 운영기준](PUBLIC-CWV-OPERATIONS.md).
+
+## 5. 실제 검증 완료 결과 — 2026-12-06(KST)
+
+- [성능·접근성 워크플로 47542225112](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47542225112): **성공**.
+- Lighthouse 성능 예산 검증의 7개 독립 계약시험 **7/7 통과**, 3개 대표 경로별 예산 검증 **3/3 PASS**.
+- 메인 `/`: LCP 중앙값 **1,952.6ms**, 성능 중앙점수 99, CLS 0.
+- 연구자료실 `/library/`: LCP 중앙값 **1,726.6ms**, 성능 중앙점수 100, CLS 0.0056.
+- 문의 `/contact/`: LCP 중앙값 **1,726.6ms**, 성능 중앙점수 100, CLS 0.
+- 공개 사이트맵 29개 경로 × 2개 화면폭 = **58개 조합**, axe 자동 접근성 위반 **0건**.
+- 이 수치는 동일 CI 환경의 실험실 기록이며, 전회 LCP와의 작은 차이를 실제 사용자 성능 변화로 해석하지 않는다.
+- CrUX 공개 집계 모니터링 검증 [47542160791](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47542160791): **16개 계약시험 통과**. API 키 존재나 실제 CrUX 집계값 확보 여부는 별도 확인 사항.
