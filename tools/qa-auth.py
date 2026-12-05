@@ -9,7 +9,7 @@ threading.Thread(target=server.serve_forever,daemon=True).start()
 base=f"http://127.0.0.1:{server.server_port}"
 with sync_playwright() as p:
     browser=p.chromium.launch()
-    for scenario in ("logout_failure","logout_pending","unauthorized","expiry","idle","warning","purge_history","editor_no_purge","analytics","contact","invalid_credentials","no_admin_role","invalid_session","editor_contact_denied","mfa_legacy","mfa_verified","mfa_blocked","mfa_enroll_cancel","mfa_backup","mfa_editor_no_backup","mfa_first","mfa_editor_no_first"):
+    for scenario in ("logout_failure","logout_pending","unauthorized","expiry","idle","warning","purge_history","editor_no_purge","analytics","contact","invalid_credentials","no_admin_role","invalid_session","editor_contact_denied","mfa_legacy","mfa_verified","mfa_blocked","mfa_enroll_cancel","mfa_enroll_pending_cancel","mfa_backup","mfa_editor_no_backup","mfa_first","mfa_editor_no_first"):
         page=browser.new_page()
         state={"reject":False,"factor_ops":[],"role_calls":0}
         factor_id="22222222-2222-4222-8222-222222222222"
@@ -41,8 +41,14 @@ with sync_playwright() as p:
                     if scenario in ("mfa_backup","mfa_first"):
                         state["factors"].append({"id":new_id,"status":"unverified","factor_type":"totp"})
                     data={"id":new_id,"type":"totp","totp":{"secret":"FAKE-SECOND-SECRET" if scenario=="mfa_backup" else "FAKE-ENROLL-SECRET","qr_code":"<svg xmlns='http://www.w3.org/2000/svg'><rect x='0' y='0' width='2' height='2'/></svg>"}}
+                    if scenario=="mfa_enroll_pending_cancel":
+                        state["pending_enrollment"]=(route,data)
+                        return
                 elif route.request.method=="DELETE":
                     data={"id":factor_id}
+                    if scenario=="mfa_enroll_pending_cancel":
+                        state["pending_deletion"]=(route,data)
+                        return
                 elif url.endswith("/challenge"):
                     data={"id":"mock-challenge"}
                 elif url.endswith("/verify"):
@@ -81,7 +87,7 @@ with sync_playwright() as p:
                     source=source.replace("analyticsEnabled:false","analyticsEnabled:true").replace("contactEnabled:false","contactEnabled:true")
                 if scenario.startswith("mfa_"):
                     source=source.replace("mfaEnabled:false","mfaEnabled:true")
-                if scenario=="mfa_enroll_cancel":
+                if scenario in ("mfa_enroll_cancel","mfa_enroll_pending_cancel"):
                     source=source.replace("mfaEnrollmentRequired:false","mfaEnrollmentRequired:true")
                 route.fulfill(response=response,body=source)
             page.route("**/cms/config.js*",test_config)
@@ -127,6 +133,32 @@ with sync_playwright() as p:
                 page.get_by_text("로그인 또는 권한 확인 실패. 승인된 계정을 확인하세요.",exact=True).wait_for()
                 assert page.locator("#cms-admin").is_hidden()
                 assert state["role_calls"]==0
+            elif scenario=="mfa_enroll_pending_cancel":
+                page.get_by_role("button",name="인증 앱 등록").click()
+                for _ in range(60):
+                    if state.get("pending_enrollment"): break
+                    page.wait_for_timeout(50)
+                assert state.get("pending_enrollment") is not None
+                page.get_by_role("button",name="취소").click()
+                page.get_by_role("status").filter(has_text="등록 취소 중").wait_for()
+                assert page.locator("#cms-login").is_hidden()
+                assert page.evaluate("OSRCMS.sessionLevel()")=="aal1"
+                assert state["role_calls"]==0
+                route,data=state["pending_enrollment"]
+                route.fulfill(status=200,content_type="application/json",body=json.dumps(data))
+                for _ in range(60):
+                    if state.get("pending_deletion"): break
+                    page.wait_for_timeout(50)
+                assert state.get("pending_deletion") is not None
+                assert page.locator("#cms-login").is_hidden()
+                assert page.evaluate("OSRCMS.sessionLevel()")=="aal1"
+                route,data=state["pending_deletion"]
+                route.fulfill(status=200,content_type="application/json",body=json.dumps(data))
+                page.get_by_text("로그인 또는 권한 확인 실패. 승인된 계정을 확인하세요.",exact=True).wait_for()
+                assert page.locator("#cms-login").is_visible()
+                assert page.evaluate("OSRCMS.sessionLevel()") is None
+                assert state["role_calls"]==0
+                assert state["factor_ops"][-1][0]=="DELETE"
             else:
                 page.get_by_role("button",name="인증 앱 등록").click()
                 page.get_by_text("FAKE-ENROLL-SECRET").wait_for()
