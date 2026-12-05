@@ -1,5 +1,12 @@
 # OSR 홈페이지 변경이력
 
+## 장애 복구 영향 미리보기 도구 및 비파괴적 복구 준비 — 2026-12-06(KST)
+
+- 도구 tools/preview-rollback.py: 전체 40자리 SHA 검증, 현재 HEAD 일치·조상 관계 확인 후 변경 파일 종류·경로·운영영향 분류. 파일 내용과 비밀값은 수집하지 않고 Git·배포·RE:CARE·외부 DB를 변경하지 않는다.
+- GitHub Actions osr-rollback-preview.yml: 관리자 수동 실행에서 후보 SHA를 입력해 JSON·Markdown 보고서 생성(30일 보관). PR 변경 시 임시 Git 이력을 이용한 비파괴적 기능 검증과 격리 Git 13개 계약시험을 실행.
+- 문서 docs/ROLLBACK-READINESS.md, README, 운영점검 매뉴얼에 복구 승인·원인분리·4개 PR 검사·배포 후 재확인 절차 반영. 브랜치 보호 강제 정책·실제 복구 실행은 미변경.
+
+
 ## 필수 검사 4종·검증체계 자체 무결성 실증 — 2026-12-06(KST)
 
 - [PR #6](https://github.com/OSR-KOREA/osr-korea.github.io/pull/6)에서 5개 필수 GitHub Actions 워크플로의 PR 트리거·검사 명령·권한·실패 억제·배포보고를 검증하는 `integrity` 독립 체크 신설. [무결성 Actions 47547085699](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47547085699): 워크플로 5개 PASS, 변조 계약시험 **23/23 성공**. 정책·브라우저·성능 3개 기존 검사도 성공한 후 [755786d](https://github.com/OSR-KOREA/osr-korea.github.io/commit/755786dad831fcb6db0b5bf5a611462a9038cb3b)로 병합.
