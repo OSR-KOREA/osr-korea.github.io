@@ -1,0 +1,82 @@
+name: OSR rollback impact preview
+on:
+  workflow_dispatch:
+    inputs:
+      candidate_sha:
+        description: "Previously reviewed 40-character commit SHA (not automatically deemed healthy)"
+        required: true
+        type: string
+  pull_request:
+    paths:
+      - 'tools/preview-rollback.py'
+      - 'tests/test_rollback_preview.py'
+      - '.github/workflows/osr-rollback-preview.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tools/preview-rollback.py'
+      - 'tests/test_rollback_preview.py'
+      - '.github/workflows/osr-rollback-preview.yml'
+permissions:
+  contents: read
+concurrency:
+  group: osr-rollback-preview-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Verify preview is read-only and fails closed on invalid history
+        run: python -m unittest discover -s tests -p 'test_rollback_preview.py' -v
+      - name: Reject manual requests on branches other than main
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          BRANCH_REF: ${{ github.ref }}
+        run: |
+          if [ "$BRANCH_REF" != "refs/heads/main" ]; then
+            echo "Manual rollback preview is restricted to main" >&2
+            exit 1
+          fi
+      - name: Preview reviewed candidate against checked-out main (never deploy)
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          CANDIDATE_SHA: ${{ inputs.candidate_sha }}
+          CURRENT_SHA: ${{ github.sha }}
+        run: |
+          python tools/preview-rollback.py \
+            --candidate "$CANDIDATE_SHA" --current "$CURRENT_SHA" \
+            --json "$RUNNER_TEMP/osr-rollback-preview.json" \
+            --md "$RUNNER_TEMP/osr-rollback-preview.md"
+      - name: Smoke-test Git comparison using PR base (not a healthy-deployment claim)
+        if: github.event_name == 'pull_request'
+        env:
+          CANDIDATE_SHA: ${{ github.event.pull_request.base.sha }}
+          CURRENT_SHA: ${{ github.sha }}
+        run: |
+          python tools/preview-rollback.py \
+            --candidate "$CANDIDATE_SHA" --current "$CURRENT_SHA" \
+            --json "$RUNNER_TEMP/osr-rollback-preview.json" \
+            --md "$RUNNER_TEMP/osr-rollback-preview.md"
+      - name: Show read-only preview in GitHub summary
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/osr-rollback-preview.md" ]; then
+            cat "$RUNNER_TEMP/osr-rollback-preview.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: osr-rollback-preview
+          path: |
+            ${{ runner.temp }}/osr-rollback-preview.json
+            ${{ runner.temp }}/osr-rollback-preview.md
+          retention-days: 30
+          if-no-files-found: warn
