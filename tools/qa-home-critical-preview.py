@@ -49,7 +49,7 @@ def shot(browser, path, width, height, *, critical_only=False, javascript=True):
         url = route.request.url
         if not url.startswith(BASE + "/"):
             return route.abort()
-        if critical_only and re.search(r"/assets/home-bundle\\.css(?:\\?|$)", url):
+        if critical_only and re.search(r"/assets/home-bundle\.css(?:\?|$)", url):
             return route.abort()
         return route.continue_()
     context.route("**/*", route_request)
