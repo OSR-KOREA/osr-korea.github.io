@@ -2,7 +2,7 @@ name: OSR isolated MFA QA
 on:
   push:
     branches: [main]
-    paths: &mfa_paths
+    paths:
       - 'tools/*mfa*.mjs'
       - 'tools/qa-mfa-panel.py'
       - 'tools/qa-auth.py'
@@ -13,7 +13,16 @@ on:
       - 'cms/mfa-backup.mjs'
       - '.github/workflows/osr-mfa-qa.yml'
   pull_request:
-    paths: *mfa_paths
+    paths:
+      - 'tools/*mfa*.mjs'
+      - 'tools/qa-mfa-panel.py'
+      - 'tools/qa-auth.py'
+      - 'cms/api.js'
+      - 'cms/admin.js'
+      - 'cms/config.js'
+      - 'cms/mfa-optin.mjs'
+      - 'cms/mfa-backup.mjs'
+      - '.github/workflows/osr-mfa-qa.yml'
   workflow_dispatch:
 permissions:
   contents: read
