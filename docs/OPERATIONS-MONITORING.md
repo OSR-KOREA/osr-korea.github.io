@@ -17,6 +17,7 @@
 
 | 점검 | 주기·실행 조건 | 범위 | 증빙 |
 |---|---|---|---|
+| 복구 영향 분석(수동) | 운영 승인 전 후보 SHA 입력 시만 실행 | 후보와 현재 소스 간 변경 파일·보안 영향 분류(코드·DB·배포 미수정) | [rollback impact preview](https://github.com/OSR-KOREA/osr-korea.github.io/actions/workflows/osr-rollback-preview.yml), JSON·Markdown(30일) |
 | 실제 운영 도메인 정기점검 | 월·목 11:31 KST(GitHub 예약 실행 지연 가능), 수동 실행, 공개 소스 변경 | 운영 주소 파일·SEO·404·링크·정적 자원·RE:CARE 진입점·비밀키 노출 검사 | [live public smoke](https://github.com/OSR-KOREA/osr-korea.github.io/actions/workflows/osr-live-public.yml), 운영판정 JSON·Markdown(30일) |
 | CrUX 실제 방문자 집계 | 월 11:13 KST, 수동 실행 | LCP/INP/CLS p75, 모바일·PC, 메인·자료실·문의 | [public CWV](https://github.com/OSR-KOREA/osr-korea.github.io/actions/workflows/osr-public-cwv.yml), 집계 JSON(30일) |
 | 소스 변경 브라우저 QA | `main` 공개 화면 코드 변경과 Pull Request | 화면·반응형 메뉴·CSS 동일성·인증 오류 모의·검색·게시물·공개 비밀키 검사 | [browser QA](https://github.com/OSR-KOREA/osr-korea.github.io/actions/workflows/osr-browser-qa.yml) |

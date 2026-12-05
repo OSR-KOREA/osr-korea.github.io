@@ -35,7 +35,7 @@ jobs:
         run: |
           {
             echo '## OSR CI workflow integrity'
-            echo '- Five essential quality workflows retain required checks'
+            echo '- Six OSR workflows retain required operating and preview checks'
             echo '- PR safeguards cannot be silently filtered by paths'
             echo '- All checked job tokens have read-only permissions'
             echo '- Note: repository branch protection is still a separate administrator setting'

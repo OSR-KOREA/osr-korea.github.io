@@ -6,7 +6,7 @@
 
 ## 1. 보호 범위
 
-`tools/qa-workflow-integrity.py`가 GitHub Actions YAML을 구조적으로 파싱하고 다음 **5개 워크플로**의 핵심 구성요소를 점검한다.
+`tools/qa-workflow-integrity.py`가 GitHub Actions YAML을 구조적으로 파싱하고 다음 **6개 워크플로**의 핵심 구성요소를 점검한다.
 
 | 파일 | 필수 Job | 핵심 조건 |
 |---|---|---|
@@ -15,6 +15,7 @@
 | `osr-browser-qa.yml` | `browser` | 모든 PR 실행, 전체 화면·검색·인증 오류·보안 회귀 |
 | `osr-quality-baseline.yml` | `audit` | 모든 PR 실행, 접근성·Lighthouse·성능 예산 |
 | `osr-live-public.yml` | `verify` | 운영 `main` 배포/정기점검과 증빙 보관 |
+| `osr-rollback-preview.yml` | `preview` | 관리자 수동 SHA 입력, PR 검증, Git 읽기 전용 비교 및 외부 보고서 출력 |
 
 필수 확인 사항은 다음과 같다.
 
@@ -33,7 +34,7 @@
 - 새 독립 검사: `OSR workflow integrity / integrity` — 모든 Pull Request에서 실행.
 - 기존 검사 보완: `OSR operational governance / osr-policy-check` 안에서도 같은 무결성 검사를 먼저 실행. 독립 워크플로 파일을 막 추가한 PR에서도 운영 정책 검사 경로를 통해 검증 가능.
 - YAML 파서는 `PyYAML==6.0.2`로 버전 고정하고 **BaseLoader**로 `on` 필드의 잘못된 불리언 변환을 방지.
-- 테스트: `tests/test_workflow_integrity.py`, **23개 변조·설정 회귀 계약시험**.
+- 테스트: `tests/test_workflow_integrity.py`, **41개 변조·설정 회귀 계약시험**.
 - 데이터 처리: 공개 워크플로 파일·소스 코드만 읽음. 방문자 정보, 사용자 IP, 쿠키, 인증 정보, GitHub 비밀키 값에 접근하지 않음.
 - 결제나 유료 외부 서비스 연결 없음. 기존 GitHub Actions 실행 범위 안에서 수행.
 

@@ -40,7 +40,33 @@ class Tests(unittest.TestCase):
     def test_approved_real_workflows_are_valid(self):
         result = self.report()
         self.assertEqual(result["status"], "PASS", result["issues"])
-        self.assertEqual(result["workflows_checked"], 5)
+        self.assertEqual(result["workflows_checked"], 6)
+
+    def test_deleted_rollback_preview_workflow_fails(self):
+        (self.root / ".github/workflows/osr-rollback-preview.yml").unlink()
+        self.assertIn("workflow file missing", self.flags())
+
+    def test_manual_candidate_sha_cannot_be_optional(self):
+        self.mutate("osr-rollback-preview.yml",
+                    "        required: true", "        required: false")
+        self.assertIn("manual SHA input or PR smoke trigger missing", self.flags())
+
+    def test_preview_checkout_must_have_full_history(self):
+        self.mutate("osr-rollback-preview.yml",
+                    "fetch-depth: 0", "fetch-depth: 1")
+        self.assertIn("full Git history fetch-depth 0 required", self.flags())
+
+    def test_preview_workflow_cannot_add_git_reset(self):
+        self.mutate("osr-rollback-preview.yml",
+                    "          python tools/preview-rollback.py",
+                    "          git reset --hard\n          python tools/preview-rollback.py")
+        self.assertIn("read-only preview workflow contains prohibited Git write", self.flags())
+
+    def test_preview_workflow_cannot_hardcode_candidate(self):
+        self.mutate("osr-rollback-preview.yml",
+                    "CANDIDATE_SHA: " + "$" + "{{ inputs.candidate_sha }}",
+                    "CANDIDATE_SHA: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa")
+        self.assertIn("candidate or current SHA binding missing", self.flags())
 
     def test_deleted_governance_workflow_fails(self):
         (self.root / ".github/workflows/osr-operation-policy.yml").unlink()

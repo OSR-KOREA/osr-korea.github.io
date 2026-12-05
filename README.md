@@ -23,11 +23,12 @@ GitHub Pages 정적 홈페이지. 기존 콘텐츠와 디자인, 공개 승인�
 - [성능 회귀 방지 및 운영 판정 기준](docs/PERFORMANCE-GATES.md)
 - [통합 운영점검·사고 대응 매뉴얼](docs/OPERATIONS-MONITORING.md)
 - [브랜치 보호·필수 검사 적용 준비서](docs/BRANCH-PROTECTION-READY.md)
+- [비파괴적 복구 영향 분석·수동 승인 지침](docs/ROLLBACK-READINESS.md)
 - [GitHub Actions 검증체계 무결성 운영기준](docs/CI-WORKFLOW-INTEGRITY.md)
 - [PR 기반 변경 검증·병합 승인 체크리스트](docs/PR-RELEASE-VALIDATION.md)
 
 ## 현재 운영 기준 — V1.8.0 (2026-12-05 KST)
-- **PR 필수 품질검사 후보 4종**: `integrity`(5개 워크플로 YAML 검사·23개 계약시험), `osr-policy-check`, `browser`, `audit`. [도입 PR #6](https://github.com/OSR-KOREA/osr-korea.github.io/pull/6) 4종 모두 성공 후 병합; [고의 누락 PR #7](https://github.com/OSR-KOREA/osr-korea.github.io/pull/7)에서 독립 무결성·운영 정책 검사가 모두 위반을 탐지해 실패, 미병합 종료 및 원상복구. **브랜치 보호의 실제 강제 차단은 별도 관리자 설정 필요.**
+- **PR 필수 품질검사 후보 4종**: `integrity`(6개 워크플로 YAML 검사·41개 계약시험), `osr-policy-check`, `browser`, `audit`. [도입 PR #6](https://github.com/OSR-KOREA/osr-korea.github.io/pull/6) 4종 모두 성공 후 병합; [고의 누락 PR #7](https://github.com/OSR-KOREA/osr-korea.github.io/pull/7)에서 독립 무결성·운영 정책 검사가 모두 위반을 탐지해 실패, 미병합 종료 및 원상복구. **브랜치 보호의 실제 강제 차단은 별도 관리자 설정 필요.**
 - 운영 정책 전용 필수 검사 준비: `OSR operational governance / osr-policy-check`(15개 시험) 및 현장 공개 설정 8개 파일 검사. 모든 PR에서 거부·승인 여부와 관계없이 검사 실행. 브라우저 QA도 모든 PR에서 실행하도록 변경. **브랜치 보호 규칙 자체는 아직 활성화하지 않음**. [운영 정책 Actions](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47543854696), [배포 5대 증빙 Actions](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47543776802).
 - 공개 홈페이지 운영점검을 **월·목 11:31 KST**에 예약 실행하도록 구성. 실제 운영 도메인 41개 정적 파일 바이트 일치, 78/78 링크·자원, 공개 문서·Actions 설정을 포함한 115개 파일 비밀값 패턴 미탐지([Actions 47543100627](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47543100627)). GitHub Actions 요약·보고 아티팩트에 PASS/FAIL 근거 기록. PR 브라우저 QA와 공개 비밀값 검사를 추가하였으나 강제 병합 차단은 별도 저장소 설정 필요.
 - CrUX 운영 판정(양호·부분 자료·표본 부족·개선 필요)과 Lighthouse 3회 중앙값 성능 예산 추가. [CrUX 16개 계약시험 성공](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47542160791), [Lighthouse 7개 계약시험·3개 경로 예산·접근성 58조합 성공](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47542225112). 실제 CrUX 집계 API 연결 여부는 미확인.
