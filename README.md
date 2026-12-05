@@ -1,4 +1,4 @@
-# OSR 공식 홈페이지 — V1.7.1 포털 정비
+# OSR 공식 홈페이지 — V1.8.0
 
 한국아웃도어안전연구소 (Korean Outdoor Safety Research, OSR)의 공식 홈페이지 소스 저장소입니다.
 
@@ -17,7 +17,14 @@ GitHub Pages 정적 홈페이지. 기존 콘텐츠와 디자인, 공개 승인�
 - [업무 인수인계](docs/HANDOVER.md)
 - [변경 이력](CHANGELOG.md)
 
-## 검증 상태
+## 현재 운영 기준 — V1.8.0 (2026-12-05 KST)
+- 공개 홈페이지의 통합검색 분류, 연구자료실 상세정보 딥링크·키보드 접근성, 게시물 상세 장애격리까지 반영.
+- 기준 코드 상태 `ea3c074c6adaafc9073b028f116e020cbff93c91`에서 포털 검증 [Actions 47469023616](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47469023616) 성공.
+- 접근성·성능 기준선 [Actions 47469023596](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47469023596) 성공: 58개 공개 페이지/화면 조합 axe 위반 0건, Lighthouse 3회 기준 메인 94~96·자료실 99·문의 100.
+- 전체 브라우저 및 운영 배포 검증은 `docs/SEARCH-LIBRARY-QA.md`, 공개 방문자 동선과 검색·게시물 장애격리는 `docs/PUBLIC-VISITOR-QA.md`에서 관리.
+- 관리자 MFA 강제, 개인정보 온라인 접수 활성화, 실제 메일 송수신은 운영 승인·실계정 검증 전 완료 처리하지 않음.
+
+## 초기 V1.5.2 검증 이력
 기준 커밋 da149def4b499824290dc212fa6d664cf6f37459의 Pages 배포는 성공했습니다. 브라우저 QA는 Ubuntu 26.04와 기존 Playwright 설치 호환성 문제로 검사 단계가 실행되지 않았습니다. Ubuntu 24.04/Python 3.12로 고정한 후 [기본 품질검증](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47134452297) 및 [확대 브라우저 QA](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47134443245)가 성공했습니다(16페이지 × 5개 너비, 오류 0건). 실제 공개 배포본 및 잔여 검증은 인수인계서에서 관리합니다. 배포 성공과 최종 QA 완료는 별도로 판정합니다. 검증 결과는 Actions 및 인수인계서에서 확인합니다.
 
 ## 후속 안정화 검증 (2026-12-04 KST)
