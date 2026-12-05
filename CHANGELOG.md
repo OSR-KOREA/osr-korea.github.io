@@ -1,5 +1,15 @@
 # OSR 홈페이지 변경이력
 
+## 운영 정책 불변성·Pull Request 필수 검사 준비 — 2026-12-06(KST)
+
+- 현재 승인 전 상태의 `cms/config.js` 방문자 통계·웹 문의·관리자 MFA·Turnstile 비활성, 숨김/비활성 문의 폼, 개인정보 고지 초안, `osr.co.kr` 도메인·공개 사이트맵·별도 RE:CARE 링크를 지키는 `tools/qa-operation-policy.py` 추가.
+- 정책 위반 15종 오프라인 계약시험 **15/15 PASS** ([운영 정책 Actions 47543854696](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47543854696)). 실 공개 코드 8개 파일 정책 검사 PASS.
+- `osr-operation-policy.yml`은 파일 종류에 관계없이 모든 Pull Request에 고유 상태 검사 `osr-policy-check` 제공. `osr-browser-qa.yml`도 모든 PR에서 실행하여 필수 상태검사 미실행 위험을 완화. `main` push 검사 범위는 필요한 경로 중심으로 유지.
+- 배포 후 정기점검은 **운영 설정/공개 비밀키/소스 일치/HTTPS·SEO/링크·정적 자원 5개** 근거가 모두 있어야 통과. [실제 운영 점검 47543776802](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47543776802) **성공**: 운영 정책 15개, 공개 비밀키 11개, 통합 보고 10개 계약시험 통과; 공개 파일 118개 비밀값 미탐지, 배포 자산 41/41, 링크·자원 78/78, 공개 29페이지 정상.
+- GitHub `main` 브랜치 보호 규칙은 **실제 활성화하지 않음**. 무료 공개 저장소의 설정 절차, 3개 검사 후보 및 1인 운영시 승인자 구성 위험을 `docs/BRANCH-PROTECTION-READY.md`에 기록. PR 중심 운영 전환에 대한 승인 필요.
+- 공개 콘텐츠·사용자 데이터·RE:CARE·이메일·Supabase 플랜·기존 MFA 설정은 이번 단계에서 변경하지 않음.
+
+
 ## 공개 홈페이지 정기운영·보안·변경관리 통합 — 2026-12-06(KST)
 
 - 운영 배포 점검 워크플로에 **매주 월·목 11:31 KST** 예약 실행, 수동실행 및 main 변경 시 검증을 통합. GitHub 예약 실행은 지연될 수 있으며 별도의 이메일/메시지 자동발송을 의미하지 않음.
