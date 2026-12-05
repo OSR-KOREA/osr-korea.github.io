@@ -1,0 +1,121 @@
+"""Synthetic manipulation tests for the OSR CI contract, using real YAML fixtures."""
+from __future__ import annotations
+import importlib.util
+from pathlib import Path
+import shutil
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parent.parent
+spec = importlib.util.spec_from_file_location("osr_workflow_contract", ROOT / "tools/qa-workflow-integrity.py")
+gate = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(gate)
+
+
+class Tests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        folder = self.root / ".github" / "workflows"
+        folder.mkdir(parents=True)
+        for name in gate.WORKFLOWS:
+            shutil.copy2(ROOT / ".github" / "workflows" / name, folder / name)
+
+    def mutate(self, workflow, old, new):
+        path = self.root / ".github" / "workflows" / workflow
+        s = path.read_text(encoding="utf-8")
+        self.assertIn(old, s, "Fixture changed unexpectedly: " + old)
+        path.write_text(s.replace(old, new, 1), encoding="utf-8")
+
+    def report(self):
+        return gate.inspect(self.root)
+
+    def flags(self):
+        return " | ".join(self.report()["issues"])
+
+    def test_approved_real_workflows_are_valid(self):
+        result = self.report()
+        self.assertEqual(result["status"], "PASS", result["issues"])
+        self.assertEqual(result["workflows_checked"], 5)
+
+    def test_deleted_governance_workflow_fails(self):
+        (self.root / ".github/workflows/osr-operation-policy.yml").unlink()
+        self.assertIn("workflow file missing", self.flags())
+
+    def test_self_integrity_workflow_cannot_disappear(self):
+        (self.root / ".github/workflows/osr-workflow-integrity.yml").unlink()
+        self.assertEqual(self.report()["status"], "FAIL")
+
+    def test_changed_governance_job_context_rejected(self):
+        self.mutate("osr-operation-policy.yml", "  osr-policy-check:", "  unsupported-check:")
+        self.assertIn("required CI job osr-policy-check missing", self.flags())
+
+    def test_pull_request_trigger_must_exist(self):
+        self.mutate("osr-browser-qa.yml", "  pull_request:\n", "  # pull_request removed\n")
+        self.assertIn("required pull_request trigger removed", self.flags())
+
+    def test_path_filtered_pr_trigger_rejected(self):
+        self.mutate("osr-quality-baseline.yml", "  pull_request:\n", "  pull_request:\n    paths: ['docs/**']\n")
+        self.assertIn("pull_request filtered", self.flags())
+
+    def test_main_push_trigger_cannot_disappear(self):
+        self.mutate("osr-browser-qa.yml", "    branches: [main]", "    branches: [feature]")
+        self.assertIn("main push QA trigger removed", self.flags())
+
+    def test_privileged_pull_request_target_trigger_rejected(self):
+        self.mutate("osr-operation-policy.yml", "  pull_request:\n", "  pull_request_target:\n  pull_request:\n")
+        self.assertIn("pull_request_target", self.flags())
+
+    def test_write_permission_rejected(self):
+        self.mutate("osr-operation-policy.yml", "  contents: read", "  contents: write")
+        self.assertIn("contents permission must be read-only", self.flags())
+
+    def test_job_skip_conditions_rejected(self):
+        self.mutate("osr-operation-policy.yml", "  osr-policy-check:\n", "  osr-policy-check:\n    if: false\n")
+        self.assertIn("required CI job must not have skip condition", self.flags())
+
+    def test_credential_persistence_rejected(self):
+        self.mutate("osr-operation-policy.yml", "persist-credentials: false", "persist-credentials: true")
+        self.assertIn("checkout must disable persisted credentials", self.flags())
+
+    def test_critical_policy_command_removed_fails(self):
+        self.mutate("osr-browser-qa.yml", "python tools/qa-operation-policy.py", "python -c 'print(1)'")
+        self.assertIn("required check command missing: python tools/qa-operation-policy.py", self.flags())
+
+    def test_browser_research_and_auth_check_missing_fails(self):
+        self.mutate("osr-browser-qa.yml", "python tools/qa-auth.py", "python -c 'print(2)'")
+        self.assertIn("required check command missing: python tools/qa-auth.py", self.flags())
+
+    def test_lighthouse_budget_command_missing_fails(self):
+        self.mutate("osr-quality-baseline.yml", "python3 tools/qa-lighthouse-budget.py", "python3 -c 'print(3)'")
+        self.assertIn("required check command missing: python3 tools/qa-lighthouse-budget.py", self.flags())
+
+    def test_live_operator_report_missing_policy_argument_fails(self):
+        self.mutate("osr-live-public.yml", "--policy \"$RUNNER_TEMP/osr-policy.log\"", "--invalid")
+        self.assertIn("operator report missing evidence input --policy ", self.flags())
+
+    def test_live_health_must_upload_failure_artifacts(self):
+        self.mutate("osr-live-public.yml", "        if: always()\n        with:\n          name: osr-live-public-health",
+                    "        if: success()\n        with:\n          name: osr-live-public-health")
+        self.assertIn("failure artifacts must be published", self.flags())
+
+    def test_duplicate_workflow_yaml_keys_detected(self):
+        self.mutate("osr-operation-policy.yml", "name: OSR operational governance\n",
+                    "name: OSR operational governance\nname: second duplicate\n")
+        self.assertIn("invalid or ambiguous workflow YAML", self.flags())
+
+    def test_false_step_condition_detected(self):
+        self.mutate("osr-browser-qa.yml",
+                    "      - name: Enforce approved public operating policy\n",
+                    "      - name: Enforce approved public operating policy\n        if: false\n")
+        self.assertIn("step has unreviewed conditional", self.flags())
+
+    def test_test_isolation_preserves_repository_workflows(self):
+        self.mutate("osr-browser-qa.yml", "  pull_request:\n", "  # remove in fixture\n")
+        self.assertIn("  pull_request:\n",
+                      (ROOT / ".github/workflows/osr-browser-qa.yml").read_text(encoding="utf-8"))
+
+
+if __name__ == "__main__":
+    unittest.main()
