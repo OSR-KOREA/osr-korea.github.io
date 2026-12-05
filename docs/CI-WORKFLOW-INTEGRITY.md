@@ -64,3 +64,10 @@
 고정 검증 기준을 변경해야 할 경우 운영자 또는 승인권자가 변경 사유·새 필수 검사 목록·검증 증거를 기록한 뒤 `main`에 반영한다. 최초 도입 시험 결과는 해당 변경 PR 및 GitHub Actions에 보존한다.
 
 관련: [PR 변경관리 절차](PR-RELEASE-VALIDATION.md), [브랜치 보호 적용 준비](BRANCH-PROTECTION-READY.md), [정기 운영·사고 대응](OPERATIONS-MONITORING.md).
+
+## 6. 도입·음성 시험 검증 결과 (2026-12-06 KST)
+
+- [정상 도입 PR #6](https://github.com/OSR-KOREA/osr-korea.github.io/pull/6): [무결성 47547085699](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47547085699) **5개 파일 PASS · 계약시험 23/23**, [정책 47547085770](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47547085770), [브라우저 47547085825](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47547085825), [접근성·성능 47547085766](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47547085766) 모두 성공 후 병합.
+- [고의 위반 PR #7](https://github.com/OSR-KOREA/osr-korea.github.io/pull/7): 브라우저 필수 검사의 PR 경로를 문서만 포함하도록 축소. [무결성 47547549940](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47547549940) 및 [운영 정책 47547550011](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47547550011) 모두 `pull_request filtered; required check may never run` 경고와 의도한 Failure를 확인.
+- PR #7은 **병합하지 않고 종료**. 시험 브랜치의 `osr-browser-qa.yml`을 원본과 동일한 SHA로 복원하고 차이 파일 0개 확인.
+- 현재 PR 병합 검토 체크는 **4개**: `integrity`, `osr-policy-check`, `browser`, `audit`. 이는 CI 자체 검사이며 GitHub Branch Protection 강제 적용과 구분한다.

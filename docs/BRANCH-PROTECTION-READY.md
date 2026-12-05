@@ -16,6 +16,7 @@
 
 | 필수 검사 후보(실제 GitHub Checks 표시를 확인해 선택) | 역할 | PR 트리거 |
 |---|---|---|
+| `OSR workflow integrity / integrity` | 필수 검증 워크플로 5개 자체의 PR 트리거·권한·검사 축소·실패 우회 점검 | 모든 PR |
 | `OSR operational governance / osr-policy-check` | 공개 문의·통계·MFA/개인정보·공식 도메인·RE:CARE 운영 설정 검사 | 모든 PR |
 | `OSR browser QA / browser` | 공개 비밀키·CSS·버전·모바일/PC 150개 화면·검색·관리자 인증 모의 회귀 | 모든 PR |
 | `OSR accessibility and performance baseline / audit` | 접근성 WCAG axe + Lighthouse 3×3 실험실 성능 예산 | 모든 PR |
@@ -31,7 +32,7 @@
 
 1. GitHub 저장소 → **Settings → Branches → Add branch protection rule** 또는 **Settings → Rules → Rulesets**에서 사용 가능한 보호 설정 화면을 열고 대상 `main`을 지정한다.
 2. **Require a pull request before merging**를 검토한다. 승인 리뷰 수는 실제 승인 권한자가 별도로 있는 경우에만 현실적인 수로 지정한다. 1인 운영인데 타인 리뷰를 의무화하면 일상 업무가 막힐 수 있다.
-3. **Require status checks to pass before merging**에 위 3개 체크를 등록한다. 실제 최근 PR에서 이 체크들이 모두 실행되는지 먼저 확인한다.
+3. **Require status checks to pass before merging**에 위 4개 체크를 등록한다. 실제 최근 PR에서 이 체크들이 모두 실행되는지 먼저 확인한다.
 4. **Allow force pushes / Allow deletions**는 활성화하지 않는다. 특별한 유지보수나 비상복구가 필요한 경우 운영 관리자의 별도 절차를 마련한다.
 5. 최초에는 시험용 변경 브랜치와 PR로 체크가 정상 발생하는지 확인한다. 통과 확인 없이 조직 전체 정책으로 확대하지 않는다.
 6. 실제 설정 이후 `main` 직접 수정은 중지하고 브랜치/PR 흐름으로 전환한다. 실패 시 GitHub Actions 요약 및 `docs/OPERATIONS-MONITORING.md`를 참고한다.
@@ -69,4 +70,11 @@
 - 음성 시험이 검증한 것은 **정책 위반 탐지 및 체크 실패 신호**이다. GitHub 자체의 Merge 권한 강제 차단은 아직 적용·검증되지 않았다.
 - 관리자 승인 필요 이슈: [#3 — main 브랜치 보호](https://github.com/OSR-KOREA/osr-korea.github.io/issues/3) (열린 상태 유지). 실제 보호 규칙, 승인 인원, 비상복구 절차는 관리자가 결정한다.
 
-기본 권고: 실제 Branch Protection 사용을 결정하기 전까지도 새로운 변경은 **PR 생성 → 체크 3종 모두 성공 → 파일 변경 범위 검토 → 병합**의 절차를 지킨다.
+기본 권고: 실제 Branch Protection 사용을 결정하기 전까지도 새로운 변경은 **PR 생성 → 체크 4종 모두 성공 → 파일 변경 범위 검토 → 병합**의 절차를 지킨다.
+
+## 7. 검증체계 무결성 검사 추가 및 시험 (2026-12-06 KST)
+
+- [PR #6](https://github.com/OSR-KOREA/osr-korea.github.io/pull/6): `integrity` 신설, 워크플로 5개 및 변조 계약시험 **23/23 통과**; `osr-policy-check`, `browser`, `audit`도 모두 성공한 뒤 [755786d](https://github.com/OSR-KOREA/osr-korea.github.io/commit/755786dad831fcb6db0b5bf5a611462a9038cb3b)로 병합.
+- [시험 PR #7](https://github.com/OSR-KOREA/osr-korea.github.io/pull/7): `osr-browser-qa.yml`에 잘못된 PR 경로 제한을 넣자 [독립 무결성 검사](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47547549940)와 [운영 정책 검사](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47547550011)가 모두 **의도한 Failure**를 기록함. 미병합 종료 후 시험 브랜치는 원본과 동일한 blob SHA로 복원.
+- 새 필수 검사 후보는 **`integrity`, `osr-policy-check`, `browser`, `audit` 4종**. `verify`는 병합 후 배포 상태 검사용이므로 PR 필수 체크 후보에서 제외.
+- **강제 병합 차단 미적용**: GitHub 관리자가 Branch Protection을 활성화하기 전에는 검증 실패 신호와 GitHub 병합 권한 통제를 혼동하지 않는다. 결정 기록은 [이슈 #3](https://github.com/OSR-KOREA/osr-korea.github.io/issues/3)에 유지.
