@@ -186,7 +186,7 @@ class Tests(unittest.TestCase):
 
     def test_live_probe_must_use_bash(self):
         self.mutate("osr-live-public.yml",
-                    "        id: check_links\n        if: always()\n",
+                    "        id: check_links\n        shell: bash\n        if: always()\n",
                     "        id: check_links\n        shell: sh\n        if: always()\n")
         self.assertIn("live probe shell is not explicit bash: links", self.flags())
 
