@@ -20,6 +20,7 @@ on:
       - 'tools/qa-public-content.py'
       - 'tools/qa-release.py'
       - 'tools/qa-home-css.py'
+      - 'tools/qa-inner-css.py'
       - 'site-menu.json'
       - 'sitemap.xml'
 concurrency:
@@ -40,6 +41,8 @@ jobs:
           python-version: '3.12'
       - name: Verify homepage CSS bundle
         run: python tools/qa-home-css.py
+      - name: Verify interior CSS bundles and page cascade
+        run: python tools/qa-inner-css.py
       - name: Audit release labels
         run: python tools/qa-release.py
       - name: Install Chromium test dependencies
