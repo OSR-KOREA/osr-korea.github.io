@@ -83,7 +83,7 @@ async function render(){
 }
 f.addEventListener('submit',ev=>{ev.preventDefault();syncUrl();void render()});
 f.elements.type.addEventListener('change',()=>{syncUrl();void render()});
-f.addEventListener('reset',()=>{queueMicrotask(()=>{syncUrl();void render()})});
+f.addEventListener('reset',()=>{setTimeout(()=>{syncUrl();void render()},0)});
 f.elements.q.addEventListener('input',()=>{
  if(f.elements.q.value.trim())return;
  seq++;root.replaceChildren();status.textContent='검색어를 입력하세요.';
