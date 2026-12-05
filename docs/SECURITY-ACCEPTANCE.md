@@ -58,3 +58,14 @@
 - 실제 정책 적용 전에는 `osr_posts` 공개 조회(익명/인증회원)와 관리자 초안 접근을 구분하는 별도 SELECT restrictive 정책을 설계하고, 나머지 8개 OSR 테이블의 권한별 영향과 Storage 권한을 추가 검증해야 한다. 임시 fixture 결과를 운영 승인으로 대체하지 않는다.
 - 읽기 전용 운영 점검: 관리자 계정 1, verified MFA 0, unverified MFA 0, 문의 0, 파기 이력 0. Supabase Advisor `auth_leaked_password_protection` 경고 1건 유지.
 - 실계정 운영 전 `docs/MFA-RECOVERY-DRILL.md` 승인 절차와 실제 별도 기기 2대 독립 로그인 성공, 유출 비밀번호 차단, RLS·복구 승인 필요.
+
+
+## 2026-12-05 인증 세션 경합 및 Storage 권한 후속 검증
+
+- `cms/api.js`: 로그아웃 즉시 로컬 토큰 삭제, 서버 로그아웃 지연/실패와 새 로그인 간 경합 차단, 중복 로그인 응답 순서 검증, AAL2 토큰 교체 이후 오래된 HTTP 응답 본문 폐기.
+- `cms/admin.js`: 서버 로그아웃 응답 전 관리자 화면·비밀번호 입력값 선제 제거.
+- Actions **47460538792** 성공: MFA 단위시험 **60/60**, 관리자 브라우저 회귀 **22개(기존 13 + MFA 8 + 로그아웃 지연 1)** 및 MFA 3개 화면 크기 시험 통과.
+- Actions **47460834398** 성공: 게시물·관리자 RLS 격리시험과 별도 Storage 정책 격리시험 전수 통과. AAL1 비공개 이미지/업로드 차단, 공개 이미지·타 버킷 기존 접근 유지, AAL2 업로드/조회 허용, 최종 ROLLBACK 확인.
+- `docs/MFA-RLS-IMPACT.md`: 실제 OSR 9개 테이블과 Storage 정책 3개 읽기 전용 영향분석. 문의 관리의 별도 로그인 기능에는 AAL2를 성급하게 강제하지 않는다.
+- GitHub MFA 자동검사 경로 필터는 `cms/mfa-backup.mjs`까지 확대하고 push/pull_request 범위를 통일했다.
+- 운영 DB/Storage/Auth 설정·계정·RLS 변경 없음. 최고관리자 1명, verified factor 0, unverified factor 0, 유출 비밀번호 보호 WARN 1 상태 유지. MFA 기능 스위치 비활성 유지.
