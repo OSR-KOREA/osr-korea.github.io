@@ -1,0 +1,34 @@
+name: OSR domain and SEO metadata QA
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**/*.html'
+      - '404.html'
+      - 'robots.txt'
+      - 'sitemap.xml'
+      - 'tools/qa-domain-seo.mjs'
+      - '.github/workflows/osr-domain-seo.yml'
+  pull_request:
+    paths:
+      - '**/*.html'
+      - '404.html'
+      - 'robots.txt'
+      - 'sitemap.xml'
+      - 'tools/qa-domain-seo.mjs'
+      - '.github/workflows/osr-domain-seo.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - run: node --test tools/qa-domain-seo.mjs
