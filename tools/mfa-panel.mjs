@@ -91,10 +91,11 @@ export function mountMfaPanel(root, flow, {onVerified=()=>{}, onCancel=()=>{}, o
    status.textContent="인증 앱에 QR코드 또는 수동 등록키를 추가한 후 인증번호를 입력하세요.";
    const qr=safeQrCode(data.totp.qr_code);
    if(qr){
-    const img=el("img");img.src=qr;img.alt="인증 앱 등록용 QR코드";img.width=192;img.height=192;
+    const img=el("img");img.src=qr;img.alt="인증 앱 등록용 QR코드";img.width=192;img.height=192;img.style.maxWidth="100%";img.style.height="auto";
     body.append(img);
    }
-   body.append(el("p","수동 등록키"),el("code",data.totp.secret));
+   const key=el("code",data.totp.secret);key.style.display="block";key.style.overflowWrap="anywhere";key.style.wordBreak="break-word";
+   body.append(el("p","수동 등록키"),key);
    otp(factorId);
   }catch{
    if(!disposed&&g===generation){
