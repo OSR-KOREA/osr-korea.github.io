@@ -17,6 +17,15 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 WORKFLOWS = {
+    "osr-workflow-integrity.yml": {
+        "name": "OSR workflow integrity",
+        "job": "integrity",
+        "pr": True,
+        "commands": [
+            "python tools/qa-workflow-integrity.py",
+            "python -m unittest discover -s tests -p 'test_workflow_integrity.py' -v",
+        ],
+    },
     "osr-operation-policy.yml": {
         "name": "OSR operational governance",
         "job": "osr-policy-check",
