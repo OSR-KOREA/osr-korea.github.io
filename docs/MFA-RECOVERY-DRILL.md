@@ -87,7 +87,7 @@ where f.user_id in (
 - Actions 47456692795: MFA 단위시험 55/55, 기존·확장 관리자 인증 21/21 통과. 초기 인증 앱 등록, 별도 예비 인증 앱 등록·서버 확인, 편집자 등록 메뉴 차단 및 320/390/1440px 브라우저 회귀시험 포함
 - 2026-12-05 OSR Supabase 읽기 전용 확인: 관리자 1, verified MFA 0, unverified MFA 0, 문의 0, 파기 기록 0
 - Supabase 보안 Advisor: `auth_leaked_password_protection` 경고 1건
-- Actions 47456884817: PostgreSQL 17 격리 RLS 모의시험 통과. 공개 게시물 유지, AAL1 관리자 조회·쓰기 차단, AAL2 관리자 조회·게시물 수정 가능, 기존 허용 정책 보존 및 ROLLBACK 확인. AAL1 UPDATE/DELETE 추가 회귀시험은 별도 최신 실행 확인 필요
+- Actions 47456884817: PostgreSQL 17 격리 RLS 모의시험 통과. 공개 게시물 유지, AAL1 관리자 조회·쓰기 차단, AAL2 관리자 조회·게시물 수정 가능, 기존 허용 정책 보존 및 ROLLBACK 확인. AAL1 UPDATE/DELETE 추가 차단시험까지 Actions 47457002601에서 성공 확인
 - **실서비스 MFA 설정·인증수단·RLS·운영 DB 변경 없음**
 
 참고: [Supabase MFA 공식 가이드](https://supabase.com/docs/guides/auth/auth-mfa) / [OSR MFA 단계적 적용 기준](MFA-ROLLOUT.md) / [운영 보안 승인 체크리스트](SECURITY-ACCEPTANCE.md)
