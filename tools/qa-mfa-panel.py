@@ -98,6 +98,43 @@ try:
             page.wait_for_function("window.result.length===2")
             assert page.evaluate("cleanupCalls") == []
             assert page.evaluate("result")[0] == "인증 결과 확인 후 수동 정리 필요"
+            page.evaluate("""async () => {
+                const {startMfaGate}=await import('/tools/mfa-gate.mjs');
+                window.ready=[];window.blocked=[];
+                await startMfaGate(document.querySelector('#fixture'),{
+                  assurance:async()=>({currentLevel:'aal1',nextLevel:'aal2'}),
+                  factors:async()=>({totp:[{id:'verified-factor',status:'verified'}]}),
+                  verify:async(id,code)=>{if(id!=='verified-factor'||code!=='012345')throw Error('fixture')}
+                },{onReady:state=>ready.push(state),onBlocked:reason=>blocked.push(reason)});
+            }""")
+            assert page.get_by_role("button",name="인증 앱 등록").count() == 0
+            otp=page.get_by_label("6자리 인증번호")
+            otp.fill("012345")
+            page.get_by_role("button",name="인증 확인").click()
+            expect(page.locator("#fixture")).to_be_empty()
+            assert page.evaluate("ready") == [{"level":"aal2","mfa":True}]
+            assert page.evaluate("blocked") == []
+            page.evaluate("""async () => {
+                const {startMfaGate}=await import('/tools/mfa-gate.mjs');
+                window.ready=[];window.blocked=[];
+                await startMfaGate(document.querySelector('#fixture'),{
+                  assurance:async()=>({currentLevel:'aal1',nextLevel:'aal2'}),
+                  factors:async()=>({totp:[]})
+                },{onReady:state=>ready.push(state),onBlocked:reason=>blocked.push(reason)});
+            }""")
+            expect(page.get_by_role("alert")).to_contain_text("인증 상태를 확인하지 못했습니다")
+            assert page.evaluate("ready") == []
+            assert page.evaluate("blocked") == ["registered-factor-unavailable"]
+            page.evaluate("""async () => {
+                const {startMfaGate}=await import('/tools/mfa-gate.mjs');
+                window.ready=[];window.blocked=[];
+                await startMfaGate(document.querySelector('#fixture'),{
+                  assurance:async()=>({currentLevel:'aal1',nextLevel:'aal1'})
+                },{onReady:state=>ready.push(state),onBlocked:reason=>blocked.push(reason)});
+            }""")
+            expect(page.locator("#fixture")).to_be_empty()
+            assert page.evaluate("ready") == [{"level":"aal1","mfa":False}]
+            print(f"PASS MFA preflight challenge, no-bypass and legacy selection {width}")
             print(f"PASS MFA QR safety, cleanup and uncertain-verification hold {width}")
             page.close()
         browser.close()
