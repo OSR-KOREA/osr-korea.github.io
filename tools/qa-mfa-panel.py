@@ -10,7 +10,7 @@ Thread(target=server.serve_forever, daemon=True).start()
 try:
     with sync_playwright() as p:
         browser = p.chromium.launch()
-        for width in (390, 1440):
+        for width in (320, 390, 1440):
             page = browser.new_page(viewport={"width": width, "height": 900})
             page.route("**/*", lambda route: route.continue_() if route.request.url.startswith(f"http://127.0.0.1:{server.server_port}/") else route.abort())
             page.goto(f"http://127.0.0.1:{server.server_port}/")
@@ -19,13 +19,14 @@ try:
                 const {mountMfaPanel}=await import('/tools/mfa-panel.mjs');
                 window.result=[];
                 window.panel=mountMfaPanel(document.querySelector('#fixture'),{
-                  enroll:async()=>({id:'fixture',totp:{secret:'FAKE-TEST-KEY',qr_code:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2 2"><rect x="0" y="0" width="2" height="2" fill="#000"/></svg>'}}),
+                  enroll:async()=>({id:'fixture',totp:{secret:'FAKE-TEST-KEY-'+('A'.repeat(80)),qr_code:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2 2"><rect x="0" y="0" width="2" height="2" fill="#000"/></svg>'}}),
                   verify:async(id,code)=>{if(code!=='012345')throw Error('fixture');}
                 },{onVerified:()=>result.push('verified'),onCancel:()=>result.push('cancel')});
             }""")
             page.get_by_role("button", name="인증 앱 등록").click()
             expect(page.get_by_text("FAKE-TEST-KEY")).to_be_visible()
             expect(page.get_by_role("img", name="인증 앱 등록용 QR코드")).to_be_visible()
+            assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), f"mobile horizontal overflow at {width}px"
             otp=page.get_by_label("6자리 인증번호")
             otp.fill("999999")
             page.get_by_role("button",name="인증 확인").click()
