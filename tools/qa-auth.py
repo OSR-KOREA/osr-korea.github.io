@@ -108,7 +108,10 @@ with sync_playwright() as p:
                 page.get_by_role("button",name="취소").click()
                 page.get_by_text("로그인 또는 권한 확인 실패. 승인된 계정을 확인하세요.",exact=True).wait_for()
                 assert state["role_calls"]==0
-                page.wait_for_function("true")
+                for _ in range(30):
+                    if any(method=="DELETE" and url.endswith(factor_id) for method,url in state["factor_ops"]):
+                        break
+                    time.sleep(0.1)
                 assert any(method=="DELETE" and url.endswith(factor_id) for method,url in state["factor_ops"])
             print("PASS",scenario)
             page.close()
