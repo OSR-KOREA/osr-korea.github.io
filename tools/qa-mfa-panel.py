@@ -69,7 +69,25 @@ try:
             page.wait_for_function("window.result.length===2")
             assert page.evaluate("result") == ["cancel","cleanup-error"]
             assert page.evaluate("cleanupCalls") == ["unsafe-test"]
-            print(f"PASS MFA QR safety, cancellation cleanup and error feedback {width}")
+            page.evaluate("""async () => {
+                const {mountMfaPanel}=await import('/tools/mfa-panel.mjs');
+                window.result=[];window.cleanupCalls=[];
+                window.panel=mountMfaPanel(document.querySelector('#fixture'),{
+                  enroll:async()=>({id:'ambiguous-factor',totp:{secret:'FAKE-AMBI' }}),
+                  verify:async()=>{throw Error('ambiguous response')},
+                  discardUnverified:async id=>cleanupCalls.push(id)
+                },{onCancel:()=>result.push('cancel'),onCleanupError:message=>result.push(message)});
+            }""")
+            page.get_by_role("button",name="인증 앱 등록").click()
+            otp=page.get_by_label("6자리 인증번호")
+            otp.fill("012345")
+            page.get_by_role("button",name="인증 확인").click()
+            expect(page.get_by_role("status")).to_contain_text("실패")
+            page.get_by_role("button",name="취소").click()
+            page.wait_for_function("window.result.length===2")
+            assert page.evaluate("cleanupCalls") == []
+            assert page.evaluate("result")[0] == "인증 결과 확인 후 수동 정리 필요"
+            print(f"PASS MFA QR safety, cleanup and uncertain-verification hold {width}")
             page.close()
         browser.close()
 finally:
