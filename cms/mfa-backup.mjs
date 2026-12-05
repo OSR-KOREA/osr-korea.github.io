@@ -1,5 +1,6 @@
-// Owner-only optional backup enrollment screen. Only called after a verified AAL2
-// CMS login and server-side owner role check; disabled in production by default.
+// Optional owner-only first (AAL1) and backup (AAL2) TOTP enrollment screen.
+// Requires an RLS-validated owner role before opening and before enrollment.
+// Disabled in production by default.
 // It cannot delete existing verified authenticators or expose their secrets.
 import {createCmsRestMfaFlow} from '../tools/mfa-rest-flow.mjs';
 import {mountMfaPanel} from '../tools/mfa-panel.mjs';
