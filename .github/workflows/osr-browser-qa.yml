@@ -17,6 +17,7 @@ on:
       - 'tools/qa-auth.py'
       - 'tools/qa-search.py'
       - 'tools/qa-public-journeys.py'
+      - 'tools/qa-public-content.py'
       - 'tools/qa-release.py'
       - 'tools/qa-home-css.py'
       - 'site-menu.json'
@@ -54,3 +55,5 @@ jobs:
         run: python tools/qa-search.py
       - name: Verify visitor navigation, contact and search journeys
         run: python tools/qa-public-journeys.py
+      - name: Verify public search cache and detail fallbacks
+        run: python tools/qa-public-content.py
