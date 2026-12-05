@@ -2,7 +2,11 @@
 from __future__ import annotations
 import datetime as dt
 import importlib.util
+import json
 from pathlib import Path
+import subprocess
+import sys
+import tempfile
 import unittest
 
 BASE = Path(__file__).resolve().parent.parent
@@ -110,6 +114,34 @@ class Tests(unittest.TestCase):
         summary = monitor.markdown(report)
         self.assertIn("GitHub 실행 결과", summary)
         self.assertIn("| success |", summary)
+
+    def _invoke_cli(self, status_overrides=None):
+        status_overrides = status_overrides or {}
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            argv = [sys.executable, str(BASE / "tools/report-live-operations.py")]
+            for name, log in records().items():
+                target = root / (name + ".log")
+                target.write_text(log, encoding="utf-8")
+                argv.extend(("--" + name, str(target), "--outcome-" + name,
+                             status_overrides.get(name, "success")))
+            result_json = root / "report.json"
+            result_md = root / "report.md"
+            argv.extend(("--json", str(result_json), "--md", str(result_md)))
+            process = subprocess.run(argv, capture_output=True, text=True, check=False)
+            return process.returncode, json.loads(result_json.read_text(encoding="utf-8")), result_md.read_text(encoding="utf-8")
+
+    def test_cli_pass_with_five_real_success_statuses(self):
+        code, report, summary = self._invoke_cli()
+        self.assertEqual(code, 0)
+        self.assertEqual(report["status"], "PASS")
+        self.assertIn("GitHub 실행 결과", summary)
+
+    def test_cli_fails_despite_success_logs_when_one_step_failed(self):
+        code, report, summary = self._invoke_cli({"revision": "failure"})
+        self.assertEqual(code, 1)
+        self.assertEqual(report["status"], "FAIL")
+        self.assertIn("failure", summary)
 
     def test_sensitive_material_in_logs_is_not_copied(self):
         data = records()
