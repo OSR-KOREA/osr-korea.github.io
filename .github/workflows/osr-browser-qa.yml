@@ -2,33 +2,6 @@ name: OSR browser QA
 on:
   workflow_dispatch:
   pull_request:
-    paths:
-      - '.github/workflows/osr-browser-qa.yml'
-      - 'tools/qa-browser.py'
-      - '**/*.html'
-      - 'assets/**'
-      - 'site*.css'
-      - 'site*.js'
-      - 'events/**'
-      - 'notices/**'
-      - 'cms/**'
-      - 'portal/**'
-      - 'tools/qa-auth.py'
-      - 'tools/qa-search.py'
-      - 'tools/qa-public-journeys.py'
-      - 'tools/qa-public-content.py'
-      - 'tools/qa-release.py'
-      - 'tools/qa-home-css.py'
-      - 'tools/qa-home-image.py'
-      - 'tools/build-home-critical.py'
-      - 'tools/qa-home-critical-preview.py'
-      - 'tools/qa-inner-css.py'
-      - 'tools/qa-public-exposure.py'
-      - 'tests/test_public_exposure.py'
-      - 'tools/qa-operation-policy.py'
-      - 'tests/test_operation_policy.py'
-      - 'site-menu.json'
-      - 'sitemap.xml'
   push:
     branches: [main]
     paths:
