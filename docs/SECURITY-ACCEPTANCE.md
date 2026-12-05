@@ -49,3 +49,12 @@
 - Actions 47454019822: 격리 MFA/세션/GoTrue REST 단위시험 50/50 성공. Actions 47454107877: Chromium 320/390/1440px GoTrue REST 단일 세션 연계 성공.
 - 관리자 화면에서 기능 스위치만 시험상 켠 4가지 MFA 시나리오 및 기존 13개 인증 테스트는 Actions 47454907976에서 17/17 성공. 동일 실행의 MFA 단위시험 51/51, PC·모바일 브라우저 검사 성공. 운영 설정은 비활성 유지.
 - **MFA 실서비스 사용 및 강제 적용은 승인 전 금지.** 현재 검증된 관리자 MFA 수단 0건, 유출 비밀번호 보호 WARN 유지. 실제 사용자 본인의 인증 앱 등록·백업 수단·분실 복구 및 AAL2 제한 RLS 검증이 별도 필요.
+
+
+## 2026-12-05 MFA 최초 등록·예비수단·RLS 격리시험 최종 확인
+- `cms/config.js`는 `mfaEnabled:false`, `mfaEnrollmentRequired:false` 유지. 실계정 MFA 등록과 운영 RLS 강제 정책은 모두 미실시.
+- Actions **47456692795**: MFA 단위시험 **55/55** 통과. 관리자 인증 13개 기존 + MFA 추가 8개 = **21/21** 통과. Chromium 320/390/1440px에서 최초 인증 앱 등록, 별도 예비 인증 앱 등록, 두 인증 앱 선택, 취소·세션 종료 및 editor 메뉴 차단 확인.
+- Actions **47457002601**: PostgreSQL 17 격리 RLS 시험 통과. 익명·AAL1 공개 읽기 유지, AAL1 관리자 읽기 및 게시물 INSERT/UPDATE/DELETE 차단, AAL2 관리자 읽기·게시물 CRUD 허용, 기존 permissive 정책 5개 보존 및 전체 ROLLBACK.
+- 실제 정책 적용 전에는 `osr_posts` 공개 조회(익명/인증회원)와 관리자 초안 접근을 구분하는 별도 SELECT restrictive 정책을 설계하고, 나머지 8개 OSR 테이블의 권한별 영향과 Storage 권한을 추가 검증해야 한다. 임시 fixture 결과를 운영 승인으로 대체하지 않는다.
+- 읽기 전용 운영 점검: 관리자 계정 1, verified MFA 0, unverified MFA 0, 문의 0, 파기 이력 0. Supabase Advisor `auth_leaked_password_protection` 경고 1건 유지.
+- 실계정 운영 전 `docs/MFA-RECOVERY-DRILL.md` 승인 절차와 실제 별도 기기 2대 독립 로그인 성공, 유출 비밀번호 차단, RLS·복구 승인 필요.
