@@ -108,6 +108,37 @@ def collect(key, query=fetch):
     return report
 
 
+
+def assess(report):
+    """Turn public CrUX aggregates into a grounded operations decision."""
+    if report["status"] in ("not_configured", "error"):
+        state = "setup_required" if report["status"] == "not_configured" else "request_error"
+        return {"state": state, "available": 0, "missing": 8, "attention": [],
+                "next_action": "API 키 설정 필요" if state == "setup_required" else "API 연결 및 응답 오류 점검"}
+    available = [row for row in report["records"] if row.get("status") == "available"]
+    missing = len(report["records"]) - len(available)
+    attention = []
+    unknown_metrics = 0
+    for row in available:
+        for name, _key, _limit, _unit in METRICS:
+            metric = row.get("metrics", {}).get(name, {})
+            if metric.get("rating") == "needs_attention":
+                attention.append({"scope": row["scope"], "device": row["device"],
+                                  "metric": name, "p75": metric.get("p75")})
+            elif metric.get("rating") != "good":
+                unknown_metrics += 1
+    if not available:
+        state, action = "insufficient_sample", "표본 부족으로 실측 판단 보류 및 다음 점검 재확인"
+    elif attention:
+        state, action = "needs_attention", "기준 초과 지표의 원인 조사 및 개선과제 검토"
+    elif missing or unknown_metrics:
+        state, action = "partial_data", "미제공 경로·기기 및 지표 추이를 추가 관찰"
+    else:
+        state, action = "good", "실측 기준 유지 여부를 정기 점검"
+    return {"state": state, "available": len(available), "missing": missing,
+            "missing_metrics": unknown_metrics, "attention": attention, "next_action": action}
+
+
 def markdown(report):
     labels = {"not_configured": "API 키 미설정 · 조회하지 않음",
               "no_data": "실제 사용자 표본 부족 · 집계자료 없음",
@@ -142,6 +173,19 @@ def markdown(report):
         out.append("- 표본 부족은 속도 0ms나 100점이 아님. 과도한 방문자 트래킹 없이 차후 재확인.")
     if report["status"] == "error":
         out.append("- 에러 유형: " + report["error"])
+    decision = assess(report)
+    out.extend(["", "### 운영 점검 판정"])
+    statuses = {"setup_required": "API 연결 필요", "request_error": "API 오류 — 실측 판단 불가",
+                "insufficient_sample": "표본 부족 — 실측 판단 불가",
+                "needs_attention": "개선 검토 필요", "partial_data": "부분 자료 — 전체 양호 판정 보류",
+                "good": "모든 조회 대상의 지표 양호"}
+    out.append("- 판정: **" + statuses[decision["state"]] + "**")
+    out.append("- 집계 존재 경로·기기 조합: " + str(decision["available"])
+               + "/" + str(len(report["records"]) or 8))
+    for item in decision["attention"]:
+        out.append("- 확인 필요: " + item["scope"] + "/" + item["device"]
+                   + " " + item["metric"] + " p75=" + str(item["p75"]))
+    out.append("- 다음 조치: " + decision["next_action"])
     out.append("- 좋은 지표 기준(p75): LCP ≤ 2500ms, INP ≤ 200ms, CLS ≤ 0.1")
     return "\n".join(out) + "\n"
 
@@ -158,6 +202,7 @@ def main():
                   "source": "Google CrUX API",
                   "checked_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
                   "records": [], "error": str(exc)}
+    result["assessment"] = assess(result)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     lines = markdown(result)
