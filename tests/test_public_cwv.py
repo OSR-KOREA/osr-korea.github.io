@@ -51,7 +51,7 @@ class Tests(unittest.TestCase):
         self.assertEqual(report["records"], [])
 
     def test_normalized_aggregated_metrics(self):
-        result = monitor.parse_record(fake_record()["record"] and fake_record(), "origin", "PHONE")
+        result = monitor.parse_record(fake_record(), "origin", "PHONE")
         self.assertEqual(result["metrics"]["LCP"]["p75"], 2180)
         self.assertEqual(result["metrics"]["INP"]["rating"], "good")
         self.assertEqual(result["metrics"]["CLS"]["p75"], 0.07)
@@ -107,6 +107,17 @@ class Tests(unittest.TestCase):
         self.assertEqual(report["status"], "data_available")
         self.assertEqual(len(calls), 5)  # 2 origins + 3 phone-only pages
         self.assertEqual(len(report["records"]), 8)
+
+    def test_optional_collection_period_is_safe(self):
+        result = monitor.parse_record({"record": {"metrics": {}, "collectionPeriod": None}}, "home", "PHONE")
+        self.assertIsNone(result["period"]["last"])
+
+    def test_summary_shows_actual_collection_window(self):
+        available = monitor.parse_record(fake_record(), "origin", "PHONE")
+        report = {"status": "data_available", "checked_utc": "2026-12-06T00:00:00+00:00",
+                  "records": [available]}
+        summary = monitor.markdown(report)
+        self.assertIn("2026-11-01 ~ 2026-11-28", summary)
 
     def test_summary_does_not_confuse_lab_and_field(self):
         report = monitor.collect("")
