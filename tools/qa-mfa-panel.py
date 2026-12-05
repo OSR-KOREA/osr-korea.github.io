@@ -160,6 +160,38 @@ try:
             }""")
             assert page.evaluate("cleanupCalls") == []
             expect(page.locator("#fixture")).to_be_empty()
+            page.evaluate("""async () => {
+                const {startMfaGate}=await import('/tools/mfa-gate.mjs');
+                window.ready=[];window.cleanupCalls=[];
+                window.abortCtrl=new AbortController();
+                await startMfaGate(document.querySelector('#fixture'),{
+                  assurance:async()=>({currentLevel:'aal1',nextLevel:'aal2'}),
+                  factors:async()=>({totp:[{id:'existing',status:'verified'}]}),
+                  discardUnverified:async id=>cleanupCalls.push(id)
+                },{signal:abortCtrl.signal,onReady:state=>ready.push(state)});
+            }""")
+            expect(page.get_by_label("6자리 인증번호")).to_be_visible()
+            page.evaluate("abortCtrl.abort()")
+            expect(page.locator("#fixture")).to_be_empty()
+            assert page.evaluate("ready") == []
+            assert page.evaluate("cleanupCalls") == []
+            page.evaluate("""async () => {
+                const {startMfaGate}=await import('/tools/mfa-gate.mjs');
+                window.ready=[];window.blocked=[];
+                window.abortCtrl=new AbortController();
+                window.pendingPreflight=startMfaGate(document.querySelector('#fixture'),{
+                  assurance:()=>new Promise(resolve=>window.finishAssurance=resolve)
+                },{signal:abortCtrl.signal,onReady:state=>ready.push(state),onBlocked:reason=>blocked.push(reason)});
+            }""")
+            page.evaluate("""async () => {
+                abortCtrl.abort();
+                finishAssurance({currentLevel:'aal2',nextLevel:'aal2'});
+                await pendingPreflight;
+            }""")
+            expect(page.locator("#fixture")).to_be_empty()
+            assert page.evaluate("ready") == []
+            assert page.evaluate("blocked") == []
+            print(f"PASS MFA abort during active and pending sessions {width}")
             print(f"PASS MFA external session cleanup, verified-factor preservation {width}")
             print(f"PASS MFA preflight challenge, no-bypass and legacy selection {width}")
             print(f"PASS MFA QR safety, cleanup and uncertain-verification hold {width}")
