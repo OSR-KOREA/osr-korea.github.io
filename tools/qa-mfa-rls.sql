@@ -75,7 +75,13 @@ begin
  exception when insufficient_privilege then blocked:=true;
  end;
  if not blocked then raise exception 'AAL1 post INSERT allowed'; end if;
- raise notice 'PASS AAL1 published reads maintained, admin read/insert blocked';
+ update public.osr_posts_fixture set status='archived' where id=1;
+ get diagnostics n = row_count;
+ if n<>0 then raise exception 'AAL1 UPDATE modified published content'; end if;
+ delete from public.osr_posts_fixture where id=1;
+ get diagnostics n = row_count;
+ if n<>0 then raise exception 'AAL1 DELETE removed published content'; end if;
+ raise notice 'PASS AAL1 published reads maintained; admin read and post insert/update/delete blocked';
 end$$;
 reset role;
 
