@@ -53,18 +53,26 @@ try:
                 window.result=[];
                 window.cleanupCalls=[];
                 window.panel=mountMfaPanel(document.querySelector('#fixture'),{
-                  discardUnverified:async id=>cleanupCalls.push(id),
+                  discardUnverified:async id=>{
+                    cleanupCalls.push(id);
+                    await new Promise(resolve=>window.finishCleanup=resolve);
+                  },
                   enroll:()=>new Promise(resolve=>window.finishEnrollment=resolve),
                   verify:async()=>{}
                 },{onCancel:()=>result.push('cancel')});
             }""")
             page.get_by_role("button",name="인증 앱 등록").click()
             page.get_by_role("button",name="취소").click()
+            expect(page.get_by_role("status")).to_contain_text("등록 취소 중")
+            assert page.evaluate("result") == []
             page.evaluate("finishEnrollment({id:'fixture',totp:{secret:'FAKE-LATE-KEY'}})")
-            expect(page.locator("#fixture")).to_be_empty()
-            assert page.evaluate("result") == ["cancel"]
             page.wait_for_function("window.cleanupCalls.length===1")
             assert page.evaluate("cleanupCalls") == ["fixture"]
+            assert page.evaluate("result") == [], "CMS session ended before factor cleanup"
+            page.evaluate("finishCleanup()")
+            page.wait_for_function("window.result.length===1")
+            expect(page.locator("#fixture")).to_be_empty()
+            assert page.evaluate("result") == ["cancel"]
             page.evaluate("""async () => {
                 const {mountMfaPanel}=await import('/tools/mfa-panel.mjs');
                 window.result=[];window.cleanupCalls=[];
