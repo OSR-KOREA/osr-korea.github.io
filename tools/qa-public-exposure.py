@@ -39,7 +39,9 @@ def secret_jwt(blob):
             return True  # Unknown secret-bearing JWT in a public static resource.
         if not isinstance(payload, dict):
             return True
-        if payload.get("role") not in ("anon", None, "authenticated"):
+        # Only an explicitly anonymous project JWT may be public. User
+        # authentication and service-role tokens must never ship in Pages.
+        if payload.get("role") != "anon":
             return True
         if any(k in payload for k in ("service_role", "private_key", "refresh_token", "user_metadata")):
             return True
