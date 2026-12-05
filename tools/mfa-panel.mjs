@@ -9,7 +9,16 @@ export function mountMfaPanel(root, flow, {onVerified=()=>{}, onCancel=()=>{}, o
  const body=el("div");
  root.replaceChildren(heading,status,body);
  function reset(){generation++;body.replaceChildren();status.textContent="";}
- function dispose(){if(disposed)return;disposed=true;reset();root.replaceChildren();}
+ function dispose(verified=false){
+  if(disposed)return;
+  const id=factorId;
+  disposed=true;
+  reset();
+  root.replaceChildren();
+  // External disposal (logout/timeout) must not abandon an unverified enrollment.
+  // Challenge mode carries no new factorId, so a previously verified factor is never removed.
+  if(!verified&&id)void cleanup(id);
+ }
  function button(text,fn){const b=el("button",text);b.type="button";b.onclick=fn;return b;}
  async function cleanup(id) {
   if(typeof id!=="string"||!id||cleanupRequested.has(id))return;
@@ -23,9 +32,7 @@ export function mountMfaPanel(root, flow, {onVerified=()=>{}, onCancel=()=>{}, o
  function cancel(){
   if(disposed)return;
   if(verifying){status.textContent="인증 확인 중에는 취소할 수 없습니다.";return;}
-  const id=factorId;
   dispose();
-  if(id)void cleanup(id);
   onCancel();
  }
  function safeQrCode(svg){
@@ -62,7 +69,7 @@ export function mountMfaPanel(root, flow, {onVerified=()=>{}, onCancel=()=>{}, o
    submit.disabled=true;cancelButton.disabled=true;
    try{
     await flow.verify(id,input.value);
-    if(!disposed&&g===generation){dispose();onVerified();}
+    if(!disposed&&g===generation){dispose(true);onVerified();}
    }catch{
     if(!disposed&&g===generation){
      status.textContent="추가 인증에 실패했습니다. 다시 시도하세요.";
@@ -106,5 +113,5 @@ export function mountMfaPanel(root, flow, {onVerified=()=>{}, onCancel=()=>{}, o
  }
  function challenge(id){if(disposed||typeof id!=="string"||!id)return;reset();factorId="";verificationAttempted=false;otp(id);}
  body.append(button("인증 앱 등록",enroll),button("취소",cancel));
- return Object.freeze({dispose,challenge});
+ return Object.freeze({dispose:()=>dispose(),challenge});
 }
