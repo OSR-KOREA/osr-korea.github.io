@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths:
       - 'tools/qa-public-journeys.py'
+      - 'tools/qa-public-content.py'
+      - 'portal/post.js'
+      - 'post/index.html'
       - 'site-nav.js'
       - 'contact/email.js'
       - 'portal/search.js'
@@ -15,6 +18,9 @@ on:
   pull_request:
     paths:
       - 'tools/qa-public-journeys.py'
+      - 'tools/qa-public-content.py'
+      - 'portal/post.js'
+      - 'post/index.html'
       - 'site-nav.js'
       - 'contact/email.js'
       - 'portal/search.js'
@@ -43,3 +49,5 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Verify keyboard navigation, email copy, search and FAQ
         run: python -u tools/qa-public-journeys.py
+      - name: Verify public search and post detail under partial outages
+        run: python -u tools/qa-public-content.py
