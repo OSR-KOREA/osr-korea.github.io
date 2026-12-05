@@ -2,7 +2,7 @@
 // Do not log, persist, or transmit QR/secret data to third-party services.
 export function mountMfaPanel(root, flow, {onVerified=()=>{}, onCancel=()=>{}, onCleanupError=()=>{}}={}) {
  const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
- let generation=0, disposed=false, factorId="", verificationAttempted=false, verifying=false;
+ let generation=0, disposed=false, factorId="", verificationAttempted=false, verifying=false, verifiedChoices=[];
  const cleanupRequested=new Set();
  const heading=el("h2","관리자 추가 인증");
  const status=el("p");status.setAttribute("role","status");
@@ -60,13 +60,17 @@ export function mountMfaPanel(root, flow, {onVerified=()=>{}, onCancel=()=>{}, o
   input.maxLength=6;input.required=true;input.pattern="[0-9]{6}";label.append(input);
   const submit=el("button","인증 확인");submit.type="submit";
   const cancelButton=button("취소",cancel);
-  form.append(label,submit,cancelButton);body.append(form);input.focus();
+  const changeButton=verifiedChoices.length>1?button("다른 인증 앱 선택",()=>chooseVerifiedFactors(verifiedChoices)):null;
+  form.append(label,submit);
+  if(changeButton)form.append(changeButton);
+  form.append(cancelButton);body.append(form);input.focus();
   form.onsubmit=async ev=>{
    ev.preventDefault();
    if(submit.disabled||disposed)return;
    const g=generation;
    verifying=true;verificationAttempted=true;
    submit.disabled=true;cancelButton.disabled=true;
+   if(changeButton)changeButton.disabled=true;
    try{
     await flow.verify(id,input.value);
     if(!disposed&&g===generation){dispose(true);onVerified();}
@@ -77,7 +81,8 @@ export function mountMfaPanel(root, flow, {onVerified=()=>{}, onCancel=()=>{}, o
     }
    }finally{
     verifying=false;
-    if(!disposed&&g===generation){submit.disabled=false;cancelButton.disabled=false;}
+    if(!disposed&&g===generation){submit.disabled=false;cancelButton.disabled=false;
+     if(changeButton)changeButton.disabled=false;}
    }
   };
  }
@@ -111,7 +116,19 @@ export function mountMfaPanel(root, flow, {onVerified=()=>{}, onCancel=()=>{}, o
    }
   }
  }
- function challenge(id){if(disposed||typeof id!=="string"||!id)return;reset();factorId="";verificationAttempted=false;otp(id);}
+ function challenge(id){if(disposed||verifying||typeof id!=="string"||!id)return;reset();factorId="";verificationAttempted=false;otp(id);}
+ function chooseVerifiedFactors(ids){
+  if(disposed||verifying||factorId||!Array.isArray(ids))return;
+  const unique=[...new Set(ids.filter(id=>typeof id==="string"&&id.length>0))];
+  if(unique.length<2||unique.length>10)return;
+  verifiedChoices=unique;
+  reset();
+  status.textContent="등록한 인증 앱 중 사용할 기기를 선택하세요.";
+  for(const [index,id] of unique.entries()){
+   body.append(button("인증 앱 "+(index+1),()=>{if(disposed||verifying)return;reset();otp(id);}));
+  }
+  body.append(button("취소",cancel));
+ }
  body.append(button("인증 앱 등록",enroll),button("취소",cancel));
- return Object.freeze({dispose:()=>dispose(),challenge});
+ return Object.freeze({dispose:()=>dispose(),challenge,chooseVerifiedFactors});
 }
