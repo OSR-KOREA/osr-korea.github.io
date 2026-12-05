@@ -79,6 +79,22 @@ try:
             assert parse_qs(urlparse(page.url).query).get("q")==["QA가상행사"]
             assert counters["notices"]==1
             assert counters["rest"]==3
+            category=page.locator("#portal-search select[name=type]")
+            expect(page.locator("#portal-search-results .portal-result-type")).to_have_text(["행사"])
+            category.select_option("library")
+            expect(page.locator("#portal-search-status")).to_contain_text("검색 결과 0건")
+            assert parse_qs(urlparse(page.url).query).get("type")==["library"]
+            category.select_option("event")
+            expect(expected).to_be_visible()
+            assert parse_qs(urlparse(page.url).query).get("type")==["event"]
+            page.locator("#portal-search button[type=reset]").click()
+            expect(page.locator("#portal-search-status")).to_have_text("검색어를 입력하세요.")
+            assert "q" not in parse_qs(urlparse(page.url).query)
+            assert "type" not in parse_qs(urlparse(page.url).query)
+            query.fill("QA가상행사")
+            page.locator("#portal-search button[type=submit]").click()
+            expect(expected).to_be_visible()
+            assert counters["notices"]==1 and counters["rest"]==3
             query.fill("미래공개비밀")
             page.locator("#portal-search button[type=submit]").click()
             expect(page.locator("#portal-search-status")).to_contain_text("검색 결과 0건")
@@ -93,7 +109,8 @@ try:
             page.locator("#portal-search button[type=submit]").click()
             expect(page.locator("#portal-search-results a[href='/post/?kind=notice&id=fixture-notice']")).to_be_visible()
             assert counters["notices"]==1 and counters["rest"]==3, "Repeated network search instead of one public corpus"
-            print("PASS cached shareable search and future/draft notice exclusion",width,flush=True)
+            assert page.locator("#portal-search select[name=type]").input_value()==""
+            print("PASS category navigation, shareable filters, cached search and future/draft exclusion",width,flush=True)
             page.close()
 
             offline_counts={"notices":0,"rest":0}
