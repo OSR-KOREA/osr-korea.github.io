@@ -1,5 +1,12 @@
 # OSR 홈페이지 변경이력
 
+## 필수 검사 4종·검증체계 자체 무결성 실증 — 2026-12-06(KST)
+
+- [PR #6](https://github.com/OSR-KOREA/osr-korea.github.io/pull/6)에서 5개 필수 GitHub Actions 워크플로의 PR 트리거·검사 명령·권한·실패 억제·배포보고를 검증하는 `integrity` 독립 체크 신설. [무결성 Actions 47547085699](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47547085699): 워크플로 5개 PASS, 변조 계약시험 **23/23 성공**. 정책·브라우저·성능 3개 기존 검사도 성공한 후 [755786d](https://github.com/OSR-KOREA/osr-korea.github.io/commit/755786dad831fcb6db0b5bf5a611462a9038cb3b)로 병합.
+- [고의 실패 PR #7](https://github.com/OSR-KOREA/osr-korea.github.io/pull/7): 브라우저 필수 검사에 잘못된 PR 경로 필터를 넣자 [무결성 47547549940](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47547549940) 및 [정책 47547550011](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47547550011) 모두 의도한 Failure. **시험 PR 미병합 종료, 원본 SHA 복원, 운영 main 미변경.**
+- 새로운 PR 품질검사 후보는 **`integrity`·`osr-policy-check`·`browser`·`audit` 4종**. 운영 도메인 배포 `verify`는 병합 후 별도 점검. 기존 문서의 최초 3개 검사 설명은 과거 PR #2 시점 기록이며 현행 기준을 4개로 업데이트.
+- 관리자 Branch Protection/Ruleset 실제 활성화는 진행하지 않음. 실패 감지와 강제 병합 차단을 구분, 관련 운영 승인 이슈 #3 유지. 별도 유료 서비스/개인정보 수집/RE:CARE 데이터 변경 없음.
+
 ## 운영 정책 불변성·Pull Request 필수 검사 준비 — 2026-12-06(KST)
 
 - 현재 승인 전 상태의 `cms/config.js` 방문자 통계·웹 문의·관리자 MFA·Turnstile 비활성, 숨김/비활성 문의 폼, 개인정보 고지 초안, `osr.co.kr` 도메인·공개 사이트맵·별도 RE:CARE 링크를 지키는 `tools/qa-operation-policy.py` 추가.
