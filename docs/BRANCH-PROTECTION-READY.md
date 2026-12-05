@@ -52,6 +52,9 @@
 ## 5. 확인된 검증
 
 - [운영 정책 자동시험](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47543691585): 15/15 계약시험 통과, 현재 공개 파일 8개 정책 검사 PASS.
+- [브라우저 QA 47543882845](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47543882845): **성공**. 운영 정책 15개·공개 키 11개 검사, 화면 150개 조합·방문자 동선 12그룹·검색·게시물 9그룹, CSS 픽셀 비교 통과.
+- [접근성·성능 QA 47543882858](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47543882858): **성공**. axe 58개 조합 위반 0건, Lighthouse 예산 3/3 통과(메인 LCP 중앙값 1,804.9ms, 연구자료실 1,728.1ms, 문의 1,727.9ms; 로컬 실험실 수치).
+- 위 결과는 **main의 push CI 검증**이며, 보호 규칙을 적용한 실제 PR 병합 허용/차단 시험까지 했다는 뜻은 아니다.
 - [공개 도메인 정기 운영점검](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47543100627): 115개 소스 비밀값 검사·41/41 배포 일치·78/78 정적 자원·공개 기능 정상.
 - 브랜치 보호의 실제 GitHub 적용·관리자 승인 상태는 이번 도구 권한 범위에서 확인하거나 변경하지 않았다.
 
