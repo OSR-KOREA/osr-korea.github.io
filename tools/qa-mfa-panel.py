@@ -228,6 +228,66 @@ try:
                 "/auth/v1/factors/22222222-2222-4222-8222-222222222222/verify"
             ]
             print(f"PASS MFA single-session GoTrue REST browser integration {width}")
+            page.evaluate("""async () => {
+                const {showBackupEnrollment}=await import('/cms/mfa-backup.mjs');
+                const original='11111111-1111-4111-8111-111111111111';
+                const backup='22222222-2222-4222-8222-222222222222';
+                const state={level:'aal2',generation:1,factors:[{id:original,status:'verified',factor_type:'totp'}]};
+                window.backupState=state;window.backupEvents=[];window.backupRequests=[];
+                window.backupCms={
+                  sessionLevel:()=>state.level,sessionGeneration:()=>state.generation,
+                  request:async(path,{method='GET',data,auth}={})=>{
+                    backupRequests.push({path,method});
+                    if(!auth)throw Error('Invalid unauthenticated call');
+                    if(path==='/auth/v1/user')return {factors:state.factors};
+                    if(path==='/auth/v1/factors'&&method==='POST'){
+                      state.factors.push({id:backup,status:'unverified',factor_type:'totp'});
+                      return {id:backup,type:'totp',totp:{secret:'FAKE-SECOND-APP-SECRET'}};
+                    }
+                    if(path.endsWith('/challenge'))return {id:'backup-challenge'};
+                    if(path.endsWith('/verify')){
+                      if(data?.code!=='012345'||data?.challenge_id!=='backup-challenge')throw Error('incorrect mock OTP');
+                      const f=state.factors.find(f=>f.id===backup);
+                      f.status='verified';return {access_token:'TEST-AAL2',expires_in:3600};
+                    }
+                    if(path.endsWith('/'+backup)&&method==='DELETE'){
+                      state.factors=state.factors.filter(f=>f.id!==backup);return {id:backup};
+                    }
+                    throw Error('Unexpected request '+path);
+                  },
+                  adoptMfaSession:async(session,{expectedGeneration}={})=>{
+                    if(session.access_token!=='TEST-AAL2'||expectedGeneration!==state.generation)throw Error('wrong session');
+                    state.generation++;return {level:'aal2'};
+                  }
+                };
+                await showBackupEnrollment({
+                  cms:backupCms,host:document.querySelector('#fixture'),
+                  onComplete:count=>backupEvents.push(['complete',count]),
+                  onReturn:()=>backupEvents.push(['return'])
+                });
+            }""")
+            expect(page.get_by_text("현재 인증 앱 1개가 확인됐습니다.",exact=False)).to_be_visible()
+            page.get_by_role("button",name="예비 인증 앱 등록 시작").click()
+            expect(page.get_by_text("FAKE-SECOND-APP-SECRET")).to_be_visible()
+            page.get_by_label("6자리 인증번호").fill("012345")
+            page.get_by_role("button",name="인증 확인").click()
+            expect(page.locator("#fixture")).to_be_empty()
+            assert page.evaluate("backupEvents")==[["complete",2]]
+            assert page.evaluate("backupState.factors.map(x=>x.status)")==["verified","verified"]
+            assert not page.evaluate("backupRequests.some(x=>x.method==='DELETE')")
+            page.evaluate("""async () => {
+                const {showBackupEnrollment}=await import('/cms/mfa-backup.mjs');
+                backupState.level='aal1';
+                try{
+                  await showBackupEnrollment({cms:backupCms,host:document.querySelector('#fixture')});
+                  backupEvents.push(['unexpected']);
+                }catch{
+                  backupEvents.push(['rejected-aal1']);
+                }
+            }""")
+            assert page.evaluate("backupEvents").at(-1)==["rejected-aal1"]
+            expect(page.locator("#fixture")).to_be_empty()
+            print(f"PASS MFA owner backup enrollment, original factor preservation and AAL2 gate {width}")
             print(f"PASS MFA external session cleanup, verified-factor preservation {width}")
             print(f"PASS MFA preflight challenge, no-bypass and legacy selection {width}")
             page.evaluate("""async () => {
