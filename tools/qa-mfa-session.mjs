@@ -14,19 +14,19 @@ const response=(data,status=200)=>({ok:status>=200&&status<300,status,async text
 const defer=()=>{let resolve;const promise=new Promise(r=>resolve=r);return {promise,resolve}};
 function fixture({authUser=user,restHandler}={}){
  const calls=[],events=[];
- let loginGate=null,userGate=null;
+ let loginGate=null,userGate=null,logoutGate=null,loginQueue=[];
  const win={OSR_CMS:{url:origin,key:'sb_publishable_FIXTURE_only'},dispatchEvent:event=>events.push(event.type)};
  async function fetch(url,options={}){
   calls.push({url,auth:options.headers?.Authorization||''});
-  if(url.includes('/auth/v1/token?'))return loginGate?loginGate.promise:response({access_token:'original-AAL1-token',expires_in:3600,user:{id:user}});
+  if(url.includes('/auth/v1/token?'))return loginQueue.length?loginQueue.shift().promise:(loginGate?loginGate.promise:response({access_token:'original-AAL1-token',expires_in:3600,user:{id:user}}));
   if(url.endsWith('/auth/v1/user'))return userGate?userGate.promise:response({id:authUser});
-  if(url.endsWith('/auth/v1/logout'))return {ok:true,status:204,text:async()=>''};
+  if(url.endsWith('/auth/v1/logout'))return logoutGate?logoutGate.promise:{ok:true,status:204,text:async()=>''};
   if(restHandler)return restHandler(url,options);
   return response([{id:'mock'}]);
  }
  const context={window:win,fetch,URL,AbortSignal,atob,Date,Event:class{constructor(type){this.type=type}},document:{querySelector:()=>null}};
  vm.runInNewContext(source,context);
- return {api:win.OSRCMS,calls,events,setLoginGate:g=>loginGate=g,setUserGate:g=>userGate=g};
+ return {api:win.OSRCMS,calls,events,setLoginGate:g=>loginGate=g,setLoginQueue:q=>loginQueue=q,setLogoutGate:g=>logoutGate=g,setUserGate:g=>userGate=g};
 }
 test('MFA handoff validates candidate with Auth server and reuses one CMS token',async()=>{
  const {api,calls}=fixture();await api.login('fixture@example.invalid','fake');
@@ -148,4 +148,66 @@ test('production MFA pilot switches remain disabled until explicit rollout',()=>
  assert.equal(settings.window.OSR_CMS.mfaEnabled,false);
  assert.equal(settings.window.OSR_CMS.mfaEnrollmentRequired,false);
  assert.ok(Object.isFrozen(settings.window.OSR_CMS));
+});
+
+test('local token clears synchronously while remote logout is still pending',async()=>{
+ const {api,calls,setLogoutGate}=fixture();await api.login('fixture@example.invalid','fake');
+ const pending=defer();setLogoutGate(pending);
+ const logout=api.logout();
+ assert.equal(api.sessionLevel(),null);
+ assert.equal(api.sessionExpiresAt(),0);
+ await assert.rejects(api.request('/rest/v1/osr_probe',{auth:true}),/만료/);
+ assert.equal(calls.filter(c=>c.url.endsWith('/auth/v1/logout')).length,1);
+ pending.resolve({ok:true,status:204});
+ await logout;
+ assert.equal(api.sessionLevel(),null);
+});
+test('late remote logout cannot clear a newer successful login',async()=>{
+ const {api,calls,setLogoutGate}=fixture();await api.login('fixture@example.invalid','fake');
+ const pending=defer();setLogoutGate(pending);
+ const logout=api.logout();
+ await api.login('fixture@example.invalid','fake');
+ assert.equal(api.sessionLevel(),'aal1');
+ pending.resolve({ok:true,status:204});
+ await logout;
+ await api.request('/rest/v1/osr_probe',{auth:true});
+ assert.equal(calls.at(-1).auth,'Bearer original-AAL1-token');
+ assert.equal(api.sessionLevel(),'aal1');
+});
+test('failed remote logout keeps local bearer invalidated',async()=>{
+ const {api,setLogoutGate}=fixture();await api.login('fixture@example.invalid','fake');
+ const pending=defer();setLogoutGate(pending);
+ const logout=api.logout();
+ assert.equal(api.sessionLevel(),null);
+ pending.resolve({ok:false,status:503});
+ await assert.rejects(logout,/로그아웃/);
+ assert.equal(api.sessionLevel(),null);
+});
+test('older concurrent login cannot win over a newer in-flight login',async()=>{
+ const {api,calls,setLoginQueue}=fixture();
+ const first=defer(),second=defer();setLoginQueue([first,second]);
+ const old=api.login('old@example.invalid','fake');
+ const newer=api.login('new@example.invalid','fake');
+ first.resolve(response({access_token:'stale-owner-token',expires_in:3600,user:{id:user}}));
+ await assert.rejects(old,/로그인 중 인증 상태/);
+ assert.equal(api.sessionLevel(),null);
+ second.resolve(response({access_token:'new-owner-token',expires_in:3600,user:{id:user}}));
+ await newer;
+ await api.request('/rest/v1/osr_probe',{auth:true});
+ assert.equal(calls.at(-1).auth,'Bearer new-owner-token');
+});
+test('old response body cannot be returned after MFA token handoff',async()=>{
+ const deferredBody=defer();
+ const {api}=fixture({restHandler:async(url)=>{
+  if(url.endsWith('/delayed-body'))return {ok:true,status:200,text:()=>deferredBody.promise};
+  return response([]);
+ }});
+ await api.login('fixture@example.invalid','fake');
+ const old=api.request('/rest/v1/delayed-body',{auth:true});
+ // Allow fetch() to complete but leave response.text() pending.
+ for(let i=0;i<3;i++)await Promise.resolve();
+ await api.adoptMfaSession({access_token:jwt()});
+ deferredBody.resolve('[{"sensitive":"old"}]');
+ await assert.rejects(old,/응답 처리 중 인증 상태/);
+ assert.equal(api.sessionLevel(),'aal2');
 });
