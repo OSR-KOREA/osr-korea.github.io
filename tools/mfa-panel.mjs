@@ -10,14 +10,14 @@ export function mountMfaPanel(root, flow, {onVerified=()=>{}, onCancel=()=>{}, o
  root.replaceChildren(heading,status,body);
  function reset(){generation++;body.replaceChildren();status.textContent="";}
  function dispose(verified=false){
-  if(disposed)return;
+  if(disposed)return Promise.resolve();
   const id=factorId;
   disposed=true;
   reset();
   root.replaceChildren();
-  // External disposal (logout/timeout) must not abandon an unverified enrollment.
-  // Challenge mode carries no new factorId, so a previously verified factor is never removed.
-  if(!verified&&id)void cleanup(id);
+  // External disposal (logout/timeout) attempts cleanup but cannot guarantee server completion.
+  // Explicit user cancellation awaits cleanup before ending the CMS session.
+  return !verified&&id?cleanup(id):Promise.resolve();
  }
  function button(text,fn){const b=el("button",text);b.type="button";b.onclick=fn;return b;}
  async function cleanup(id) {
@@ -29,10 +29,10 @@ export function mountMfaPanel(root, flow, {onVerified=()=>{}, onCancel=()=>{}, o
   try{await flow.discardUnverified(id);}
   catch{onCleanupError("미검증 인증수단 정리 실패");}
  }
- function cancel(){
+ async function cancel(){
   if(disposed)return;
   if(verifying){status.textContent="인증 확인 중에는 취소할 수 없습니다.";return;}
-  dispose();
+  await dispose();
   onCancel();
  }
  function safeQrCode(svg){
