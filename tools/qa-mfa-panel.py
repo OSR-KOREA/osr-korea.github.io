@@ -285,7 +285,7 @@ try:
                   backupEvents.push(['rejected-aal1']);
                 }
             }""")
-            assert page.evaluate("backupEvents").at(-1)==["rejected-aal1"]
+            assert page.evaluate("backupEvents")[-1]==["rejected-aal1"]
             expect(page.locator("#fixture")).to_be_empty()
             print(f"PASS MFA owner backup enrollment, original factor preservation and AAL2 gate {width}")
             page.evaluate("""async () => {
