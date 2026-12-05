@@ -112,3 +112,13 @@
 - Actions **47461662999 성공**: PostgreSQL 17 격리 DB에서 문의 관리 익명/담당자 AAL1·AAL2/비담당 editor/owner 다섯 흐름의 RLS 정책 모의시험 통과. 기존 허용정책 보존·ROLLBACK 확인. **운영 RLS 변경 아님**.
 - 보안 함수 권한 검토: `role_for_current_user()`의 anon EXECUTE 권한 존재를 확인, 최소권한 재검토 필요. 해당 함수는 JWT 사용자 본인 역할을 조회하며 이 사실만으로 정보 유출은 확정할 수 없다.
 - 운영 기능 스위치 `mfaEnabled:false`, `mfaEnrollmentRequired:false` 유지. 관리자 계정 1, 인증 앱 verified 0, unverified 0 상태. 사용자 승인 없는 실제 factor 등록과 서버 강제 정책은 계속 금지한다.
+
+
+## 2026-12-05 최고관리자 MFA 등록 권한 이중 확인
+
+- 초기·예비 인증 앱 등록 UI는 `cms/admin.js`의 메뉴 표시 검사뿐 아니라 `cms/mfa-backup.mjs` 내부에서 실제 `osr_admins` RLS로 조회 가능한 `owner` 역할을 재확인한다.
+- 직접 URL/모듈 호출에도 `owner` 결과가 없으면 등록 화면을 제공하지 않는다. 화면을 연 뒤 역할이 회수된 경우에도 **등록 요청 직전 다시 검사**하며 실패 시 `/auth/v1/factors` POST를 호출하지 않는다.
+- `osr_admin_read` 현행 정책의 READ-ONLY 확인: 사용자 자신의 행 또는 `role_for_current_user()='owner'`인 경우에만 관리자 정보를 읽는다. 이 권한 검사는 기존 RLS 결과를 사용하지만, Auth 본래의 사용자 계정 MFA 등록 API 자체에 OSR owner 제한을 걸어주는 것은 아니다.
+- 최고관리자 권한 상실 시 UI 차단과 운영 데이터 권한은 별개로 검증한다. 실제 서버 데이터 접근은 기존 역할별 RLS가 최종 판정한다.
+- Playwright 시험: 일반 편집자가 모듈을 직접 불러 초기/예비 등록을 시도하는 경우, 등록 화면을 연 뒤 권한이 회수되는 경우를 각각 거부하는 신규 회귀 시나리오 추가. **최신 GitHub Actions 최종 결과 확인 후 수용 승인**.
+- 실제 운영 MFA 스위치, 기존 운영 계정, Supabase Auth, 데이터베이스 RLS는 변경하지 않았다.
