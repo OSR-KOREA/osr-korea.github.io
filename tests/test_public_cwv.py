@@ -119,6 +119,40 @@ class Tests(unittest.TestCase):
         summary = monitor.markdown(report)
         self.assertIn("2026-11-01 ~ 2026-11-28", summary)
 
+    def test_compatible_enddate_collection_period(self):
+        payload = fake_record()
+        period = payload["record"]["collectionPeriod"]
+        period["endDate"] = period.pop("lastDate")
+        item = monitor.parse_record(payload, "origin", "PHONE")
+        self.assertEqual(item["period"]["last"], "2026-11-28")
+
+    def test_no_samples_never_marked_good(self):
+        rows = [{"scope": "origin", "device": name, "status": "no_data", "metrics": {}}
+                for name in monitor.DEVICES]
+        decision = monitor.assess({"status": "no_data", "records": rows})
+        self.assertEqual(decision["state"], "insufficient_sample")
+        self.assertEqual(decision["available"], 0)
+
+    def test_partial_samples_do_not_claim_global_success(self):
+        good = monitor.parse_record(fake_record(), "origin", "PHONE")
+        decision = monitor.assess({"status": "data_available", "records": [good, {"status": "no_data"}]})
+        self.assertEqual(decision["state"], "partial_data")
+        self.assertEqual(decision["attention"], [])
+
+    def test_bad_lcp_gets_actionable_attention(self):
+        poor = monitor.parse_record(fake_record(lcp=3300), "home", "PHONE")
+        report = {"status": "data_available", "checked_utc": "2026-12-06T00:00:00Z",
+                  "records": [poor]}
+        decision = monitor.assess(report)
+        self.assertEqual(decision["state"], "needs_attention")
+        self.assertEqual(decision["attention"][0]["metric"], "LCP")
+        self.assertIn("개선 검토", monitor.markdown(report))
+
+    def test_all_reported_metrics_good(self):
+        good = monitor.parse_record(fake_record(), "origin", "PHONE")
+        decision = monitor.assess({"status": "data_available", "records": [good]})
+        self.assertEqual(decision["state"], "good")
+
     def test_summary_does_not_confuse_lab_and_field(self):
         report = monitor.collect("")
         summary = monitor.markdown(report)
