@@ -173,6 +173,8 @@ def inspect(root: Path):
         job = jobs[expected["job"]]
         if "if" in job:
             issues.append(prefix + "required CI job must not have skip condition")
+        if job.get("continue-on-error") not in (None, "false"):
+            issues.append(prefix + "required CI job must not ignore failures")
         if "permissions" in job and job["permissions"] not in ({"contents": "read"},):
             issues.append(prefix + "job permissions must not escalate")
         steps = job.get("steps")
@@ -181,13 +183,16 @@ def inspect(root: Path):
             continue
         checkouts = [step for step in steps if isinstance(step, dict) and
                      str(step.get("uses", "")).startswith("actions/checkout@")]
-        if len(checkouts) != 1 or checkouts[0].get("with", {}).get("persist-credentials") != "false":
-            issues.append(prefix + "checkout must disable persisted credentials")
+        if len(checkouts) != 1 or checkouts[0].get("uses") != "actions/checkout@v6" or checkouts[0].get("with", {}).get("persist-credentials") != "false":
+            issues.append(prefix + "checkout must use approved action and disable persisted credentials")
         got = _commands(steps)
         for cmd in expected["commands"]:
-            if not any(actual.startswith(cmd) and
-                       (len(actual) == len(cmd) or actual[len(cmd)] in " \t\\|&;") for actual in got):
+            candidates = [actual for actual in got if actual.startswith(cmd) and
+                          (len(actual) == len(cmd) or actual[len(cmd)] in " \\t\\|&;")]
+            if not candidates:
                 issues.append(prefix + "required check command missing: " + cmd)
+            elif any(re.search(r"\\|\\||;\\s*(?:true|:)(?=\\s|$)", actual) for actual in candidates):
+                issues.append(prefix + "mandatory check command may not ignore failure: " + cmd)
         names = {step.get("name") for step in steps if isinstance(step, dict)}
         for title in expected.get("step_names", []):
             if title not in names:
@@ -198,6 +203,8 @@ def inspect(root: Path):
             label = str(step.get("name") or step.get("uses") or "unnamed")
             if "if" in step and step["if"] not in ("always()", "success()"):
                 issues.append(prefix + "step has unreviewed conditional: " + label)
+            if step.get("continue-on-error") not in (None, "false"):
+                issues.append(prefix + "mandatory CI step must not ignore failure: " + label)
         if filename == "osr-live-public.yml":
             joined = "\n".join(str(step.get("run", "")) for step in steps if isinstance(step, dict))
             for needed in ('--policy ', '--exposure ', '--revision ', '--public ', '--links ', '--json ', '--md '):
