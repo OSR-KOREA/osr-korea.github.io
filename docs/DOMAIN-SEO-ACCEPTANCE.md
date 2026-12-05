@@ -54,3 +54,13 @@ GitHub Actions 증적: https://github.com/OSR-KOREA/osr-korea.github.io/actions/
 **검사 범위의 한계:** 실제 브라우저에서 모든 버튼·폼의 동작을 보장하는 시험이 아니며, 외부 사이트 링크·민감한 관리자 API·데이터베이스 쓰기·문의 접수·RE:CARE 내부 사용자 흐름은 대상에서 제외한다. 기존 Playwright 및 MFA·RLS 검사를 별도로 유지한다.
 
 연계: [운영 접속 검증 실행](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47463841664), [정적 SEO 31개 시험](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47463340143).
+
+
+## 6. 최신 HTML 배포 일치 검증 강화
+
+- `tools/qa-live-revision.py`를 추가해 운영 공개 페이지 29개 + 404 오류 페이지 1개, 총 **30개 HTML**의 SHA-256 해시를 현재 GitHub checkout 원본과 비교한다.
+- CDN이나 GitHub Pages 배포가 늦어 현재 리비전과 일치하지 않으면 제한된 시간 동안 재검사한다. 계속 불일치하면 배포검사를 실패 처리한다.
+- `.github/workflows/osr-live-public.yml`은 **HTML 리비전 일치 → 실제 HTTPS/사이트맵/OG/RE:CARE → 실제 내부 링크·이미지·CSS·JS** 순서로 자동검사한다.
+- 공개 정적 HTML·CSS·JS 또는 `assets/**` 변경 시에도 실배포 검사를 다시 수행하도록 워크플로 트리거를 확대했다.
+- GitHub Actions **47464022208 성공**: 30개 HTML 원본/실서비스 바이트 단위 일치, 29개 페이지 HTTPS/공유정보, 고유 내부 링크·정적 자원 72/72 통과.
+- 제약: 공개 HTML의 원본 일치성만 직접 확인한다. CSS·JS 및 이미지가 현재 커밋과 바이트 단위로 동일한지까지는 이 단계에서 비교하지 않으며, 자원들에 대해서는 실제 HTTP 응답을 확인한다. 운영 Auth/RLS 및 RE:CARE 내부 데이터는 검증 대상이 아니다.
