@@ -33,8 +33,8 @@ if(!c||c.aal!=='aal2'||c.sub!==userId||!Number.isFinite(Number(c.exp))||Number(c
 const response=await fetch(cfg.url+'/auth/v1/user',{headers:{apikey:cfg.key,Authorization:'Bearer '+candidate},cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(20000)});
 if(!response.ok)throw Error('MFA 인증 서버 검증 실패');
 const verified=await response.json();
-if(!verified||verified.id!==userId)throw Error('MFA 인증 계정 불일치');
 if(token!==previous||sessionGeneration!==generation||Date.now()>=expiresAt)throw Error('MFA 인증 중 기존 세션이 종료되었습니다.');
+if(!verified||verified.id!==userId)throw Error('MFA 인증 계정 불일치');
 const candidateExpiry=Math.min(Number(c.exp)*1000,Number(session.expires_in)>0?Date.now()+Number(session.expires_in)*1000:Infinity);
 if(!Number.isFinite(candidateExpiry)||candidateExpiry<=Date.now())throw Error('MFA 인증 만료 정보 오류');
 token=candidate;expiresAt=candidateExpiry;sessionAal='aal2';sessionGeneration++;
