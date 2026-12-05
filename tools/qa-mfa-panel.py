@@ -192,6 +192,42 @@ try:
             assert page.evaluate("ready") == []
             assert page.evaluate("blocked") == []
             print(f"PASS MFA abort during active and pending sessions {width}")
+            page.evaluate("""async () => {
+                const {createCmsRestMfaFlow}=await import('/tools/mfa-rest-flow.mjs');
+                const {startMfaGate}=await import('/tools/mfa-gate.mjs');
+                const id='22222222-2222-4222-8222-222222222222';
+                window.restReady=[];window.restCalls=[];
+                const state={level:'aal1',generation:1};
+                const cms={
+                  sessionLevel:()=>state.level,sessionGeneration:()=>state.generation,
+                  request:async(path,{method='GET',data,auth}={})=>{
+                    restCalls.push({path,method,auth,data});
+                    if(!auth)throw Error('unauthorized test request');
+                    if(path==='/auth/v1/user')return {factors:[{id,status:'verified',factor_type:'totp'}]};
+                    if(path.endsWith('/challenge'))return {id:'test-challenge'};
+                    if(path.endsWith('/verify'))return {access_token:'FAKE-AAL2',expires_in:3600};
+                    throw Error('unexpected path '+path);
+                  },
+                  adoptMfaSession:async(session,{expectedGeneration})=>{
+                    if(expectedGeneration!==state.generation||session.access_token!=='FAKE-AAL2')throw Error('invalid handoff');
+                    state.level='aal2';state.generation++;return {level:'aal2'};
+                  }
+                };
+                window.restState=state;
+                await startMfaGate(document.querySelector('#fixture'),createCmsRestMfaFlow(cms),{
+                  onReady:result=>restReady.push(result)
+                });
+            }""")
+            page.get_by_label("6자리 인증번호").fill("012345")
+            page.get_by_role("button",name="인증 확인").click()
+            expect(page.locator("#fixture")).to_be_empty()
+            assert page.evaluate("restState.level") == "aal2"
+            assert page.evaluate("restReady") == [{"level":"aal2","mfa":True}]
+            assert page.evaluate("restCalls.filter(c=>c.method==='POST').map(c=>c.path)") == [
+                "/auth/v1/factors/22222222-2222-4222-8222-222222222222/challenge",
+                "/auth/v1/factors/22222222-2222-4222-8222-222222222222/verify"
+            ]
+            print(f"PASS MFA single-session GoTrue REST browser integration {width}")
             print(f"PASS MFA external session cleanup, verified-factor preservation {width}")
             print(f"PASS MFA preflight challenge, no-bypass and legacy selection {width}")
             print(f"PASS MFA QR safety, cleanup and uncertain-verification hold {width}")
