@@ -41,7 +41,7 @@ export function mountMfaPanel(root, flow, {onVerified=()=>{}, onCancel=()=>{}, o
    for(const node of nodes){
     if(!allowedTags.has(node.localName))return null;
     for(const a of node.attributes){
-     if(!allowedAttrs.has(a.name)||/url\\s*\\(|[<>]/i.test(a.value))return null;
+     if(!allowedAttrs.has(a.name)||/url\s*\(|[<>]/i.test(a.value))return null;
     }
    }
    return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(svgRoot));
