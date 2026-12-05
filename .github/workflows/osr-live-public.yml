@@ -1,0 +1,28 @@
+name: OSR live public deployment smoke
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - '404.html'
+      - 'sitemap.xml'
+      - 'robots.txt'
+      - 'CNAME'
+      - 'tools/qa-live-public.py'
+      - '.github/workflows/osr-live-public.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Verify deployed HTTPS domain, sitemap, social preview, 404, RECARE
+        run: python -u tools/qa-live-public.py
