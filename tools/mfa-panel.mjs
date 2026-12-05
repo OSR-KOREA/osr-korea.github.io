@@ -1,31 +1,109 @@
 // Prototype only: not loaded by production administrator pages.
-export function mountMfaPanel(root,flow,{onVerified=()=>{},onCancel=()=>{}}={}){
- const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n};
- let generation=0,disposed=false;
+// Do not log, persist, or transmit QR/secret data to third-party services.
+export function mountMfaPanel(root, flow, {onVerified=()=>{}, onCancel=()=>{}, onCleanupError=()=>{}}={}) {
+ const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
+ let generation=0, disposed=false, factorId="", verificationAttempted=false, verifying=false;
+ const cleanupRequested=new Set();
  const heading=el("h2","관리자 추가 인증");
  const status=el("p");status.setAttribute("role","status");
  const body=el("div");
  root.replaceChildren(heading,status,body);
  function reset(){generation++;body.replaceChildren();status.textContent="";}
  function dispose(){if(disposed)return;disposed=true;reset();root.replaceChildren();}
- function button(text,fn){const b=el("button",text);b.type="button";b.onclick=fn;return b}
- function cancel(){dispose();onCancel()}
- function otp(factorId){
+ function button(text,fn){const b=el("button",text);b.type="button";b.onclick=fn;return b;}
+ async function cleanup(id) {
+  if(typeof id!=="string"||!id||cleanupRequested.has(id))return;
+  cleanupRequested.add(id);
+  // An uncertain verification response might have already activated the factor:
+  // never auto-remove it. Require explicit recovery in that situation.
+  if(verificationAttempted){onCleanupError("인증 결과 확인 후 수동 정리 필요");return;}
+  try{await flow.discardUnverified(id);}
+  catch{onCleanupError("미검증 인증수단 정리 실패");}
+ }
+ function cancel(){
+  if(disposed)return;
+  if(verifying){status.textContent="인증 확인 중에는 취소할 수 없습니다.";return;}
+  const id=factorId;
+  dispose();
+  if(id)void cleanup(id);
+  onCancel();
+ }
+ function safeQrCode(svg){
+  if(typeof svg!=="string"||svg.length>120000)return null;
+  try {
+   const xml=new DOMParser().parseFromString(svg,"image/svg+xml");
+   const svgRoot=xml.documentElement;
+   if(svgRoot.localName!=="svg"||svgRoot.namespaceURI!=="http://www.w3.org/2000/svg")return null;
+   const allowedTags=new Set(["svg","g","path","rect","circle","polygon","polyline","line"]);
+   const allowedAttrs=new Set(["xmlns","width","height","viewBox","version","fill","stroke","stroke-width","x","y","d","transform","points","r","cx","cy","x1","x2","y1","y2","rx","ry","fill-rule","clip-rule","opacity"]);
+   const nodes=[svgRoot,...svgRoot.querySelectorAll("*")];
+   if(nodes.length>10000)return null;
+   for(const node of nodes){
+    if(!allowedTags.has(node.localName))return null;
+    for(const a of node.attributes){
+     if(!allowedAttrs.has(a.name)||/url\\s*\\(|[<>]/i.test(a.value))return null;
+    }
+   }
+   return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(svgRoot));
+  }catch{return null;}
+ }
+ function otp(id){
   const form=el("form"),label=el("label","6자리 인증번호"),input=el("input");
-  input.type="text";input.inputMode="numeric";input.autocomplete="one-time-code";input.maxLength=6;input.required=true;input.pattern="[0-9]{6}";label.append(input);
+  input.type="text";input.inputMode="numeric";input.autocomplete="one-time-code";
+  input.maxLength=6;input.required=true;input.pattern="[0-9]{6}";label.append(input);
   const submit=el("button","인증 확인");submit.type="submit";
-  form.append(label,submit,button("취소",cancel));body.append(form);
-  form.onsubmit=async ev=>{ev.preventDefault();if(submit.disabled||disposed)return;const g=generation;submit.disabled=true;try{await flow.verify(factorId,input.value);if(!disposed&&g===generation){dispose();onVerified()}}catch{if(!disposed&&g===generation){status.textContent="추가 인증에 실패했습니다. 다시 시도하세요.";input.value="";input.focus()}}finally{submit.disabled=false}};
+  const cancelButton=button("취소",cancel);
+  form.append(label,submit,cancelButton);body.append(form);input.focus();
+  form.onsubmit=async ev=>{
+   ev.preventDefault();
+   if(submit.disabled||disposed)return;
+   const g=generation;
+   verifying=true;verificationAttempted=true;
+   submit.disabled=true;cancelButton.disabled=true;
+   try{
+    await flow.verify(id,input.value);
+    if(!disposed&&g===generation){dispose();onVerified();}
+   }catch{
+    if(!disposed&&g===generation){
+     status.textContent="추가 인증에 실패했습니다. 다시 시도하세요.";
+     input.value="";input.focus();
+    }
+   }finally{
+    verifying=false;
+    if(!disposed&&g===generation){submit.disabled=false;cancelButton.disabled=false;}
+   }
+  };
  }
  async function enroll(){
-  reset();const g=generation;body.append(button("취소",cancel));status.textContent="인증수단 등록 요청 중";
-  try{const data=await flow.enroll();if(disposed||g!==generation)return;
-   if(!data?.id||typeof data.totp?.secret!=="string")throw Error("invalid enrollment");
-   body.replaceChildren();status.textContent="인증 앱에 등록키를 입력한 후 인증번호를 확인하세요.";
-   const secret=el("code",data.totp.secret);body.append(el("p","수동 등록키"),secret);otp(data.id);
-  }catch{if(!disposed&&g===generation){status.textContent="인증수단 등록에 실패했습니다.";body.replaceChildren(button("다시 시도",enroll),button("취소",cancel))}}
+  if(disposed)return;
+  reset();const g=generation;factorId="";verificationAttempted=false;
+  body.append(button("취소",cancel));
+  status.textContent="인증수단 등록 요청 중";
+  try{
+   const data=await flow.enroll();
+   if(disposed||g!==generation){if(data?.id)void cleanup(data.id);return;}
+   if(typeof data?.id!=="string"||!data.id||typeof data.totp?.secret!=="string"){
+    if(data?.id)void cleanup(data.id);
+    throw Error("invalid enrollment");
+   }
+   factorId=data.id;
+   body.replaceChildren();
+   status.textContent="인증 앱에 QR코드 또는 수동 등록키를 추가한 후 인증번호를 입력하세요.";
+   const qr=safeQrCode(data.totp.qr_code);
+   if(qr){
+    const img=el("img");img.src=qr;img.alt="인증 앱 등록용 QR코드";img.width=192;img.height=192;
+    body.append(img);
+   }
+   body.append(el("p","수동 등록키"),el("code",data.totp.secret));
+   otp(factorId);
+  }catch{
+   if(!disposed&&g===generation){
+    status.textContent="인증수단 등록에 실패했습니다.";
+    body.replaceChildren(button("다시 시도",enroll),button("취소",cancel));
+   }
+  }
  }
- function challenge(id){if(disposed)return;reset();otp(id)}
+ function challenge(id){if(disposed||typeof id!=="string"||!id)return;reset();factorId="";verificationAttempted=false;otp(id);}
  body.append(button("인증 앱 등록",enroll),button("취소",cancel));
  return Object.freeze({dispose,challenge});
 }
