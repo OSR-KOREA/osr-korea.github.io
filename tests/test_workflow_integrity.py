@@ -95,6 +95,22 @@ class Tests(unittest.TestCase):
         self.mutate("osr-live-public.yml", "--policy \"$RUNNER_TEMP/osr-policy.log\"", "--invalid")
         self.assertIn("operator report missing evidence input --policy ", self.flags())
 
+    def test_missing_live_status_outcome_is_rejected(self):
+        self.mutate("osr-live-public.yml",
+                    '--outcome-policy "${{ steps.check_policy.outcome }}"',
+                    "--removed-status")
+        self.assertIn("operator report missing evidence input --outcome-policy", self.flags())
+
+    def test_hardcoded_success_cannot_replace_actual_github_step_outcome(self):
+        self.mutate("osr-live-public.yml",
+                    '--outcome-links "${{ steps.check_links.outcome }}"',
+                    '--outcome-links "success"')
+        self.assertIn("live step outcome binding missing or hardcoded: links", self.flags())
+
+    def test_live_stage_id_must_remain_unique(self):
+        self.mutate("osr-live-public.yml", "id: check_links", "id: check_policy")
+        self.assertIn("live monitoring stage IDs missing or duplicated", self.flags())
+
     def test_live_health_must_upload_failure_artifacts(self):
         self.mutate("osr-live-public.yml", "        if: always()\n        with:\n          name: osr-live-public-health",
                     "        if: success()\n        with:\n          name: osr-live-public-health")
