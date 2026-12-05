@@ -13,14 +13,15 @@ function download(data,name){const url=URL.createObjectURL(new Blob([JSON.string
 async function refresh(){rows=await A.rows('',true);render()}
 async function compress(file){if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>15*1024*1024)throw Error('JPG, PNG, WebP · 원본 15MB 이하만 가능합니다.');const bitmap=await createImageBitmap(file),scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height)),canvas=e('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();const b=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.82));if(!b||b.size>2*1024*1024)throw Error('사진 압축 실패 또는 2MB 초과');return b}
 function render(){root.replaceChildren();const top=e('div',undefined,'cms-actions');top.append(e('p','접속 권한: '+(role==='owner'?'최고관리자':'콘텐츠 관리자')),btn('로그아웃',async()=>{let revoked=true;try{await A.logout()}catch{revoked=false}finally{resetSession(revoked?'로그아웃했습니다.':'이 기기의 로그인 정보와 화면을 정리했습니다. 서버 로그아웃은 확인되지 않았습니다.')}}));
-if(role==='owner'&&window.OSR_CMS?.mfaEnabled&&A.sessionLevel()==='aal2')top.append(btn('예비 인증 앱 등록',async()=>{
+if(role==='owner'&&window.OSR_CMS?.mfaEnabled&&['aal1','aal2'].includes(A.sessionLevel()))top.append(btn(A.sessionLevel()==='aal1'?'첫 인증 앱 등록':'예비 인증 앱 등록',async()=>{
+ const mode=A.sessionLevel()==='aal1'?'initial':'backup';
  const controller=new AbortController();mfaBackupAbort=controller;
  try{
   const {showBackupEnrollment}=await import('/cms/mfa-backup.mjs?v=20261205a');
   if(controller.signal.aborted)return;
-  await showBackupEnrollment({cms:A,host:root,signal:controller.signal,
+  await showBackupEnrollment({cms:A,host:root,signal:controller.signal,mode,
    onReturn:()=>{if(mfaBackupAbort===controller)mfaBackupAbort=null;controller.abort();render();},
-   onComplete:count=>{if(mfaBackupAbort===controller)mfaBackupAbort=null;controller.abort();render();say('예비 인증 앱 등록을 확인했습니다. 등록된 인증 앱 '+count+'개 · 두 번째 기기의 재로그인 검증이 필요합니다.')},
+   onComplete:count=>{if(mfaBackupAbort===controller)mfaBackupAbort=null;controller.abort();render();say((mode==='initial'?'첫 인증 앱':'예비 인증 앱')+' 등록을 확인했습니다. 등록된 인증 앱 '+count+'개 · 별도 기기의 인증 및 재로그인 검증이 필요합니다.')},
    onCleanupError:message=>{mfaCleanupWarning=message;say(message)}
   });
  }catch(error){if(mfaBackupAbort===controller){mfaBackupAbort=null;controller.abort()}throw error}
