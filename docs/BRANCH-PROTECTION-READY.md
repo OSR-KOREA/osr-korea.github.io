@@ -25,6 +25,7 @@
 - `OSR live public deployment smoke / verify`는 현재 **배포 후 main에서만 실행**하는 작업이므로 PR 필수 검사로 요구하지 않는다.
 - `OSR browser QA`의 `pull_request` 이벤트는 모든 PR에서 실행되도록 경로 필터를 없앴다. `main` push는 기존 경로 필터를 유지한다. GitHub의 필수 검사에서 **경로 조건으로 skipped인 검사가 영구 pending**이 되는 문제를 예방하기 위한 조치다.
 - `merge_group`은 현재 사용 설정하지 않는다. 향후 merge queue를 활성화한다면 관련 필수 검사 워크플로에 `merge_group` 이벤트를 추가해야 한다.
+- 브랜치 보호 전환 이후에는 필수 검사 대상 PR 커밋 메시지에 `[skip ci]` 같은 CI 생략 지시를 사용하지 않는다. 필수 검사가 보류 상태로 남아 병합을 막을 수 있다.
 
 ## 3. 관리자 승인 후 적용 절차(수동)
 
