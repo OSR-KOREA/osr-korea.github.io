@@ -3,8 +3,10 @@ on:
   push:
     branches: [main]
     paths:
-      - 'index.html'
-      - '404.html'
+      - '**/*.html'
+      - '**/*.css'
+      - '**/*.js'
+      - 'assets/**'
       - 'sitemap.xml'
       - 'robots.txt'
       - 'CNAME'
