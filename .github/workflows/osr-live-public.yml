@@ -43,26 +43,34 @@ jobs:
       - name: Verify approved operating policy for public deployment
         id: check_policy
         run: |
+          set -o pipefail
           python tools/qa-operation-policy.py 2>&1 | tee "$RUNNER_TEMP/osr-policy.log"
           python -m unittest discover -s tests -p 'test_operation_policy.py' -v
       - name: Reject possible private credentials in publishable files
         id: check_exposure
         run: |
+          set -o pipefail
           python -m unittest discover -s tests -p 'test_public_exposure.py' -v
           python tools/qa-public-exposure.py 2>&1 | tee "$RUNNER_TEMP/osr-exposure.log"
       - name: Verify report fail-closed contracts
         run: python -m unittest discover -s tests -p 'test_live_operations_report.py' -v
       - name: Wait for latest HTML and static asset revision on public CDN
         id: check_revision
-        run: python -u tools/qa-live-revision.py 2>&1 | tee "$RUNNER_TEMP/osr-revision.log"
+        run: |
+          set -o pipefail
+          python -u tools/qa-live-revision.py 2>&1 | tee "$RUNNER_TEMP/osr-revision.log"
       - name: Verify published HTTPS domain, sitemap, social preview, 404 and RECARE
         id: check_public
         if: always()
-        run: python -u tools/qa-live-public.py 2>&1 | tee "$RUNNER_TEMP/osr-public.log"
+        run: |
+          set -o pipefail
+          python -u tools/qa-live-public.py 2>&1 | tee "$RUNNER_TEMP/osr-public.log"
       - name: Verify deployed same-origin links and static resources
         id: check_links
         if: always()
-        run: python -u tools/qa-live-links.py 2>&1 | tee "$RUNNER_TEMP/osr-links.log"
+        run: |
+          set -o pipefail
+          python -u tools/qa-live-links.py 2>&1 | tee "$RUNNER_TEMP/osr-links.log"
       - name: Issue operator-readable health verdict
         if: always()
         run: |
