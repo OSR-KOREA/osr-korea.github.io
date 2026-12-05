@@ -70,11 +70,19 @@ class Tests(unittest.TestCase):
         self.write("cms/api.js", 'const anon = "' + jwt("anon") + '"')
         self.assertEqual(self.scan()["status"], "PASS")
 
-    def test_documentation_is_not_public_artifact_scan_scope(self):
-        self.write("docs/example.txt", "sb_secret_" + "Q" * 30)
+    def test_public_docs_are_scanned_for_leaked_keys(self):
+        self.write("docs/operating-guide.md", "sb_secret_" + "Q" * 30)
         self.write("index.html", "OSR homepage")
-        self.assertEqual(self.scan()["status"], "PASS")
-        self.assertEqual(self.scan()["checked_files"], 1)
+        report = self.scan()
+        self.assertEqual(report["status"], "FAIL")
+        self.assertEqual(report["checked_files"], 2)
+
+    def test_workflow_yaml_is_scanned(self):
+        self.write(".github/workflows/ci.yml", "secret: ghp_" + "Q" * 36)
+        report = self.scan()
+        self.assertEqual(report["status"], "FAIL")
+        self.assertEqual(report["issues"][0]["rule"], "github_personal_token")
+
 
     def test_unknown_jwt_is_blocked(self):
         self.write("portal/post.js", 'const auth = "' + jwt("custom") + '"')
