@@ -257,7 +257,7 @@ try:
                   },
                   adoptMfaSession:async(session,{expectedGeneration}={})=>{
                     if(session.access_token!=='TEST-AAL2'||expectedGeneration!==state.generation)throw Error('wrong session');
-                    state.generation++;return {level:'aal2'};
+                    state.level='aal2';state.generation++;return {level:'aal2'};
                   }
                 };
                 await showBackupEnrollment({
@@ -288,6 +288,24 @@ try:
             assert page.evaluate("backupEvents").at(-1)==["rejected-aal1"]
             expect(page.locator("#fixture")).to_be_empty()
             print(f"PASS MFA owner backup enrollment, original factor preservation and AAL2 gate {width}")
+            page.evaluate("""async () => {
+                const {showBackupEnrollment}=await import('/cms/mfa-backup.mjs');
+                backupState.level='aal1';backupState.generation=1;backupState.factors=[];
+                window.backupEvents=[];
+                await showBackupEnrollment({cms:backupCms,mode:'initial',
+                  host:document.querySelector('#fixture'),
+                  onComplete:count=>backupEvents.push(['complete-initial',count])});
+            }""")
+            expect(page.get_by_text("현재 인증 앱이 등록되지 않았습니다.",exact=False)).to_be_visible()
+            page.get_by_role("button",name="첫 인증 앱 등록 시작").click()
+            expect(page.get_by_text("FAKE-SECOND-APP-SECRET")).to_be_visible()
+            page.get_by_label("6자리 인증번호").fill("012345")
+            page.get_by_role("button",name="인증 확인").click()
+            expect(page.locator("#fixture")).to_be_empty()
+            assert page.evaluate("backupEvents")==[["complete-initial",1]]
+            assert page.evaluate("backupState.level")=="aal2"
+            assert page.evaluate("backupState.factors.map(x=>x.status)")==["verified"]
+            print(f"PASS MFA owner first-factor onboarding and AAL2 upgrade {width}")
             print(f"PASS MFA external session cleanup, verified-factor preservation {width}")
             print(f"PASS MFA preflight challenge, no-bypass and legacy selection {width}")
             page.evaluate("""async () => {
