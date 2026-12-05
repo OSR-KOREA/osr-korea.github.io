@@ -17,7 +17,7 @@
 - 공식 도메인·사이트맵·문의/통계/MFA 설정·RE:CARE 연결: 변경 없음.
 - 외부 비용·새 저장소·새 데이터베이스·실 사용자 데이터 처리: 없음.
 
-## 3. PR에서 확인할 세 가지 검사
+## 3. 당시 PR #2에서 확인한 세 가지 검사(역사적 기록)
 
 | GitHub Actions 워크플로 | 검사 Job 이름 | 수용 기준 |
 |---|---|---|
@@ -25,7 +25,7 @@
 | OSR browser QA | `browser` | 비밀키 검사·핵심 CSS 동등성·150개 화면 조합·방문자 동선·검색·관리자 인증 모의시험 통과 |
 | OSR accessibility and performance baseline | `audit` | 접근성 자동검사 58개 조합 위반 0건·Lighthouse 3개 페이지 × 3회 성능 예산 통과 |
 
-**문서만 수정하는 PR에도 세 검사 모두 실행되는 것**이 핵심이다. 브라우저/거버넌스 필수 검사는 PR 경로 필터가 없으며 접근성 품질 워크플로도 모든 PR을 검사하도록 설정되어 있다.
+**이 절은 PR #2 당시의 세 검사에 대한 기록이다. 2026-12-06 이후의 현행 필수 검사 후보는 9절의 네 가지다.** 브라우저/거버넌스 필수 검사는 PR 경로 필터가 없으며 접근성 품질 워크플로도 모든 PR을 검사하도록 설정되어 있다.
 
 ## 4. 검증 완료 후 병합 수용 절차
 
@@ -72,3 +72,17 @@
 비승인 설정을 시험하는 과정에서 계약시험이 원본 설정값을 전제하여 먼저 실패하면, 실제 위반 설정의 위치와 원인이 로그 뒤쪽에 묻힐 수 있음을 확인하였다. 따라서 거버넌스·브라우저·배포점검 워크플로에서 **`python tools/qa-operation-policy.py`를 계약시험보다 먼저 실행**해, 수정 불가·승인 필요 항목을 즉시 `FLAG`로 알리도록 정렬한다. 정상 설정에서는 이후 계약시험을 수행하며, 부적절한 설정에서는 가장 먼저 검증을 중단한다.
 
 운영 정책 설정 변경이 정식 승인되기 전에는 이 검사 기준을 완화하지 않는다.
+
+## 9. 현행 PR 필수 검사 4종 및 비승인 변경 탐지 검증 (2026-12-06 KST)
+
+| GitHub Actions | Job | 수용 기준 |
+|---|---|---|
+| OSR workflow integrity | `integrity` | 워크플로 5개 자체 설정 점검 및 23개 계약시험 통과 |
+| OSR operational governance | `osr-policy-check` | 공개 설정 불변 및 무결성 검사 이중 검증 |
+| OSR browser QA | `browser` | 150개 화면 조합·비밀값 검사·인증 모의·검색/방문자 동선 검증 |
+| OSR accessibility and performance baseline | `audit` | axe 58조합 및 Lighthouse 대표 3경로×3회 성능 예산 통과 |
+
+- [PR #6](https://github.com/OSR-KOREA/osr-korea.github.io/pull/6) 실제 4개 검사 성공 후 병합.
+- [PR #7](https://github.com/OSR-KOREA/osr-korea.github.io/pull/7): `browser`의 PR 트리거에 부적절한 경로 필터를 추가하자 `integrity`와 `osr-policy-check`가 즉시 위반을 탐지하고 의도한 Failure 기록. 미병합 종료와 시험 브랜치 원본 SHA 복원 확인.
+- 변경 파일이 문서에 국한되더라도 **4개 검사가 모두 성공한 것을 확인한 뒤 병합**하는 방식을 유지한다.
+- 강제 병합 차단에는 관리자 Branch Protection 설정이 추가로 필요하다. [이슈 #3](https://github.com/OSR-KOREA/osr-korea.github.io/issues/3)을 참고한다.
