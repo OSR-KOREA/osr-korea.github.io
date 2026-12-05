@@ -3,8 +3,11 @@ from __future__ import annotations
 import importlib.util
 from pathlib import Path
 import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
+import shlex
 
 ROOT = Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location("osr_workflow_contract", ROOT / "tools/qa-workflow-integrity.py")
@@ -149,6 +152,84 @@ class Tests(unittest.TestCase):
         self.mutate("osr-operation-policy.yml",
                     "uses: actions/checkout@v6", "uses: actions/checkout@v5")
         self.assertIn("checkout must use approved action", self.flags())
+
+    def test_live_probe_without_pipefail_is_rejected(self):
+        self.mutate("osr-live-public.yml",
+                    "          set -o pipefail\n          python -u tools/qa-live-links.py",
+                    "          python -u tools/qa-live-links.py")
+        self.assertIn("live probe pipefail guard missing: links", self.flags())
+
+    def test_all_five_live_probes_require_pipefail(self):
+        for name in ("policy", "exposure", "revision", "public", "links"):
+            with self.subTest(probe=name):
+                path = self.root / ".github/workflows/osr-live-public.yml"
+                original = path.read_text(encoding="utf-8")
+                index = original.find("        id: check_" + name + "\n")
+                self.assertGreaterEqual(index, 0)
+                start = original.index("          set -o pipefail\n", index)
+                path.write_text(original[:start] + original[start:].replace(
+                    "          set -o pipefail\n", "", 1), encoding="utf-8")
+                self.assertIn("live probe pipefail guard missing: " + name, self.flags())
+                path.write_text(original, encoding="utf-8")
+
+    def test_disabling_pipefail_after_guard_is_rejected(self):
+        self.mutate("osr-live-public.yml",
+                    "          set -o pipefail\n          python -u tools/qa-live-revision.py",
+                    "          set -o pipefail\n          set +o pipefail\n          python -u tools/qa-live-revision.py")
+        self.assertIn("live probe disables pipefail: revision", self.flags())
+
+    def test_live_probe_logging_pipeline_must_exist(self):
+        self.mutate("osr-live-public.yml",
+                    'python -u tools/qa-live-public.py 2>&1 | tee "$RUNNER_TEMP/osr-public.log"',
+                    'python -u tools/qa-live-public.py > "$RUNNER_TEMP/osr-public.log"')
+        self.assertIn("live probe logging pipeline changed: public", self.flags())
+
+    def test_live_probe_must_use_bash(self):
+        self.mutate("osr-live-public.yml",
+                    "        id: check_links\n        shell: bash\n        if: always()\n",
+                    "        id: check_links\n        shell: sh\n        if: always()\n")
+        self.assertIn("live probe shell is not explicit bash: links", self.flags())
+
+    def test_live_probe_without_explicit_bash_is_rejected(self):
+        self.mutate("osr-live-public.yml",
+                    "        shell: bash\n        if: always()\n",
+                    "        if: always()\n")
+        self.assertIn("live probe shell is not explicit bash", self.flags())
+
+    def test_live_probe_disabling_errexit_is_rejected(self):
+        self.mutate("osr-live-public.yml",
+                    "          set -o pipefail\n          python -u tools/qa-live-links.py",
+                    "          set -o pipefail\n          set +e\n          python -u tools/qa-live-links.py")
+        self.assertIn("live probe disables errexit: links", self.flags())
+
+    def test_live_probe_cannot_mask_pipeline_failure(self):
+        self.mutate("osr-live-public.yml",
+                    'python -u tools/qa-live-links.py 2>&1 | tee "$RUNNER_TEMP/osr-links.log"',
+                    'python -u tools/qa-live-links.py 2>&1 | tee "$RUNNER_TEMP/osr-links.log" || true')
+        self.assertIn("mandatory check command may not ignore failure: python -u tools/qa-live-links.py", self.flags())
+
+    def test_bash_pipefail_propagates_producer_failure(self):
+        with tempfile.TemporaryDirectory() as directory:
+            destination = Path(directory) / "log.txt"
+            command = ("set -o pipefail\n"
+                       + shlex.quote(sys.executable)
+                       + " -c 'import sys; print(\"SYNTHETIC_PROBE_FAILURE\"); sys.exit(17)'"
+                       + " 2>&1 | tee " + shlex.quote(str(destination)))
+            result = subprocess.run(["bash", "-e", "-c", command],
+                                    capture_output=True, text=True, check=False)
+            self.assertEqual(result.returncode, 17)
+            self.assertIn("SYNTHETIC_PROBE_FAILURE", destination.read_text(encoding="utf-8"))
+
+    def test_bash_without_pipefail_misreports_producer_failure_as_success(self):
+        with tempfile.TemporaryDirectory() as directory:
+            destination = Path(directory) / "log.txt"
+            command = (shlex.quote(sys.executable)
+                       + " -c 'import sys; print(\"FAILED_PROBE\"); sys.exit(17)'"
+                       + " 2>&1 | tee " + shlex.quote(str(destination)))
+            result = subprocess.run(["bash", "-e", "-c", command],
+                                    capture_output=True, text=True, check=False)
+            self.assertEqual(result.returncode, 0)
+            self.assertIn("FAILED_PROBE", destination.read_text(encoding="utf-8"))
 
     def test_test_isolation_preserves_repository_workflows(self):
         self.mutate("osr-browser-qa.yml", "  pull_request:\n", "  # remove in fixture\n")
