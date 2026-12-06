@@ -39,3 +39,10 @@ PR #12 병합 시각: 2026-12-06 11:12:52 KST. 문서와 복구 도구 및 시�
 - CrUX 실제 집계, 관리자 MFA, 온라인 문의/메일, RE:CARE 인증·중앙 DB는 별도 승인 전 미활성 유지.
 
 관련: [복구 영향 분석](ROLLBACK-READINESS.md), [운영점검](OPERATIONS-MONITORING.md), [PR 품질검증](PR-RELEASE-VALIDATION.md).
+
+## 5. 복구 증빙 일치 검사 도구 (초기 구현)
+- `tools/check-recovery-evidence.py`는 운영 도메인 점검 run ID와 후보 전체 SHA, 담당자가 내려받은 `osr-live-health.json`을 비교한다. GitHub 공개 API에서 해당 실행의 최신 메타데이터를 읽거나, 내부적으로 확보한 JSON을 오프라인 입력으로 사용한다. API 키·쓰기 권한·배포 권한은 필요하지 않다. API 차단/조회 실패/자료 누락 시 UNVERIFIED로 종료한다.
+- 실행 예시: `python tools/check-recovery-evidence.py --candidate FULL_40_CHAR_SHA --run-id RUN_ID --report /tmp/osr-live-health.json`. 오프라인은 `--run-json /tmp/run.json` 추가. 표기된 값은 자리표시자이며 실제 실행에서는 확인된 값으로 교체한다.
+- CONSISTENT_INPUTS는 저장소·워크플로·main·SHA·실행 이벤트·최종 성공 상태·보고서 스키마 및 대상 사이트·시각·5개 단계의 성공/최소 확인 수가 일치한다는 뜻이다. 불일치하면 UNVERIFIED 및 종료코드 1. 증빙 자체의 진위나 배포 성공을 판정하지 않는다.
+- **오프라인 메타데이터 및 로컬 보고서는 신뢰되지 않은 입력이다.** 보고서 v2에는 run ID/attempt가 없으므로 같은 실행에서 내려받은 아티팩트인지 자동 증명할 수 없다. 재실행과 시각 일치도 별도 확인한다. 도구는 artifact_provenance_verified, pages_deployment_verified, candidate_proven_healthy, rollback_authorized를 항상 false로 둔다. 조상 관계, Pages 기록, 실제 GitHub 아티팩트 및 운영자 승인 확인은 별도.
+- 기존 rollback CI의 시험군에 합성 검사 8개를 추가한다. 외부 API 및 실제 운영 아티팩트 연결의 실증은 아직 미확인이다. 기존 4종 필수 검사와 rollback 검사 성공 전 병합하지 않는다.

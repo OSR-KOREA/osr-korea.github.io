@@ -189,5 +189,118 @@ class RollbackPreviewTests(unittest.TestCase):
         self.assertIn("별도로", preview.markdown(result))
 
 
+# Recovery evidence checks share this suite so the existing rollback CI executes them.
+class RecoveryEvidenceTests(unittest.TestCase):
+    def setUp(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            "recovery_evidence", SCRIPT.parent / "check-recovery-evidence.py")
+        self.validator = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.validator)
+        self.sha = "a" * 40
+        self.run = {
+            "id": 42, "repository": {"full_name": self.validator.REPOSITORY},
+            "head_repository": {"full_name": self.validator.REPOSITORY},
+            "path": self.validator.WORKFLOW, "head_branch": "main",
+            "head_sha": self.sha, "event": "push", "status": "completed",
+            "conclusion": "success", "run_attempt": 1,
+            "run_started_at": "2026-12-06T00:00:00Z",
+            "updated_at": "2026-12-06T00:05:00Z",
+        }
+        self.report = {
+            "schema_version": 2, "site": self.validator.SITE,
+            "source_revision": self.sha, "status": "PASS",
+            "checked_utc": "2026-12-06T00:03:00+00:00",
+            "checked_kst": "2026-12-06T09:03:00+09:00",
+            "checks": {k: {"status": "PASS", "step_outcome": "success", "count": v}
+                       for k, v in self.validator.MINIMUM.items()},
+        }
+
+    def check(self):
+        return self.validator.assess(self.sha, 42, self.run, self.report)
+
+    def test_evidence_matches_but_never_authorizes_recovery(self):
+        result = self.check()
+        self.assertEqual(result["status"], "CONSISTENT_INPUTS")
+        for key in ("artifact_provenance_verified", "pages_deployment_verified",
+                    "candidate_proven_healthy", "rollback_authorized"):
+            self.assertIs(result[key], False)
+        self.assertIs(result["manual_review_required"], True)
+
+    def test_run_identity_mismatches(self):
+        for key, value in (("id", 43), ("head_sha", "b" * 40),
+                           ("head_branch", "test"), ("path", "other.yml"),
+                           ("event", "pull_request"), ("run_attempt", 0),
+                           ("repository", {"full_name": "other/repo"}),
+                           ("head_repository", {"full_name": "other/repo"})):
+            with self.subTest(key=key):
+                original = self.run[key]
+                self.run[key] = value
+                self.assertEqual(self.check()["status"], "UNVERIFIED")
+                self.run[key] = original
+
+    def test_incomplete_or_failed_run_is_unverified(self):
+        for conclusion in ("failure", "cancelled", "skipped", None):
+            with self.subTest(conclusion=conclusion):
+                self.run["conclusion"] = conclusion
+                self.assertEqual(self.check()["status"], "UNVERIFIED")
+        self.run["conclusion"] = "success"
+        self.run["status"] = "in_progress"
+        self.assertEqual(self.check()["status"], "UNVERIFIED")
+
+    def test_report_identity_mismatch(self):
+        for key, value in (("source_revision", "b" * 40), ("schema_version", 1),
+                           ("site", "https://example.invalid/"), ("status", "FAIL"),
+                           ("checked_kst", "2026-12-06T09:04:00+09:00")):
+            with self.subTest(key=key):
+                original = self.report[key]
+                self.report[key] = value
+                self.assertEqual(self.check()["status"], "UNVERIFIED")
+                self.report[key] = original
+
+    def test_report_outside_run_window_or_naive_timestamp(self):
+        for utc, kst in (("2026-12-06T00:06:00Z", "2026-12-06T09:06:00+09:00"),
+                         ("2026-12-06T00:03:00", "2026-12-06T09:03:00")):
+            self.report.update(checked_utc=utc, checked_kst=kst)
+            self.assertEqual(self.check()["status"], "UNVERIFIED")
+
+    def test_all_five_step_outcomes_required(self):
+        for key, row in self.report["checks"].items():
+            with self.subTest(key=key):
+                row["step_outcome"] = "skipped"
+                self.assertEqual(self.check()["status"], "UNVERIFIED")
+                row["step_outcome"] = "success"
+        self.report["checks"].pop("links")
+        self.assertEqual(self.check()["status"], "UNVERIFIED")
+
+    def test_count_cannot_be_boolean_or_below_minimum(self):
+        for count in (True, 40, "41"):
+            self.report["checks"]["revision"]["count"] = count
+            self.assertEqual(self.check()["status"], "UNVERIFIED")
+
+    def test_cli_offline_and_missing_evidence(self):
+        import tempfile
+        import subprocess
+        import sys
+        with tempfile.TemporaryDirectory() as directory:
+            root = SCRIPT.parent / "check-recovery-evidence.py"
+            run_path = Path(directory) / "run.json"
+            report_path = Path(directory) / "report.json"
+            run_path.write_text(json.dumps(self.run), encoding="utf-8")
+            report_path.write_text(json.dumps(self.report), encoding="utf-8")
+            command = [sys.executable, str(root), "--candidate", self.sha,
+                       "--run-id", "42", "--run-json", str(run_path),
+                       "--report", str(report_path)]
+            success = subprocess.run(command, capture_output=True, text=True)
+            self.assertEqual(success.returncode, 0, success.stderr)
+            result = json.loads(success.stdout)
+            self.assertEqual(result["metadata_source"], "offline_untrusted_export")
+            self.assertFalse(result["rollback_authorized"])
+            report_path.unlink()
+            rejected = subprocess.run(command, capture_output=True, text=True)
+            self.assertEqual(rejected.returncode, 1)
+            self.assertEqual(json.loads(rejected.stdout)["status"], "UNVERIFIED")
+
+
 if __name__ == "__main__":
     unittest.main()
