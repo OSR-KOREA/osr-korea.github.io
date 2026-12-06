@@ -78,4 +78,6 @@
 - 운영 담당자가 직접 GitHub Actions 수동 실행을 선택해야 하며, 장애를 감지해 스스로 복구하거나 메시지를 보내는 상시 서비스가 아니다.
 - GitHub 브랜치 보호의 실제 강제 병합 차단은 아직 별도 관리자 승인 과제다. [운영 승인 이슈 #3](https://github.com/OSR-KOREA/osr-korea.github.io/issues/3)를 참고한다.
 
+복구 후보의 운영점검 아티팩트는 [증빙대장 및 교차검증 도구](RECOVERY-EVIDENCE-20261206.md) 기준으로 실행 ID·회차·SHA와 ZIP 해시를 확인한다. 일치 판정도 실제 복구 승인으로 해석하지 않는다.
+
 관련 지침: [운영점검 및 사고 대응](OPERATIONS-MONITORING.md), [PR 변경검증](PR-RELEASE-VALIDATION.md), [브랜치 보호 적용 준비](BRANCH-PROTECTION-READY.md).
