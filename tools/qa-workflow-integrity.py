@@ -23,6 +23,7 @@ WORKFLOWS = {
         "pr": False,
         "commands": [
             "python -m unittest discover -s tests -p 'test_rollback_preview.py' -v",
+            "python -m unittest discover -s tests -p 'test_live_operations_report.py' -v",
             "python tools/preview-rollback.py",
         ],
         "step_names": [
@@ -225,6 +226,17 @@ def inspect(root: Path):
             if step.get("continue-on-error") not in (None, "false"):
                 issues.append(prefix + "mandatory CI step must not ignore failure: " + label)
         if filename == "osr-rollback-preview.yml":
+            required_paths = {"tools/preview-rollback.py", "tools/check-recovery-evidence.py",
+                              "tools/report-live-operations.py", "tests/test_rollback_preview.py",
+                              "tests/test_live_operations_report.py", ".github/workflows/osr-rollback-preview.yml"}
+            for event_name in ("pull_request", "push"):
+                trigger = events.get(event_name)
+                paths = trigger.get("paths") if isinstance(trigger, dict) else None
+                if (not isinstance(paths, list) or not required_paths.issubset(paths)
+                        or any(not isinstance(item, str) or item.startswith("!") for item in paths)
+                        or any(key in trigger for key in ("paths-ignore", "branches-ignore", "types"))
+                        or (event_name == "pull_request" and "branches" in trigger)):
+                    issues.append(prefix + "recovery evidence trigger coverage missing: " + event_name)
             dispatcher = events.get("workflow_dispatch")
             inputs = dispatcher.get("inputs", {}) if isinstance(dispatcher, dict) else {}
             candidate_input = inputs.get("candidate_sha", {}) if isinstance(inputs, dict) else {}
