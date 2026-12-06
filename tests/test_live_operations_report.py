@@ -3,6 +3,7 @@ from __future__ import annotations
 import datetime as dt
 import importlib.util
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -25,13 +26,18 @@ def records(revision=41, pages=29, link_good=78, link_total=78, path_count=31):
     }
 
 
+SHA = "ab0123" * 6 + "abcd"
+
 def verified(logs, **kwargs):
-    return monitor.evaluate(logs, outcomes={name: "success" for name in monitor.CHECKS}, **kwargs)
+    identity = dict(revision=SHA, checkout_revision=SHA, ref="refs/heads/main",
+                    run_id="123456", run_attempt="1")
+    identity.update(kwargs)
+    return monitor.evaluate(logs, outcomes={name: "success" for name in monitor.CHECKS}, **identity)
 
 
 class Tests(unittest.TestCase):
     def test_three_independent_checks_pass(self):
-        result = verified(records(), revision="ab0123")
+        result = verified(records(), revision=SHA)
         self.assertEqual(result["status"], "PASS")
         self.assertEqual(result["checks"]["revision"]["count"], 41)
         self.assertEqual(result["checks"]["links"]["count"], 78)
@@ -70,7 +76,7 @@ class Tests(unittest.TestCase):
 
     def test_stable_kst_timestamp_and_honest_label(self):
         timestamp = dt.datetime(2026, 12, 6, 0, 0, tzinfo=dt.timezone.utc)
-        report = verified(records(), now=timestamp, revision="ab0123")
+        report = verified(records(), now=timestamp, revision=SHA)
         self.assertEqual(report["checked_kst"], "2026-12-06T09:00:00+09:00")
         summary = monitor.markdown(report)
         self.assertIn("CrUX", summary)
@@ -110,12 +116,12 @@ class Tests(unittest.TestCase):
         self.assertIn("unknown", report["checks"]["exposure"]["detail"])
 
     def test_operator_markdown_shows_step_outcomes(self):
-        report = verified(records(), revision="ab0123")
+        report = verified(records(), revision=SHA)
         summary = monitor.markdown(report)
         self.assertIn("GitHub 실행 결과", summary)
         self.assertIn("| success |", summary)
 
-    def _invoke_cli(self, status_overrides=None):
+    def _invoke_cli(self, status_overrides=None, env_overrides=None):
         status_overrides = status_overrides or {}
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -128,14 +134,18 @@ class Tests(unittest.TestCase):
             result_json = root / "report.json"
             result_md = root / "report.md"
             argv.extend(("--json", str(result_json), "--md", str(result_md)))
-            process = subprocess.run(argv, capture_output=True, text=True, check=False)
+            sha = subprocess.run(["git", "rev-parse", "--verify", "HEAD^{commit}"],
+                                 cwd=BASE, capture_output=True, text=True, check=True).stdout.strip()
+            env = {**os.environ, "GITHUB_SHA": sha, "GITHUB_REF": "refs/heads/main",
+                   "GITHUB_RUN_ID": "123456", "GITHUB_RUN_ATTEMPT": "1", **(env_overrides or {})}
+            process = subprocess.run(argv, capture_output=True, text=True, check=False, env=env)
             return process.returncode, json.loads(result_json.read_text(encoding="utf-8")), result_md.read_text(encoding="utf-8")
 
     def test_cli_pass_with_five_real_success_statuses(self):
         code, report, summary = self._invoke_cli()
         self.assertEqual(code, 0)
         self.assertEqual(report["status"], "PASS")
-        self.assertEqual(report["schema_version"], 2)
+        self.assertEqual(report["schema_version"], 3)
         self.assertIn("GitHub 실행 결과", summary)
 
     def test_cli_fails_despite_success_logs_when_one_step_failed(self):
@@ -143,6 +153,39 @@ class Tests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertEqual(report["status"], "FAIL")
         self.assertIn("failure", summary)
+
+    def test_exact_main_identity_is_required(self):
+        report = verified(records())
+        self.assertEqual(report["status"], "PASS")
+        self.assertEqual(report["source_revision"], SHA)
+        self.assertEqual(report["evidence_identity"]["checkout_revision"], SHA)
+        self.assertEqual(report["evidence_identity"]["run_id"], "123456")
+        self.assertEqual(report["evidence_identity"]["status"], "PASS")
+
+    def test_short_overlong_or_missing_revision_is_not_a_pass(self):
+        for sha in ("", SHA[:7], SHA + "a", "z" * 40):
+            with self.subTest(sha=sha):
+                report = verified(records(), revision=sha)
+                self.assertEqual(report["status"], "FAIL")
+                self.assertIsNone(report["source_revision"])
+
+    def test_checkout_mismatch_cannot_pass(self):
+        report = verified(records(), checkout_revision="a" * 40)
+        self.assertEqual(report["status"], "FAIL")
+        self.assertEqual(report["evidence_identity"]["status"], "FAIL")
+
+    def test_nonmain_or_missing_run_metadata_cannot_pass(self):
+        for fields in ({"ref": "refs/heads/feature"}, {"run_id": ""},
+                       {"run_attempt": "0"}, {"run_id": "not-an-id"}):
+            with self.subTest(fields=fields):
+                self.assertEqual(verified(records(), **fields)["status"], "FAIL")
+
+    def test_cli_checks_actual_checkout_and_main_ref(self):
+        for overrides in ({"GITHUB_SHA": "0" * 40}, {"GITHUB_REF": "refs/heads/test"}):
+            with self.subTest(overrides=overrides):
+                code, report, _ = self._invoke_cli(env_overrides=overrides)
+                self.assertEqual(code, 1)
+                self.assertEqual(report["evidence_identity"]["status"], "FAIL")
 
     def test_sensitive_material_in_logs_is_not_copied(self):
         data = records()
