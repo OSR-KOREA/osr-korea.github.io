@@ -5,6 +5,10 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import hashlib
+import hmac
+import io
+import zipfile
 from pathlib import Path
 import re
 import sys
@@ -17,6 +21,9 @@ MINIMUM = {"policy": 8, "exposure": 25, "revision": 41, "public": 25, "links": 6
 EVENTS = {"push", "schedule", "workflow_dispatch"}
 SHA = re.compile(r"[0-9a-f]{40}\Z")
 MAX_BYTES = 1024 * 1024
+MAX_ARCHIVE = 4 * MAX_BYTES
+ARTIFACT_NAME = "osr-live-public-health"
+REPO_ID = 1481973893
 
 
 def timestamp(value):
@@ -99,6 +106,52 @@ def read_json(path):
     return json.loads(raw)
 
 
+def read_archive(path, artifact, candidate, run_id):
+    """Check a locally downloaded ZIP against artifact metadata without extraction.
+
+    A match is an integrity/identity check, not proof of origin: the metadata
+    can also be supplied offline. No authentication material is accepted.
+    """
+    if not isinstance(artifact, dict):
+        raise ValueError("artifact metadata missing")
+    linkage = artifact.get("workflow_run")
+    if not isinstance(linkage, dict):
+        raise ValueError("artifact run linkage missing")
+    if (artifact.get("name") != ARTIFACT_NAME or artifact.get("expired") is not False
+            or type(artifact.get("id")) is not int or artifact["id"] <= 0
+            or type(linkage.get("id")) is not int or linkage["id"] != run_id
+            or linkage.get("head_sha") != candidate or linkage.get("head_branch") != "main"
+            or linkage.get("repository_id") != REPO_ID or linkage.get("head_repository_id") != REPO_ID):
+        raise ValueError("artifact identity mismatch")
+    digest = artifact.get("digest")
+    if not isinstance(digest, str) or not re.fullmatch(r"sha256:[0-9a-f]{64}", digest):
+        raise ValueError("artifact digest missing")
+    with path.open("rb") as source:
+        raw = source.read(MAX_ARCHIVE + 1)
+    if len(raw) > MAX_ARCHIVE or type(artifact.get("size_in_bytes")) is not int or artifact["size_in_bytes"] != len(raw):
+        raise ValueError("artifact size mismatch")
+    if not hmac.compare_digest("sha256:" + hashlib.sha256(raw).hexdigest(), digest):
+        raise ValueError("artifact digest mismatch")
+    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+        entries = archive.infolist()
+        if (len(entries) != 2 or {entry.filename for entry in entries} !=
+                {"osr-live-health.json", "osr-live-health.md"}):
+            raise ValueError("unexpected archive members")
+        for entry in entries:
+            if (entry.is_dir() or entry.flag_bits & 1 or entry.file_size > MAX_BYTES
+                    or ((entry.external_attr >> 16) & 0o170000) == 0o120000):
+                raise ValueError("unsafe archive member")
+        with archive.open("osr-live-health.json") as report:
+            data = report.read(MAX_BYTES + 1)
+        if len(data) > MAX_BYTES:
+            raise ValueError("oversized report")
+        # Read Markdown too, so ZIP CRC errors in either member are rejected.
+        with archive.open("osr-live-health.md") as summary:
+            if len(summary.read(MAX_BYTES + 1)) > MAX_BYTES:
+                raise ValueError("oversized summary")
+    return json.loads(data)
+
+
 def fetch_run(run_id):
     if type(run_id) is not int or run_id <= 0:
         raise ValueError("invalid run ID")
@@ -116,18 +169,30 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--candidate", required=True)
     parser.add_argument("--run-id", required=True, type=int)
-    parser.add_argument("--report", required=True, type=Path)
+    inputs = parser.add_mutually_exclusive_group(required=True)
+    inputs.add_argument("--report", type=Path)
+    inputs.add_argument("--archive", type=Path, help="Locally downloaded GitHub artifact ZIP")
+    parser.add_argument("--artifact-json", type=Path, help="Artifact metadata JSON for --archive; source must be reviewed")
     parser.add_argument("--run-json", type=Path, help="Optional offline run metadata export; not authenticated evidence")
     args = parser.parse_args()
+    archive_matches = False
     try:
+        if bool(args.archive) != bool(args.artifact_json):
+            raise ValueError("archive and artifact metadata must be supplied together")
         if not SHA.fullmatch(args.candidate) or args.run_id <= 0:
             raise ValueError("invalid input")
         run = read_json(args.run_json) if args.run_json else fetch_run(args.run_id)
-        report = read_json(args.report)
+        if args.archive:
+            report = read_archive(args.archive, read_json(args.artifact_json), args.candidate, args.run_id)
+            archive_matches = True
+        else:
+            report = read_json(args.report)
         result = assess(args.candidate, args.run_id, run, report)
-    except (OSError, ValueError, TypeError, OverflowError):
+    except (OSError, ValueError, TypeError, OverflowError, zipfile.BadZipFile, RuntimeError, NotImplementedError):
         result = assess(args.candidate, args.run_id, {}, {})
         result["issues"] = ["evidence unavailable or invalid"]
+    result["archive_digest_and_identity_match"] = archive_matches
+    result["artifact_metadata_source"] = "offline_untrusted_export" if args.archive else None
     result["metadata_source"] = "offline_untrusted_export" if args.run_json else "public_github_api"
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0 if result["status"] == "CONSISTENT_INPUTS" else 1
