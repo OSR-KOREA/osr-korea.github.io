@@ -10,12 +10,18 @@ on:
     paths:
       - 'tools/preview-rollback.py'
       - 'tests/test_rollback_preview.py'
+      - 'tools/check-recovery-evidence.py'
+      - 'tools/report-live-operations.py'
+      - 'tests/test_live_operations_report.py'
       - '.github/workflows/osr-rollback-preview.yml'
   push:
     branches: [main]
     paths:
       - 'tools/preview-rollback.py'
       - 'tests/test_rollback_preview.py'
+      - 'tools/check-recovery-evidence.py'
+      - 'tools/report-live-operations.py'
+      - 'tests/test_live_operations_report.py'
       - '.github/workflows/osr-rollback-preview.yml'
 permissions:
   contents: read
@@ -36,6 +42,8 @@ jobs:
           python-version: '3.12'
       - name: Verify preview is read-only and fails closed on invalid history
         run: python -m unittest discover -s tests -p 'test_rollback_preview.py' -v
+      - name: Verify live report execution binding before merge
+        run: python -m unittest discover -s tests -p 'test_live_operations_report.py' -v
       - name: Reject manual requests on branches other than main
         if: github.event_name == 'workflow_dispatch'
         env:
