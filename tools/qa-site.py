@@ -106,9 +106,11 @@ with sync_playwright() as pw:
     event_fixture=[
         {"id":"qa-event","title":"검증용 행사","date":"2026-01-01","category":"모의훈련","summary":"가상 기록","photos":[None,{"src":"javascript:alert(1)"}],"links":[None,{"href":"javascript:alert(1)"}]},
         {"id":"qa-invalid","title":"잘못된 날짜","date":"2026-02-31"},
+        {"id":"education-record-qa","title":"비공개 검증 기록","date":"2026-01-01"},
+        {"id":"qa-reference","title":"비공개 참고 기록","date":"2026-01-01","source_name":"제공 교육·활동 기록"},
         {"id":"qa-event","title":"중복 행사","date":"2026-01-02"}
     ]
-    page.route("**/events/events-data.js",lambda route:route.fulfill(status=200,content_type="application/javascript",body="window.OSR_EVENTS="+json.dumps(event_fixture,ensure_ascii=False)+";"))
+    page.route(lambda url: urlparse(url).path=="/events/events-data.js",lambda route:route.fulfill(status=200,content_type="application/javascript",body="window.OSR_EVENTS="+json.dumps(event_fixture,ensure_ascii=False)+";"))
     page.goto(base+"/events/",wait_until="networkidle")
     assert "전체 1건" in page.locator("#count").inner_text()
     assert page.locator("details.event").count()==1

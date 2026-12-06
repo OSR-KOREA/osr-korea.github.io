@@ -57,7 +57,7 @@ test('dynamic post route is noindex and uses current version/contact details',()
  assert.match(html,/<small>대외 소통 담당: 조상일 전문위원<\/small>/);
  assert.match(html,/<a class="osr-contact-email" href="\/contact\/#email-inquiry">/);
  assert.match(html,/© 2026 Korean Outdoor Safety Research · V1\.8\.0/);
- assert.match(html,/src="\/portal\/post\.js\?v=20261205detail2"/);
+ assert.match(html,/src="\/portal\/post\.js\?v=20261206public2"/);
 });
 test('404 social metadata uses canonical domain, but must not be indexed',()=>{
  const html=read('404.html');

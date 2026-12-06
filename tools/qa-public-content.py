@@ -20,7 +20,8 @@ base=f"http://127.0.0.1:{server.server_port}"
 events=[{
  "id":"fixture-event","title":"QA가상행사","date":"2024-04-05",
  "category":"가상교육","summary":"검증용 실습 행사","photos":[],"links":[]
-}]
+}, {"id":"education-record-fixture","title":"비공개교육검증","date":"2024-04-05","source_name":"제공 교육·활동 기록"},
+{"id":"fixture-reference","title":"참고전용검증","date":"2024-04-05","source_name":"제공 교육·활동 기록"}]
 notices=[
  {"id":"fixture-notice","title":"과거공개안내","date":"2024-03-01",
   "status":"published","category":"가상공지","body":"검증 전용 자료"},
@@ -95,6 +96,10 @@ try:
             page.locator("#portal-search button[type=submit]").click()
             expect(expected).to_be_visible()
             assert counters["notices"]==1 and counters["rest"]==3
+            for term in ("비공개교육검증","참고전용검증"):
+                query.fill(term)
+                page.locator("#portal-search button[type=submit]").click()
+                expect(page.locator("#portal-search-status")).to_contain_text("검색 결과 0건")
             query.fill("미래공개비밀")
             page.locator("#portal-search button[type=submit]").click()
             expect(page.locator("#portal-search-status")).to_contain_text("검색 결과 0건")
@@ -126,6 +131,10 @@ try:
             page.locator("#post-share").click()
             expect(page.locator("#post-status")).to_contain_text("링크를 복사")
             assert page.evaluate("copiedPost").endswith("/post/?kind=event&id=fixture-event")
+            page.goto(base+"/post/?kind=event&id=education-record-fixture")
+            expect(page.locator("#post-content")).to_be_hidden()
+            expect(page.locator("#post-status")).to_contain_text("개별 공개가 확인되지 않은 교육기록")
+            assert offline_counts["rest"]==0
             page.goto(base+"/post/?kind=notice&id=fixture-notice")
             expect(page.locator("#post-content h2")).to_have_text("과거공개안내")
             assert offline_counts["rest"]==0, "Local notice detail attempted unnecessary remote fetch"
