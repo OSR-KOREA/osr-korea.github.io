@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: actions/setup-node@v7
@@ -76,7 +76,7 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_lighthouse_budget.py' -v
           python3 tools/qa-lighthouse-budget.py --dir .lighthouseci --json "$RUNNER_TEMP/osr-reports/lighthouse-budget.json" --md "$RUNNER_TEMP/osr-reports/lighthouse-budget.md"
           cat "$RUNNER_TEMP/osr-reports/lighthouse-budget.md" >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: osr-quality-baseline
