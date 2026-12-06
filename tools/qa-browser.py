@@ -80,6 +80,14 @@ with sync_playwright() as p:
                 links=page.locator("#education-timeline [data-education-year] a").evaluate_all("(items)=>items.map(el=>el.getAttribute('href'))")
                 if links!=[f"/events/?year={year}#activity-posts" for year in range(2019,2027)] or page.locator("#education-timeline .osr-annual-examples li").count()!=16:
                     errors.append(f"{route} {width}: education timeline links mismatch")
+                if page.locator(".history-phase").count()!=5 or page.locator("[data-history-record]").count()!=121 or page.locator("[data-history-publication]").count()!=7:
+                    errors.append(f"{route} {width}: thematic history coverage mismatch")
+                details=page.locator(".history-theme-detail").first
+                details.locator("summary").click()
+                if details.get_attribute("open") is None or not details.locator(".history-records li").first.is_visible():
+                    errors.append(f"{route} {width}: thematic history disclosure failed")
+                if page.evaluate("document.documentElement.scrollWidth>innerWidth+1"):
+                    errors.append(f"{route} {width}: expanded history overflow")
             if route=="/members/jo/":
                 for section,count in (("career",20),("qualifications",24),("publications",2),("honors",8)):
                     if page.locator("#"+section+" .expert-records li").count()!=count:
