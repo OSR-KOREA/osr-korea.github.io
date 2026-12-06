@@ -3,6 +3,7 @@ from __future__ import annotations
 import datetime as dt
 import importlib.util
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -115,7 +116,7 @@ class Tests(unittest.TestCase):
         self.assertIn("GitHub 실행 결과", summary)
         self.assertIn("| success |", summary)
 
-    def _invoke_cli(self, status_overrides=None):
+    def _invoke_cli(self, status_overrides=None, ci_context=None):
         status_overrides = status_overrides or {}
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -128,7 +129,10 @@ class Tests(unittest.TestCase):
             result_json = root / "report.json"
             result_md = root / "report.md"
             argv.extend(("--json", str(result_json), "--md", str(result_md)))
-            process = subprocess.run(argv, capture_output=True, text=True, check=False)
+            env = {k: v for k, v in os.environ.items() if not k.startswith('GITHUB_')}
+            if ci_context is not None:
+                env.update(ci_context)
+            process = subprocess.run(argv, capture_output=True, text=True, check=False, env=env)
             return process.returncode, json.loads(result_json.read_text(encoding="utf-8")), result_md.read_text(encoding="utf-8")
 
     def test_cli_pass_with_five_real_success_statuses(self):
@@ -143,6 +147,30 @@ class Tests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertEqual(report["status"], "FAIL")
         self.assertIn("failure", summary)
+
+    def test_ci_report_binds_exact_run_attempt(self):
+        env = {"GITHUB_ACTIONS": "true", "GITHUB_REPOSITORY": "OSR-KOREA/osr-korea.github.io",
+               "GITHUB_REF": "refs/heads/main", "GITHUB_EVENT_NAME": "push",
+               "GITHUB_SHA": "a" * 40, "GITHUB_RUN_ID": "42", "GITHUB_RUN_ATTEMPT": "2"}
+        code, report, summary = self._invoke_cli(ci_context=env)
+        self.assertEqual(code, 0)
+        self.assertEqual(report["schema_version"], 3)
+        self.assertEqual(report["execution"]["run_id"], 42)
+        self.assertEqual(report["execution"]["run_attempt"], 2)
+        self.assertIn("42 / 2", summary)
+
+    def test_ci_invalid_run_context_cannot_pass(self):
+        good = {"GITHUB_ACTIONS": "true", "GITHUB_REPOSITORY": "OSR-KOREA/osr-korea.github.io",
+                "GITHUB_REF": "refs/heads/main", "GITHUB_EVENT_NAME": "push",
+                "GITHUB_SHA": "a" * 40, "GITHUB_RUN_ID": "42", "GITHUB_RUN_ATTEMPT": "2"}
+        for key, value in (("GITHUB_REF", "refs/heads/test"), ("GITHUB_RUN_ID", ""),
+                           ("GITHUB_RUN_ATTEMPT", "0"), ("GITHUB_SHA", "short"),
+                           ("GITHUB_EVENT_NAME", "pull_request"), ("GITHUB_REPOSITORY", "other/repo")):
+            with self.subTest(key=key):
+                code, report, _ = self._invoke_cli(ci_context={**good, key: value})
+                self.assertEqual(code, 1)
+                self.assertEqual(report["status"], "FAIL")
+                self.assertIsNone(report["execution"])
 
     def test_sensitive_material_in_logs_is_not_copied(self):
         data = records()
