@@ -79,7 +79,7 @@ with sync_playwright() as p:
                 data=[]
             route.fulfill(status=200,content_type="application/json",body=json.dumps(data))
         page.route("https://*.supabase.co/**",mock)
-        if scenario in ("analytics","contact","editor_contact_denied","mfa_legacy","mfa_verified","mfa_blocked","mfa_enroll_cancel","mfa_backup","mfa_editor_no_backup","mfa_first","mfa_editor_no_first"):
+        if scenario in ("analytics","contact","editor_contact_denied","mfa_legacy","mfa_verified","mfa_blocked","mfa_enroll_cancel","mfa_enroll_pending_cancel","mfa_backup","mfa_editor_no_backup","mfa_first","mfa_editor_no_first"):
             def test_config(route):
                 response=route.fetch()
                 source=response.text()
@@ -104,7 +104,7 @@ with sync_playwright() as p:
             print("PASS",scenario)
             page.close()
             continue
-        if scenario in ("mfa_verified","mfa_blocked","mfa_enroll_cancel","mfa_backup","mfa_editor_no_backup"):
+        if scenario in ("mfa_verified","mfa_blocked","mfa_enroll_cancel","mfa_enroll_pending_cancel","mfa_backup","mfa_editor_no_backup"):
             if scenario in ("mfa_verified","mfa_backup","mfa_editor_no_backup"):
                 otp=page.get_by_label("6자리 인증번호")
                 otp.wait_for(state="visible")
@@ -159,6 +159,11 @@ with sync_playwright() as p:
                 assert page.evaluate("OSRCMS.sessionLevel()") is None
                 assert state["role_calls"]==0
                 assert state["factor_ops"][-1][0]=="DELETE"
+                assert state["factor_ops"][-1][1].endswith("/"+factor_id)
+                assert len(state["factor_ops"])==2
+                assert page.locator("#cms-admin").inner_html()==""
+                assert page.locator("#cms-mfa").count()==0
+                assert page.locator("#cms-login input[name=password]").input_value()==""
             else:
                 page.get_by_role("button",name="인증 앱 등록").click()
                 page.get_by_text("FAKE-ENROLL-SECRET").wait_for()
