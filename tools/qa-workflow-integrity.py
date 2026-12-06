@@ -232,8 +232,9 @@ def inspect(root: Path):
             for event_name in ("pull_request", "push"):
                 trigger = events.get(event_name)
                 paths = trigger.get("paths") if isinstance(trigger, dict) else None
-                if (not isinstance(paths, list) or not required_paths.issubset(paths)
+                if (not isinstance(paths, list)
                         or any(not isinstance(item, str) or item.startswith("!") for item in paths)
+                        or not required_paths.issubset(paths)
                         or any(key in trigger for key in ("paths-ignore", "branches-ignore", "types"))
                         or (event_name == "pull_request" and "branches" in trigger)):
                     issues.append(prefix + "recovery evidence trigger coverage missing: " + event_name)
