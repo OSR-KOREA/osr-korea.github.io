@@ -19,12 +19,12 @@ ROOT = Path(__file__).resolve().parent.parent
 INDEX = ROOT / "index.html"
 CRITICAL = ROOT / "assets/home-critical.css"
 PREVIEW = ROOT / "__home_critical_preview__.html"
-ORIGINAL_LINK = '<link rel="stylesheet" href="/assets/home-bundle.css?v=20261205a">'
+ORIGINAL_LINK = '<link rel="stylesheet" href="/assets/home-bundle.css?v=20261206-grid1">'
 LOADER = (
     '<style id="osr-home-critical">\n' + CRITICAL.read_text(encoding="utf-8") + '\n</style>'
-    '<link rel="preload" as="style" href="/assets/home-bundle.css?v=20261205a" fetchpriority="low">'
-    '<link rel="stylesheet" href="/assets/home-bundle.css?v=20261205a" media="print" onload="this.media=\'all\'">'
-    '<noscript><link rel="stylesheet" href="/assets/home-bundle.css?v=20261205a"></noscript>'
+    '<link rel="preload" as="style" href="/assets/home-bundle.css?v=20261206-grid1" fetchpriority="low">'
+    '<link rel="stylesheet" href="/assets/home-bundle.css?v=20261206-grid1" media="print" onload="this.media=\'all\'">'
+    '<noscript><link rel="stylesheet" href="/assets/home-bundle.css?v=20261206-grid1"></noscript>'
 )
 original = INDEX.read_text(encoding="utf-8")
 if 'id="osr-home-critical"' in original:

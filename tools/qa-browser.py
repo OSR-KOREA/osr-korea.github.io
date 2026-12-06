@@ -42,6 +42,30 @@ with sync_playwright() as p:
                     page.keyboard.press("Escape")
                     if toggle.get_attribute("aria-expanded")!="false": errors.append(f"{route}: Escape")
             if route=="/":
+                # Equal-width navigation is a separate contract from page overflow.
+                # Check card geometry rather than merely counting grid tracks.
+                layout=page.locator(".home-menu-card").evaluate_all("""cards => cards.map(card => {
+                    const r=card.getBoundingClientRect();
+                    const arrow=card.querySelector(".arr").getBoundingClientRect();
+                    return {x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,arrowRight:arrow.right};
+                })""")
+                cols=3 if width>980 else 2 if width>640 else 1
+                if len(layout)!=9:
+                    errors.append(f"/ {width}: expected 9 menu cards, got {len(layout)}")
+                else:
+                    if max(r["w"] for r in layout)-min(r["w"] for r in layout)>1:
+                        errors.append(f"/ {width}: unequal menu column widths")
+                    for start in range(0,len(layout),cols):
+                        row=layout[start:start+cols]
+                        if max(r["y"] for r in row)-min(r["y"] for r in row)>1:
+                            errors.append(f"/ {width}: menu row misaligned {start}")
+                        if start and row[0]["y"]<=layout[start-cols]["y"]+1:
+                            errors.append(f"/ {width}: unexpected menu row position {start}")
+                        for j,card in enumerate(row):
+                            if abs(card["x"]-layout[j]["x"])>1:
+                                errors.append(f"/ {width}: menu column misaligned {start+j}")
+                            if card["arrowRight"]>card["right"]+1:
+                                errors.append(f"/ {width}: arrow outside menu card {start+j}")
                 order=page.evaluate("document.querySelector('.home-menu').compareDocumentPosition(document.querySelector('.home-feature')) & Node.DOCUMENT_POSITION_FOLLOWING")
                 if not order: errors.append(f"{route}: feature order")
             page.close()
