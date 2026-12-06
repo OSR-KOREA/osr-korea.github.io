@@ -257,6 +257,90 @@ class RecoveryEvidenceTests(unittest.TestCase):
         self.assertEqual(self.check()["status"], "CONSISTENT_INPUTS")
         self.assertFalse(self.check()["execution_binding_matches"])
 
+    def artifact_fixture(self, directory, members=None):
+        import hashlib
+        import zipfile
+        path = Path(directory) / "artifact.zip"
+        if members is None:
+            members = [("osr-live-health.json", json.dumps(self.report)),
+                       ("osr-live-health.md", "summary")]
+        with zipfile.ZipFile(path, "w") as archive:
+            for name, body in members:
+                archive.writestr(name, body)
+        raw = path.read_bytes()
+        metadata = {"id": 99, "name": self.validator.ARTIFACT_NAME,
+                    "expired": False, "size_in_bytes": len(raw),
+                    "digest": "sha256:" + hashlib.sha256(raw).hexdigest(),
+                    "workflow_run": {"id": 42, "head_sha": self.sha, "head_branch": "main",
+                                     "repository_id": self.validator.REPO_ID,
+                                     "head_repository_id": self.validator.REPO_ID}}
+        return path, metadata
+
+    def test_archive_matches_digest_and_identity_without_extracting(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path, metadata = self.artifact_fixture(directory)
+            report = self.validator.read_archive(path, metadata, self.sha, 42)
+            self.assertEqual(report, self.report)
+            self.assertEqual(list(Path(directory).iterdir()), [path])
+            self.assertFalse(self.check()["artifact_provenance_verified"])
+
+    def test_archive_rejects_wrong_digest_size_or_missing_identity(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path, metadata = self.artifact_fixture(directory)
+            for key, value in (("digest", "sha256:" + "b" * 64),
+                               ("size_in_bytes", 0), ("expired", True),
+                               ("name", "another-artifact"), ("id", False)):
+                with self.subTest(key=key):
+                    with self.assertRaises(ValueError):
+                        self.validator.read_archive(path, {**metadata, key: value}, self.sha, 42)
+            with self.assertRaises(ValueError):
+                self.validator.read_archive(path, metadata, "b" * 40, 42)
+            with self.assertRaises(ValueError):
+                self.validator.read_archive(path, metadata, self.sha, 43)
+
+    def test_archive_rejects_unexpected_paths_and_duplicate_members(self):
+        with tempfile.TemporaryDirectory() as directory:
+            for name in ("../osr-live-health.md", "other.txt", "/osr-live-health.md"):
+                path, metadata = self.artifact_fixture(directory, [
+                    ("osr-live-health.json", json.dumps(self.report)), (name, "bad")])
+                with self.assertRaises(ValueError):
+                    self.validator.read_archive(path, metadata, self.sha, 42)
+            path, metadata = self.artifact_fixture(directory, [
+                ("osr-live-health.json", json.dumps(self.report)),
+                ("osr-live-health.md", "summary"), ("extra", "bad")])
+            with self.assertRaises(ValueError):
+                self.validator.read_archive(path, metadata, self.sha, 42)
+
+    def test_archive_rejects_oversized_expanded_member(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path, metadata = self.artifact_fixture(directory, [
+                ("osr-live-health.json", json.dumps(self.report)),
+                ("osr-live-health.md", "a" * (self.validator.MAX_BYTES + 1))])
+            with self.assertRaises(ValueError):
+                self.validator.read_archive(path, metadata, self.sha, 42)
+
+    def test_archive_cli_reports_integrity_but_not_provenance(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path, metadata = self.artifact_fixture(directory)
+            run_file = Path(directory) / "run.json"
+            run_file.write_text(json.dumps(self.run), encoding="utf-8")
+            meta_file = Path(directory) / "artifact.json"
+            meta_file.write_text(json.dumps(metadata), encoding="utf-8")
+            cmd = [sys.executable, str(SCRIPT.parent / "check-recovery-evidence.py"),
+                   "--candidate", self.sha, "--run-id", "42",
+                   "--archive", str(path), "--artifact-json", str(meta_file),
+                   "--run-json", str(run_file)]
+            process = subprocess.run(cmd, capture_output=True, text=True)
+            self.assertEqual(process.returncode, 0, process.stderr)
+            result = json.loads(process.stdout)
+            self.assertTrue(result["archive_digest_and_identity_match"])
+            self.assertFalse(result["artifact_provenance_verified"])
+            self.assertFalse(result["rollback_authorized"])
+            meta_file.write_text(json.dumps({**metadata, "expired": True}), encoding="utf-8")
+            process = subprocess.run(cmd, capture_output=True, text=True)
+            self.assertEqual(process.returncode, 1)
+            self.assertFalse(json.loads(process.stdout)["archive_digest_and_identity_match"])
+
     def test_run_identity_mismatches(self):
         for key, value in (("id", 43), ("head_sha", "b" * 40),
                            ("head_branch", "test"), ("path", "other.yml"),
