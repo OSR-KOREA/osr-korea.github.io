@@ -18,10 +18,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Install Chromium and axe-core
@@ -33,7 +33,7 @@ jobs:
         env:
           AXE_PATH: /tmp/osr-axe/node_modules/axe-core/axe.min.js
         run: python tools/qa-deep.py ${{ matrix.suite }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: osr-deep-${{ matrix.suite }}
@@ -44,16 +44,16 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: OSR-KOREA/RECARE
           ref: 6ee3318f6db4b79ea988ea251bbc3a5f39935897
           path: qa-recare
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Install Chromium
@@ -62,7 +62,7 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Isolated RECARE regression
         run: python tools/qa-recare.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: recare-regression
