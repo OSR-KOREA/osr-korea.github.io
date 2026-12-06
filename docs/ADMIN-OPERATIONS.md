@@ -28,3 +28,8 @@
 - OSR Actions: https://github.com/OSR-KOREA/osr-korea.github.io/actions
 - RECARE Actions: https://github.com/OSR-KOREA/RECARE/actions
 - 보안 설정 변경 및 파기 정책은 운영책임자 승인과 검증 기록을 남긴다.
+
+## 7. MFA 활성화 전 검증 보정 (2026-12-06 KST)
+- 격리 브라우저 시험 `tools/qa-auth.py`의 `mfa_enroll_pending_cancel`은 이전에 시험 목록에는 존재했으나 MFA 구성 주입 및 전용 검사 분기에 누락되어 일반 세션 만료 경로로 진행했다. 기존 PASS를 등록 요청 대기 중 취소의 실증으로 인정하지 않는다.
+- 수정된 시험은 가상 등록 요청을 보류한 상태에서 취소 → 서버 응답 → 미검증 인증수단 DELETE 요청 → 삭제 응답까지 대기 → 로컬 세션 종료·암호 입력 제거·MFA 화면 제거·권한 조회 0회 및 불필요한 인증 요청 없음의 순서를 확인한다. 실제 계정·서버 변경 없음. 신규 CI 결과 확인 전 시험 성공으로 기록하지 않는다.
+- 실계정 MFA 등록·로그인, 예비 인증 앱 복구, 서버 RLS/AAL2 강제 및 운영 승인 여부는 별도 확인한다. 현재 운영 설정 `mfaEnabled:false`, `mfaEnrollmentRequired:false` 유지.
