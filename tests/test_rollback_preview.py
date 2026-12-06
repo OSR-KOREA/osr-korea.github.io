@@ -227,6 +227,36 @@ class RecoveryEvidenceTests(unittest.TestCase):
             self.assertIs(result[key], False)
         self.assertIs(result["manual_review_required"], True)
 
+    def test_v3_execution_binding_matches_exact_attempt(self):
+        self.report["schema_version"] = 3
+        self.report["execution"] = {"repository": self.validator.REPOSITORY,
+                                    "run_id": 42, "run_attempt": 1,
+                                    "event": "push", "ref": "refs/heads/main"}
+        self.assertEqual(self.check()["status"], "CONSISTENT_INPUTS")
+        self.assertTrue(self.check()["execution_binding_matches"])
+        self.assertFalse(self.check()["artifact_provenance_verified"])
+        self.assertFalse(self.check()["rollback_authorized"])
+        self.run["run_attempt"] = 2
+        self.assertEqual(self.check()["status"], "UNVERIFIED")
+        self.assertFalse(self.check()["execution_binding_matches"])
+
+    def test_v3_missing_or_invalid_execution_context(self):
+        self.report["schema_version"] = 3
+        self.assertEqual(self.check()["status"], "UNVERIFIED")
+        good = {"repository": self.validator.REPOSITORY,
+                "run_id": 42, "run_attempt": 1,
+                "event": "push", "ref": "refs/heads/main"}
+        for key, value in (("run_id", 43), ("run_attempt", True),
+                           ("repository", "other/repo"), ("event", "schedule"),
+                           ("ref", "refs/heads/test")):
+            with self.subTest(key=key):
+                self.report["execution"] = {**good, key: value}
+                self.assertEqual(self.check()["status"], "UNVERIFIED")
+
+    def test_legacy_report_does_not_claim_execution_binding(self):
+        self.assertEqual(self.check()["status"], "CONSISTENT_INPUTS")
+        self.assertFalse(self.check()["execution_binding_matches"])
+
     def test_run_identity_mismatches(self):
         for key, value in (("id", 43), ("head_sha", "b" * 40),
                            ("head_branch", "test"), ("path", "other.yml"),
