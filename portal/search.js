@@ -11,6 +11,7 @@ const typeOf=url=>{
 };
 async function loadCorpus(){
  const entries=index.slice();let partial=false;
+ try{const res=await fetch("/events/activity-records.json?v=20261206list1");if(!res.ok)throw Error("activity data");const data=await res.json();if(!Array.isArray(data.records))throw Error("activity schema");for(const r of data.records){if(!/^20\d\d-\d+$/.test(r.id)||!r.title||!r.institution)continue;entries.push(["/events/?year="+r.year+"&record="+encodeURIComponent(r.id)+"#activity-posts",r.title,[r.year,r.period,r.institution,r.people===null?"인원 미기재":"기록 인원 "+r.people+"명","교육·행사 기록"].join(" · ")])}}catch{partial=true}
  for(const r of (window.OSR_EVENTS||[])){
   if(r?.id&&r.title&&!String(r.id).startsWith('education-record-')&&r.source_name!=='제공 교육·활동 기록')entries.push(['/post/?kind=event&id='+encodeURIComponent(r.id),r.title,[r.category,r.summary].filter(Boolean).join(' ')]);
  }

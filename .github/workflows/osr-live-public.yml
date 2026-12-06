@@ -6,6 +6,7 @@ on:
       - '**/*.html'
       - '**/*.css'
       - '**/*.js'
+      - 'events/activity-records.json'
       - 'assets/**'
       - 'sitemap.xml'
       - 'robots.txt'

@@ -54,6 +54,22 @@ with sync_playwright() as p:
                     errors.append(f"{route} {width}: public/annual section count")
                 if "연구소의 단독 주최·주관 실적을 의미하지 않습니다" not in page.locator("#education-records").inner_text():
                     errors.append(f"{route} {width}: missing attribution qualification")
+                if page.locator("#activity-register-body tr").count()!=25 or "검색 결과 110개" not in page.locator("#activity-register-status").inner_text():
+                    errors.append(f"{route} {width}: 2026 register default mismatch")
+                page.locator("#activity-year-filter").select_option("2019")
+                if page.locator("#activity-register-body tr").count()!=12 or "977명" not in page.locator("#activity-result-people").inner_text():
+                    errors.append(f"{route} {width}: 2019 register count or total mismatch")
+                page.locator("#activity-year-filter").select_option("all")
+                if "검색 결과 616개" not in page.locator("#activity-register-status").inner_text() or "17,624명" not in page.locator("#activity-result-people").inner_text():
+                    errors.append(f"{route} {width}: all-year register totals mismatch")
+                page.locator("#activity-next").click()
+                if not page.locator("#activity-page-info").inner_text().startswith("2 /"):
+                    errors.append(f"{route} {width}: activity pagination failure")
+                page.locator("#activity-query-filter").fill("없는검색어XYZ")
+                if "검색 결과 0개" not in page.locator("#activity-register-status").inner_text():
+                    errors.append(f"{route} {width}: activity keyword filter failure")
+                if page.evaluate("document.documentElement.scrollWidth>innerWidth+1"):
+                    errors.append(f"{route} {width}: activity table overflow")
                 if page.evaluate("(window.OSR_EVENTS||[]).some(x=>String(x.id).startsWith('education-record-')||x.source_name==='제공 교육·활동 기록')"):
                     errors.append(f"{route} {width}: nonpublic record in public JS")
                 if page.locator(".education-record-body, .education-record-date").count():
@@ -62,7 +78,7 @@ with sync_playwright() as p:
                     errors.append(f"{route} {width}: dashboard must precede public activities")
             if route=="/history/":
                 links=page.locator("#education-timeline [data-education-year] a").evaluate_all("(items)=>items.map(el=>el.getAttribute('href'))")
-                if links!=[f"/events/#education-{year}" for year in range(2019,2027)]:
+                if links!=[f"/events/?year={year}#activity-posts" for year in range(2019,2027)] or page.locator("#education-timeline .osr-annual-examples li").count()!=16:
                     errors.append(f"{route} {width}: education timeline links mismatch")
             if route=="/members/jo/":
                 for section,count in (("career",20),("qualifications",24),("publications",2),("honors",8)):
