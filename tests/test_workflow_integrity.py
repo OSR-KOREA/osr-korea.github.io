@@ -75,10 +75,16 @@ class Tests(unittest.TestCase):
         self.assertIn("required check command missing: python -m unittest discover -s tests -p 'test_live_operations_report.py' -v", self.flags())
 
     def test_recovery_source_changes_must_trigger_pr_and_push_checks(self):
+        # mutate() changes only the first matching occurrence (PR).
         self.mutate("osr-rollback-preview.yml",
                     "      - 'tools/check-recovery-evidence.py'",
                     "      - 'tools/other.py'")
         self.assertIn("recovery evidence trigger coverage missing: pull_request", self.flags())
+        self.assertNotIn("recovery evidence trigger coverage missing: push", self.flags())
+        # Mutate the remaining occurrence (push) separately.
+        self.mutate("osr-rollback-preview.yml",
+                    "      - 'tools/check-recovery-evidence.py'",
+                    "      - 'tools/other.py'")
         self.assertIn("recovery evidence trigger coverage missing: push", self.flags())
 
     def test_recovery_path_exclusion_cannot_override_required_paths(self):
