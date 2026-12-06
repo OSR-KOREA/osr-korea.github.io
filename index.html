@@ -147,17 +147,10 @@ p{word-break:keep-all}
 .strip .item::before{content:"";position:absolute;left:24px;bottom:0;width:34px;height:2px;background:var(--green-soft)}
 .strip .item:first-child::before{left:0}
 .home-menu{padding:64px 0 72px}
-.home-menu-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:0 28px}
+.home-menu-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
 #main .home-menu-card{border:0;border-top:1px solid var(--rule);border-radius:0;box-shadow:none;background:transparent;min-height:132px;padding:22px 4px 22px 0;align-items:flex-start;transition:border-color .18s ease,transform .18s ease}
 #main .home-menu-card:hover{background:transparent;border-color:var(--orange);transform:translateY(-2px)}
-#main .home-menu-card:nth-child(1){grid-column:span 5}
-#main .home-menu-card:nth-child(2){grid-column:span 7}
-#main .home-menu-card:nth-child(3){grid-column:span 4}
-#main .home-menu-card:nth-child(4){grid-column:span 4}
-#main .home-menu-card:nth-child(5){grid-column:span 4}
-#main .home-menu-card:nth-child(6){grid-column:span 7}
-#main .home-menu-card:nth-child(7){grid-column:span 5}
-#main .home-menu-card:nth-child(n/**/+8){grid-column:span 6}
+#main .home-menu-card{grid-column:span 1}
 #main .home-menu-card .menu-glyph{width:40px;height:40px;border:1px solid #c9d8cc;border-radius:50%;background:transparent;color:var(--forest)}
 #main .home-menu-card strong{font-size:18px;letter-spacing:-.025em;color:var(--deep)}
 #main .home-menu-card small{max-width:280px;font-size:12px;line-height:1.65}
@@ -224,7 +217,7 @@ body,#main,.wrap,.osr-navwrap,.osr-site-header,.osr-site-menu,.osr-brandrow{min-
 .osr-hero-photo-caption{position:absolute;right:clamp(12px,3vw,30px);bottom:14px;z-index:2;padding:5px 9px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(8,28,21,.48);backdrop-filter:blur(4px);color:#f6faf7;font-size:11px;line-height:1.35;letter-spacing:.02em;pointer-events:none}
 @media(max-width:760px){#main .hero.osr-photo-surface .wrap{min-height:340px;padding-block:44px}#main .hero.osr-photo-surface>.osr-design-image{object-position:66% 48%}.osr-hero-photo-caption{right:10px;bottom:9px;font-size:10px;background:rgba(8,28,21,.58)}}
 
-</style><link rel="preload" as="style" href="/assets/home-bundle.css?v=20261205a" fetchpriority="low"><link rel="stylesheet" href="/assets/home-bundle.css?v=20261205a" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/home-bundle.css?v=20261205a"></noscript><meta name="robots" content="index,follow"><link rel="canonical" href="https://osr.co.kr/"><meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:site_name" content="한국아웃도어안전연구소"><meta property="og:title" content="한국아웃도어안전연구소(OSR) 공식 홈페이지"><meta property="og:description" content="한국아웃도어안전연구소(OSR)는 아웃도어 안전, 재난 대응 및 재난복지, 안전교육·훈련, 디지털 안전기술을 연구하고 현장에서 실천합니다."><meta property="og:url" content="https://osr.co.kr/"><style id="osr-home-feature-compact">
+</style><link rel="preload" as="style" href="/assets/home-bundle.css?v=20261206-grid1" fetchpriority="low"><link rel="stylesheet" href="/assets/home-bundle.css?v=20261206-grid1" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/home-bundle.css?v=20261206-grid1"></noscript><meta name="robots" content="index,follow"><link rel="canonical" href="https://osr.co.kr/"><meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:site_name" content="한국아웃도어안전연구소"><meta property="og:title" content="한국아웃도어안전연구소(OSR) 공식 홈페이지"><meta property="og:description" content="한국아웃도어안전연구소(OSR)는 아웃도어 안전, 재난 대응 및 재난복지, 안전교육·훈련, 디지털 안전기술을 연구하고 현장에서 실천합니다."><meta property="og:url" content="https://osr.co.kr/"><style id="osr-home-feature-compact">
 /* Home-only layout refinement: main navigation before featured project */
 #main .home-menu{padding-bottom:26px}
 #main .home-feature-compact{padding:0 0 32px;background:transparent;border:0}

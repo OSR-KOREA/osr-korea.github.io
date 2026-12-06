@@ -154,19 +154,12 @@ p{word-break:keep-all}
 .strip .item::before{content:"";position:absolute;left:24px;bottom:0;width:34px;height:2px;background:var(--green-soft)}
 .strip .item:first-child::before{left:0}
 
-/* Home navigation: asymmetric editorial index instead of equal cards */
+/* Home navigation: equal three-column desktop index */
 .home-menu{padding:64px 0 72px}
-.home-menu-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:0 28px}
+.home-menu-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
 #main .home-menu-card{border:0;border-top:1px solid var(--rule);border-radius:0;box-shadow:none;background:transparent;min-height:132px;padding:22px 4px 22px 0;align-items:flex-start;transition:border-color .18s ease,transform .18s ease}
 #main .home-menu-card:hover{background:transparent;border-color:var(--orange);transform:translateY(-2px)}
-#main .home-menu-card:nth-child(1){grid-column:span 5}
-#main .home-menu-card:nth-child(2){grid-column:span 7}
-#main .home-menu-card:nth-child(3){grid-column:span 4}
-#main .home-menu-card:nth-child(4){grid-column:span 4}
-#main .home-menu-card:nth-child(5){grid-column:span 4}
-#main .home-menu-card:nth-child(6){grid-column:span 7}
-#main .home-menu-card:nth-child(7){grid-column:span 5}
-#main .home-menu-card:nth-child(n+8){grid-column:span 6}
+#main .home-menu-card{grid-column:span 1}
 #main .home-menu-card .menu-glyph{width:40px;height:40px;border:1px solid #c9d8cc;border-radius:50%;background:transparent;color:var(--forest)}
 #main .home-menu-card strong{font-size:18px;letter-spacing:-.025em;color:var(--deep)}
 #main .home-menu-card small{max-width:280px;font-size:12px;line-height:1.65}
