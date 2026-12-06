@@ -1,0 +1,21 @@
+/* 현장 사진: 기존 메인 영웅 이미지 및 공통 CSS에 영향 없는 범위 */
+#main .osr-field-showcase{padding-block:32px}
+#main .osr-field-heading{margin:0 0 16px;color:#234633}
+#main .osr-field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+#main .osr-field-feature{display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden;min-width:0;border:1px solid #dce4d9;border-radius:14px;background:white;margin:0 0 18px;padding:0}
+#main .osr-field-photo{margin:0;min-width:0;background:#eef2ee;overflow:hidden}
+#main .osr-field-photo img{width:100%;height:auto;display:block;aspect-ratio:auto;object-fit:contain}
+#main .osr-field-photo figcaption{padding:10px 15px;background:#eef2ee;color:#405649;font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+#main .osr-field-copy{padding:20px;min-width:0}
+#main .osr-field-copy h2,#main .osr-field-copy h3{margin:0 0 9px;color:#234633;font-size:clamp(20px,2.6vw,26px);line-height:1.35}
+#main .osr-field-copy p{font-size:14px;color:#46594b;line-height:1.7;margin:0 0 12px}
+#main .osr-field-copy a{display:inline-flex;align-items:center;min-height:44px;color:#28533b;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#main .osr-field-grid .osr-field-photo img{aspect-ratio:4/3;object-fit:cover;object-position:center 65%}
+#main .osr-field-grid .osr-field-feature{grid-template-rows:auto 1fr}
+#main .osr-field-history{margin:18px 0;border:1px solid #dce4d9;border-radius:10px;overflow:hidden}
+#main .osr-field-history img{max-height:420px;object-fit:contain}
+#main .osr-related-press{padding:20px;border:1px solid #dce4d9;border-radius:10px;background:white;margin:18px 0;color:#26382c}
+#main .osr-related-press h2{font-size:20px;line-height:1.5;color:#234633;margin:7px 0}
+#main .osr-related-press p{font-size:14px;color:#46594b;line-height:1.7}
+#main .osr-related-press a{display:inline-flex;align-items:center;min-height:44px;color:#28533b;text-decoration:underline;text-underline-offset:3px;font-weight:700}
+@media(max-width:700px){#main .osr-field-grid{grid-template-columns:minmax(0,1fr);gap:12px}#main .osr-field-showcase{padding-block:22px}#main .osr-field-copy{padding:16px}#main .osr-field-grid .osr-field-photo img{aspect-ratio:auto;object-fit:contain}}

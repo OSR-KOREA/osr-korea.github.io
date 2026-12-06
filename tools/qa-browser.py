@@ -76,6 +76,18 @@ with sync_playwright() as p:
                     errors.append(f"{route} {width}: nonpublic detailed archive")
                 if not page.evaluate("document.querySelector('#education-records').compareDocumentPosition(document.querySelector('#public-activity')) & Node.DOCUMENT_POSITION_FOLLOWING"):
                     errors.append(f"{route} {width}: dashboard must precede public activities")
+            photo_expectations={"/": ["disaster-classroom","instructor-seminar"],"/fields/outdoor/":["summit-yarigatake"],"/fields/disaster/":["disaster-classroom"],"/fields/education/":["instructor-seminar"],"/history/":["summit-yarigatake"]}
+            if route in photo_expectations:
+                for photo in photo_expectations[route]:
+                    images=page.locator(f".osr-field-photo img[src='/assets/photos/{photo}.webp']")
+                    if images.count()!=1:
+                        errors.append(f"{route} {width}: missing field photo {photo}")
+                    else:
+                        images.first.scroll_into_view_if_needed()
+                        if not images.first.evaluate("(img)=>img.complete && img.naturalWidth>0"):
+                            page.wait_for_function("(src)=>{const img=document.querySelector('img[src=\\\"'+src+'\\\"]');return img&&img.complete&&img.naturalWidth>0}",arg=f"/assets/photos/{photo}.webp")
+                if route=="/" and page.locator(".hero img").get_attribute("src")!="/assets/photos/geumgang-sejonbong.webp":
+                    errors.append(f"{route} {width}: original Sejonbong hero changed")
             if route=="/history/":
                 links=page.locator("#education-timeline [data-education-year] a").evaluate_all("(items)=>items.map(el=>el.getAttribute('href'))")
                 if links!=[f"/events/?year={year}#activity-posts" for year in range(2019,2027)] or page.locator("#education-timeline .osr-annual-examples li").count()!=16:
