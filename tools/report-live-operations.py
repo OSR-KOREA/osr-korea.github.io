@@ -106,6 +106,9 @@ def markdown(report):
         "public": "공개 페이지·SEO·RE:CARE",
         "links": "링크·정적 자원",
     }
+    if report.get("schema_version") == 3:
+        execution = report.get("execution")
+        lines[4:4] = ["- 실행 ID / 회차: " + (f'{execution["run_id"]} / {execution["run_attempt"]}' if execution else "미확인")]
     for name, row in report["checks"].items():
         count = "미확인" if row["count"] is None else str(row["count"])
         lines.append(f'| {labels[name]} | {row["status"]} | {row["step_outcome"]} | {count} | {row["detail"]} |')
@@ -134,6 +137,27 @@ def main():
             log_map[name] = ""
     step_outcomes = {name: getattr(args, "outcome_" + name) for name in CHECKS}
     result = evaluate(log_map, revision=os.environ.get("GITHUB_SHA", ""), outcomes=step_outcomes)
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        # Bind the report to the exact CI run and attempt. Local v2 reports remain compatible.
+        context = {
+            "repository": os.environ.get("GITHUB_REPOSITORY", ""),
+            "run_id": os.environ.get("GITHUB_RUN_ID", ""),
+            "run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT", ""),
+            "event": os.environ.get("GITHUB_EVENT_NAME", ""),
+            "ref": os.environ.get("GITHUB_REF", ""),
+        }
+        valid = (context["repository"] == "OSR-KOREA/osr-korea.github.io"
+                 and context["ref"] == "refs/heads/main"
+                 and context["event"] in ("push", "schedule", "workflow_dispatch")
+                 and re.fullmatch(r"[0-9a-f]{40}", os.environ.get("GITHUB_SHA", ""))
+                 and all(re.fullmatch(r"[1-9][0-9]{0,18}", context[k])
+                         for k in ("run_id", "run_attempt")))
+        result["schema_version"] = 3
+        result["execution"] = ({**context, "run_id": int(context["run_id"]),
+                                "run_attempt": int(context["run_attempt"])} if valid else None)
+        if not valid:
+            result["status"] = "FAIL"
+            result["next_action"] = "GitHub Actions 실행 식별 정보 확인 후 재검증"
     args.json.parent.mkdir(parents=True, exist_ok=True)
     args.md.parent.mkdir(parents=True, exist_ok=True)
     args.json.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
