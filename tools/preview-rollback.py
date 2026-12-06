@@ -22,6 +22,7 @@ CRITICAL = {"CNAME", "robots.txt", "sitemap.xml", "site-menu.json",
             "cms/config.js", "privacy/index.html", "contact/index.html"}
 PUBLIC_SUFFIXES = {".html", ".css", ".js", ".json", ".xml", ".webp",
                    ".png", ".jpg", ".jpeg", ".svg", ".ico", ".txt"}
+REVERSE_CHANGE = {"A": "D", "D": "A", "M": "M", "T": "T"}
 LABELS = {
     "public_site": "공개 화면·정적 자산",
     "governance": "배포·보안·운영 설정",
@@ -94,7 +95,8 @@ def collect(repo: Path, candidate: str, current: str, now: dt.datetime | None = 
         path = parts[index + 1].decode("utf-8", errors="replace")
         if action not in ("A", "M", "D", "T") or not path:
             raise PreviewError("unsupported Git change type; review manually")
-        changes.append({"change": action, "path": path, "area": kind(path),
+        changes.append({"change": action, "rollback_change": REVERSE_CHANGE[action],
+                        "path": path, "area": kind(path),
                         "extra_review": (path in CRITICAL or path.startswith(
                             (".github/workflows/", "cms/", "admin/")))})
     if now is None:
@@ -103,7 +105,9 @@ def collect(repo: Path, candidate: str, current: str, now: dt.datetime | None = 
         raise PreviewError("timestamp must contain a timezone")
     counts = {key: sum(x["area"] == key for x in changes) for key in LABELS}
     return {
-        "schema_version": 1,
+        "schema_version": 2,
+        "comparison_direction": "candidate_to_current",
+        "rollback_direction": "current_to_candidate",
         "status": "REVIEW_REQUIRED" if changes else "NO_CHANGES",
         "generated_kst": now.astimezone(ZoneInfo("Asia/Seoul")).isoformat(timespec="seconds"),
         "repository": "OSR-KOREA/osr-korea.github.io",
@@ -139,14 +143,17 @@ def markdown(report: dict) -> str:
     for area, label in LABELS.items():
         lines.append("- " + label + ": " + str(report["areas"][area]) + "개")
     lines += ["", "## 복구 영향 파일 목록",
-              "| 구분 | 파일 경로 | 검토 |",
-              "|---|---|---|"]
+              "후보→현재는 기존 변경, 현재→후보는 전체 파일 상태를 되돌릴 경우의 역방향 영향이다.",
+              "부분 복구 PR의 실제 변경은 별도 검토한다.",
+              "",
+              "| 기존 변경 (후보→현재) | 복구 영향 (현재→후보) | 파일 경로 | 검토 |",
+              "|---|---|---|---|"]
     for change in report["changes"]:
-        lines.append("| " + change["change"] + " | " +
+        lines.append("| " + change["change"] + " | " + change["rollback_change"] + " | " +
                      markdown_escape(change["path"]) + " | " +
                      ("추가 승인 검토" if change["extra_review"] else "일반 검토") + " |")
     if not report["changes"]:
-        lines.append("| 변경 없음 | - | - |")
+        lines.append("| 변경 없음 | - | - | - |")
     lines += [
         "",
         "## 수동 승인 후 처리 순서",
@@ -183,8 +190,13 @@ def main() -> int:
         result = collect(repo, args.candidate, args.current)
         for destination in destinations:
             destination.parent.mkdir(parents=True, exist_ok=True)
-        args.json.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        args.md.write_text(markdown(result), encoding="utf-8")
+        if any(p.exists() or p.is_symlink() for p in destinations):
+            raise PreviewError("report destinations must be new files; overwrite refused")
+        # Exclusive creation also rejects a destination created after preflight.
+        with destinations[0].open("x", encoding="utf-8") as output:
+            output.write(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
+        with destinations[1].open("x", encoding="utf-8") as output:
+            output.write(markdown(result))
     except (PreviewError, FileNotFoundError, OSError) as exc:
         print("ROLLBACK PREVIEW REJECTED: " + str(exc), file=sys.stderr)
         return 2
