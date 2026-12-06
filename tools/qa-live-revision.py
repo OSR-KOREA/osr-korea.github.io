@@ -56,6 +56,10 @@ def expected_pages():
         "assets/photos/geumgang-sejonbong.webp",
         "assets/photos/geumgang-sejonbong-960.webp",
         "assets/photos/geumgang-sejonbong-1280.webp",
+        "assets/field-photos.css",
+        "assets/photos/summit-yarigatake.webp",
+        "assets/photos/disaster-classroom.webp",
+        "assets/photos/instructor-seminar.webp",
     ):
         url = BASE + "/" + relative
         if url not in {page_url for page_url, _ in pages}:
