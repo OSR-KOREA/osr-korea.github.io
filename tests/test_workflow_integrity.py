@@ -68,6 +68,25 @@ class Tests(unittest.TestCase):
                     "CANDIDATE_SHA: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa")
         self.assertIn("candidate or current SHA binding missing", self.flags())
 
+    def test_recovery_report_tests_cannot_be_removed(self):
+        self.mutate("osr-rollback-preview.yml",
+                    "python -m unittest discover -s tests -p 'test_live_operations_report.py' -v",
+                    "python -c 'print(1)'")
+        self.assertIn("required check command missing: python -m unittest discover -s tests -p 'test_live_operations_report.py' -v", self.flags())
+
+    def test_recovery_source_changes_must_trigger_pr_and_push_checks(self):
+        self.mutate("osr-rollback-preview.yml",
+                    "      - 'tools/check-recovery-evidence.py'",
+                    "      - 'tools/other.py'")
+        self.assertIn("recovery evidence trigger coverage missing: pull_request", self.flags())
+        self.assertIn("recovery evidence trigger coverage missing: push", self.flags())
+
+    def test_recovery_path_exclusion_cannot_override_required_paths(self):
+        self.mutate("osr-rollback-preview.yml",
+                    "      - 'tools/check-recovery-evidence.py'",
+                    "      - 'tools/check-recovery-evidence.py'\n      - '!tools/check-recovery-evidence.py'")
+        self.assertIn("recovery evidence trigger coverage missing", self.flags())
+
     def test_deleted_governance_workflow_fails(self):
         (self.root / ".github/workflows/osr-operation-policy.yml").unlink()
         self.assertIn("workflow file missing", self.flags())
