@@ -42,28 +42,26 @@ with sync_playwright() as p:
                     page.keyboard.press("Escape")
                     if toggle.get_attribute("aria-expanded")!="false": errors.append(f"{route}: Escape")
             if route=="/events/":
-                records=page.locator("#education-records .education-record")
-                if records.count()!=8 or records.locator(".education-record-body li").count()!=24:
-                    errors.append(f"{route} {width}: education archive count mismatch")
-                if records.evaluate_all("(items)=>items.map(el=>el.id)")!=[f"education-{year}" for year in range(2026,2018,-1)]:
-                    errors.append(f"{route} {width}: education archive order mismatch")
+                bars=page.locator(".activity-bars li")
+                expected=[977,590,1425,2413,4041,2340,3764,2637]
+                if bars.count()!=8 or bars.evaluate_all("(xs)=>xs.map(x=>Number(x.dataset.value))")!=expected:
+                    errors.append(f"{route} {width}: annual chart values mismatch")
+                for i,bar in enumerate(bars.all()):
+                    layout=bar.evaluate("""el=>{const track=el.querySelector('.activity-track'),fill=el.querySelector('.activity-bar'),value=el.querySelector('.activity-value');return {ratio:fill.getBoundingClientRect().width/track.getBoundingClientRect().width,text:value.textContent,visible:value.getBoundingClientRect().right<=innerWidth}}""")
+                    if i>=len(expected) or abs(layout["ratio"]-expected[i]/4500)>0.005 or layout["text"]!=f"{expected[i]:,}" or not layout["visible"]:
+                        errors.append(f"{route} {width}: incorrect chart geometry {i}")
+                if page.locator(".activity-theme").count()!=8 or page.locator("#public-activity .activity-source-card").count()!=5:
+                    errors.append(f"{route} {width}: public/annual section count")
                 if "연구소의 단독 주최·주관 실적을 의미하지 않습니다" not in page.locator("#education-records").inner_text():
                     errors.append(f"{route} {width}: missing attribution qualification")
-                if page.evaluate("(window.OSR_EVENTS||[]).filter(x=>x.id.startsWith('education-record-')).length")!=24:
-                    errors.append(f"{route} {width}: searchable event records mismatch")
-                page.locator("#year").select_option("2026")
-                if page.locator("#list .event").count()!=3:
-                    errors.append(f"{route} {width}: 2026 archive filter mismatch")
-                page.locator("#year").select_option("")
-                first=records.first
-                if first.get_attribute("open") is None:
-                    errors.append(f"{route} {width}: latest year should be open")
-                last=records.last
-                last.locator("summary").click()
-                if last.get_attribute("open") is None or not last.locator(".education-record-body").is_visible():
-                    errors.append(f"{route} {width}: archive expansion failed")
+                if page.evaluate("(window.OSR_EVENTS||[]).some(x=>String(x.id).startsWith('education-record-')||x.source_name==='제공 교육·활동 기록')"):
+                    errors.append(f"{route} {width}: nonpublic record in public JS")
+                if page.locator(".education-record-body, .education-record-date").count():
+                    errors.append(f"{route} {width}: nonpublic detailed archive")
+                if not page.evaluate("document.querySelector('#education-records').compareDocumentPosition(document.querySelector('#public-activity')) & Node.DOCUMENT_POSITION_FOLLOWING"):
+                    errors.append(f"{route} {width}: dashboard must precede public activities")
             if route=="/history/":
-                links=page.locator("#education-timeline a").evaluate_all("(items)=>items.map(el=>el.getAttribute('href'))")
+                links=page.locator("#education-timeline [data-education-year] a").evaluate_all("(items)=>items.map(el=>el.getAttribute('href'))")
                 if links!=[f"/events/#education-{year}" for year in range(2019,2027)]:
                     errors.append(f"{route} {width}: education timeline links mismatch")
             if route=="/members/jo/":

@@ -11,9 +11,10 @@
  if(!['event','notice','media'].includes(kind)||!id||!/^[a-zA-Z0-9-]{1,80}$/.test(id)){
   status.textContent='올바른 게시물 주소가 아닙니다.';return;
  }
+ if(kind==='event'&&id.startsWith('education-record-')){status.textContent='개별 공개가 확인되지 않은 교육기록입니다. 연도별 교육·활동 인원 현황을 이용해 주세요.';return;}
  let local=[],partial=false;
  if(kind==='event'){
-  local=(window.OSR_EVENTS||[]).map(item=>({...item,body:item.summary,event_date:item.date}));
+  local=(window.OSR_EVENTS||[]).filter(item=>item?.id&&!String(item.id).startsWith('education-record-')&&item.source_name!=='제공 교육·활동 기록').map(item=>({...item,body:item.summary,event_date:item.date}));
  }else if(kind==='notice'){
   try{
    const response=await fetch('/notices/notices.json',{cache:'no-store'});
@@ -28,7 +29,7 @@
  if(!record&&cms?.ready){
   try{
    const remote=await cms.publicRows(kind);
-   record=remote.find(item=>item.id===id&&item.status==='published'&&
+   record=remote.find(item=>item.id===id&&item.status==='published'&&(kind!=='event'||item.source_name!=='제공 교육·활동 기록')&&
      (kind!=='notice'||(typeof item.event_date==='string'&&item.event_date<=today())));
   }catch{partial=true}
  }
