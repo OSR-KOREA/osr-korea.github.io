@@ -24,6 +24,7 @@ GitHub Pages 정적 홈페이지. 기존 콘텐츠와 디자인, 공개 승인�
 - [통합 운영점검·사고 대응 매뉴얼](docs/OPERATIONS-MONITORING.md)
 - [브랜치 보호·필수 검사 적용 준비서](docs/BRANCH-PROTECTION-READY.md)
 - [비파괴적 복구 영향 분석·수동 승인 지침](docs/ROLLBACK-READINESS.md)
+- [복구 후보 증빙대장 및 운영 기준선](docs/RECOVERY-EVIDENCE-20261206.md)
 - [GitHub Actions 검증체계 무결성 운영기준](docs/CI-WORKFLOW-INTEGRITY.md)
 - [PR 기반 변경 검증·병합 승인 체크리스트](docs/PR-RELEASE-VALIDATION.md)
 
