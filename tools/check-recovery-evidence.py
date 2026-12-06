@@ -48,7 +48,18 @@ def assess(candidate, run_id, run, report):
     require(isinstance(run.get("event"), str) and run["event"] in EVENTS, "unapproved event")
     require(run.get("status") == "completed" and run.get("conclusion") == "success", "run not successful")
     require(type(run.get("run_attempt")) is int and run["run_attempt"] > 0, "attempt missing")
-    require(type(report.get("schema_version")) is int and report.get("schema_version") == 2, "report schema mismatch")
+    schema = report.get("schema_version")
+    require(type(schema) is int and schema in (2, 3), "report schema mismatch")
+    execution = report.get("execution")
+    binding_matches = (type(schema) is int and schema == 3 and isinstance(execution, dict)
+                       and execution.get("repository") == REPOSITORY
+                       and type(execution.get("run_id")) is int and execution["run_id"] == run_id
+                       and type(execution.get("run_attempt")) is int
+                       and execution["run_attempt"] == run.get("run_attempt")
+                       and execution.get("event") == run.get("event")
+                       and execution.get("ref") == "refs/heads/main")
+    if schema == 3:
+        require(binding_matches, "report run or attempt binding mismatch")
     require(report.get("site") == SITE, "site mismatch")
     require(report.get("source_revision") == candidate, "report SHA mismatch")
     require(report.get("status") == "PASS", "report not PASS")
@@ -71,6 +82,7 @@ def assess(candidate, run_id, run, report):
         "candidate_sha": candidate if isinstance(candidate, str) and SHA.fullmatch(candidate) else None,
         "run_id": run_id if type(run_id) is int and run_id > 0 else None,
         "issues": issues,
+        "execution_binding_matches": bool(binding_matches and not issues),
         "artifact_provenance_verified": False,
         "pages_deployment_verified": False,
         "candidate_proven_healthy": False,

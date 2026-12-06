@@ -46,3 +46,11 @@ PR #12 병합 시각: 2026-12-06 11:12:52 KST. 문서와 복구 도구 및 시�
 - CONSISTENT_INPUTS는 저장소·워크플로·main·SHA·실행 이벤트·최종 성공 상태·보고서 스키마 및 대상 사이트·시각·5개 단계의 성공/최소 확인 수가 일치한다는 뜻이다. 불일치하면 UNVERIFIED 및 종료코드 1. 증빙 자체의 진위나 배포 성공을 판정하지 않는다.
 - **오프라인 메타데이터 및 로컬 보고서는 신뢰되지 않은 입력이다.** 보고서 v2에는 run ID/attempt가 없으므로 같은 실행에서 내려받은 아티팩트인지 자동 증명할 수 없다. 재실행과 시각 일치도 별도 확인한다. 도구는 artifact_provenance_verified, pages_deployment_verified, candidate_proven_healthy, rollback_authorized를 항상 false로 둔다. 조상 관계, Pages 기록, 실제 GitHub 아티팩트 및 운영자 승인 확인은 별도.
 - 기존 rollback CI의 시험군에 합성 검사 8개를 추가한다. 외부 API 및 실제 운영 아티팩트 연결의 실증은 아직 미확인이다. 기존 4종 필수 검사와 rollback 검사 성공 전 병합하지 않는다.
+
+## 6. 실행 식별 보강 및 기존 실제 점검 대조
+- 실제 기존 운영점검 [47543776802](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47543776802): main SHA dee882756b2a52128b3229ab4b5ebb9521a4bb13, push 실행 성공. verify job 145747720043의 실제 로그에서 승인 설정 8개, 공개 소스 118개(의심 노출 0건), 배포 파일 바이트 일치 41개, 공개 페이지 29개, 링크 78/78(31개 경로) 및 최종 PASS 확인. 이 결과는 해당 시점·커밋의 증빙이며 현재 커밋의 검증을 대신하지 않는다.
+- 해당 실행에 연결된 아티팩트 ID 15942269544의 이름은 osr-live-public-health, 크기 1324바이트, 조회 당시 만료되지 않았음. 실행 ID 및 SHA가 API 목록의 workflow_run 항목과 일치한다. 아카이브 내부 파일 바이트·출처는 별도 검증이 필요하다.
+- 해당 시점의 보고서 생성 소스는 schema v1이므로 현행 v2/v3 대조 도구에서 호환 증빙으로 인정하지 않는다. 당시 별도 성능 검사는 취소되었으며 복구 후보 승인으로 승격하지 않는다.
+- 새 GitHub Actions 운영점검 보고서 schema v3는 repository, run_id, run_attempt, event, ref를 execution 필드에 기록한다. 허용된 main 실행이 아니거나 유효한 실행 문맥이 없으면 전체 FAIL. 로컬 생성 v2는 기존 호환성을 유지하지만 실행 식별 근거가 없다.
+- 대조 도구는 v3의 정확한 실행 및 재실행 회차가 현재 조회한 메타데이터와 일치해야 CONSISTENT_INPUTS를 반환한다. v2는 기존 항목만 대조하고 execution_binding_matches는 false로 유지한다. v1은 미확인으로 분류한다. v3 일치도 아티팩트 출처, Pages 배포 또는 정상 후보 승인에 해당하지 않는다.
+- 합성 시험으로 잘못된 실행 ID·재실행 회차·저장소·이벤트·브랜치·누락 문맥 및 구형 보고서를 검증한다. 신규 PR 병합 이후 동일 SHA 운영점검 및 실제 v3 아티팩트 검증을 별도 수행한다.
