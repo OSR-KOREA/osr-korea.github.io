@@ -45,12 +45,21 @@ with sync_playwright() as pw:
 
                     root_colors=p.evaluate("()=>{const s=getComputedStyle(document.documentElement);return [s.getPropertyValue('--deep').trim(),s.getPropertyValue('--forest').trim(),s.getPropertyValue('--green').trim(),s.getPropertyValue('--green-soft').trim()]}")
                     if len(set(root_colors))!=4: errors.append(f'{route} {width}: global green hierarchy missing')
-                    if width==1440:
-                        first_box=p.locator('.home-menu-card').first.bounding_box()
-                        second_box=p.locator('.home-menu-card').nth(1).bounding_box()
-                        if not first_box or not second_box or second_box['width'] <= first_box['width'] + 20:
-                            errors.append(f'{route} {width}: V1.8 editorial menu rhythm missing')
-                        if p.locator('.home-menu-card').first.evaluate("el=>getComputedStyle(el).borderRadius")!='0px': errors.append(f'{route} {width}: repeated card styling still active')
+                    cards=p.locator('.home-menu-card')
+                    boxes=[card.bounding_box() for card in cards.all()]
+                    cols=3 if width>980 else 2 if width>640 else 1
+                    if len(boxes)!=9 or not all(boxes):
+                        errors.append(f'{route} {width}: missing menu cards')
+                    else:
+                        if max(b['width'] for b in boxes)-min(b['width'] for b in boxes)>1:
+                            errors.append(f'{route} {width}: unequal menu widths')
+                        for start in range(0,len(boxes),cols):
+                            row=boxes[start:start+cols]
+                            if max(b['y'] for b in row)-min(b['y'] for b in row)>1 or any(abs(b['x']-boxes[j]['x'])>1 for j,b in enumerate(row)):
+                                errors.append(f'{route} {width}: misaligned menu grid')
+                            if start and row[0]['y']<=boxes[start-cols]['y']+1:
+                                errors.append(f'{route} {width}: missing menu row')
+                    if width==1440 and cards.first.evaluate("el=>getComputedStyle(el).borderRadius")!='0px': errors.append(f'{route} {width}: repeated card styling still active')
                 if route=='/about/':
                     about_text=p.locator('main').inner_text()
                     if 'GitHub' in about_text or '개발 공간' in about_text: errors.append(f'{route} {width}: public GitHub branding exposed')
@@ -72,7 +81,8 @@ with sync_playwright() as pw:
                 if route=='/partners/':
                     for section in ('institutions','people','activities','join'):
                         if p.locator('#'+section).count()!=1: errors.append(f'{route} {width}: missing network section {section}')
-                    if p.locator('.network-core-card h3').all_text_contents()!=['라이프라인 코리아','더프라미스','터치포굿','원피크','플레이아웃사이드교육협동조합','홀릭스터디카페 구로점','국립등산학교','서울특별시산악연맹','산울림청소년센터']: errors.append(f'{route} {width}: core partner order or count incorrect')
+                    if p.locator('.network-core-card .network-core-top > h3.network-core-name').all_text_contents()!=['라이프라인 코리아','더프라미스','터치포굿','원피크','플레이아웃사이드교육협동조합','홀릭스터디카페 구로점','국립등산학교','서울특별시산악연맹','산울림청소년센터']: errors.append(f'{route} {width}: core partner order or count incorrect')
+                    if p.locator('.network-core-en, .network-core-body h3').count(): errors.append(f'{route} {width}: duplicate or legacy partner label')
                     if p.locator('.network-history .network-institution').count()!=13: errors.append(f'{route} {width}: historical institution count incorrect')
                 if route in ('/','/about/','/greeting/','/roadmap/','/fields/','/fields/outdoor/','/fields/education/','/safety/','/members/nodeul-kim/'):
                     imgs=p.locator('main img[src^="/assets/photos/"]')

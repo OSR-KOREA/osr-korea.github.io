@@ -5,10 +5,9 @@
 .network-core-top{min-height:112px;display:flex;align-items:center;gap:12px;padding:18px;background:linear-gradient(125deg,#153b2a,#326a48);color:#fff}
 .network-core-symbol{width:48px;height:48px;flex:none;display:grid;place-items:center;border:1px solid #ffffff55;border-radius:12px;background:#ffffff14}
 .network-core-symbol svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.network-core-en{font-size:12px;letter-spacing:.08em;font-weight:750;overflow-wrap:anywhere}
+#main .network-core-top .network-core-name{min-width:0;flex:1;color:#fff;font-size:clamp(17px,1.65vw,22px);font-weight:750;line-height:1.4;letter-spacing:-.025em;margin:0;word-break:keep-all;overflow-wrap:anywhere}
 .network-core-body{display:flex;flex-direction:column;flex:1;padding:20px;gap:12px}
 .network-core-field{font-size:12px;color:#126037;font-weight:750;margin:0}
-.network-core-body h3{font-size:clamp(18px,2vw,23px);line-height:1.45;margin:0;word-break:keep-all;overflow-wrap:anywhere;color:#153b2a}
 .network-core-body>p:not(.network-core-field){font-size:14px;line-height:1.75;margin:0;color:#42564a;word-break:keep-all}
 .network-core-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:6px}
 .network-core-tags span{border-radius:16px;background:#edf3ea;color:#315640;padding:4px 8px;font-size:11px}

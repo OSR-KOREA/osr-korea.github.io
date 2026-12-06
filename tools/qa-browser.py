@@ -41,6 +41,18 @@ with sync_playwright() as p:
                     if toggle.get_attribute("aria-expanded")!="true": errors.append(f"{route}: menu")
                     page.keyboard.press("Escape")
                     if toggle.get_attribute("aria-expanded")!="false": errors.append(f"{route}: Escape")
+            if route=="/partners/":
+                cards=page.locator(".network-core-card")
+                names=cards.locator(".network-core-top > h3.network-core-name")
+                expected=["라이프라인 코리아","더프라미스","터치포굿","원피크","플레이아웃사이드교육협동조합","홀릭스터디카페 구로점","국립등산학교","서울특별시산악연맹","산울림청소년센터"]
+                if names.all_text_contents()!=expected or cards.count()!=9:
+                    errors.append(f"{route} {width}: Korean partner names or order changed")
+                if page.locator(".network-core-en, .network-core-body h3").count():
+                    errors.append(f"{route} {width}: legacy or duplicate partner title")
+                for name in names.all():
+                    layout=name.evaluate("""el=>{const r=el.getBoundingClientRect(),p=el.parentElement.getBoundingClientRect();return {fits:r.left>=p.left&&r.right<=p.right+1&&r.top>=p.top&&r.bottom<=p.bottom+1,white:getComputedStyle(el).color==='rgb(255, 255, 255)',overflow:el.scrollWidth>el.clientWidth+1}}""")
+                    if not layout["fits"] or not layout["white"] or layout["overflow"]:
+                        errors.append(f"{route} {width}: partner heading layout {name.text_content()}")
             if route=="/":
                 # Equal-width navigation is a separate contract from page overflow.
                 # Check card geometry rather than merely counting grid tracks.
