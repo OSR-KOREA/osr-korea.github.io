@@ -54,3 +54,10 @@ PR #12 병합 시각: 2026-12-06 11:12:52 KST. 문서와 복구 도구 및 시�
 - 새 GitHub Actions 운영점검 보고서 schema v3는 repository, run_id, run_attempt, event, ref를 execution 필드에 기록한다. 허용된 main 실행이 아니거나 유효한 실행 문맥이 없으면 전체 FAIL. 로컬 생성 v2는 기존 호환성을 유지하지만 실행 식별 근거가 없다.
 - 대조 도구는 v3의 정확한 실행 및 재실행 회차가 현재 조회한 메타데이터와 일치해야 CONSISTENT_INPUTS를 반환한다. v2는 기존 항목만 대조하고 execution_binding_matches는 false로 유지한다. v1은 미확인으로 분류한다. v3 일치도 아티팩트 출처, Pages 배포 또는 정상 후보 승인에 해당하지 않는다.
 - 합성 시험으로 잘못된 실행 ID·재실행 회차·저장소·이벤트·브랜치·누락 문맥 및 구형 보고서를 검증한다. 신규 PR 병합 이후 동일 SHA 운영점검 및 실제 v3 아티팩트 검증을 별도 수행한다.
+
+## 7. PR #15 병합 및 실제 V3 보고서 실증 (2026-12-06 14:24 KST)
+- [PR #15](https://github.com/OSR-KOREA/osr-korea.github.io/pull/15) 필수 4종 및 복구 검사 성공 후 main 3164a41e02e381c2558410a1bdc65ccd006b4676 병합. 복구 27개·보고서 20개 합성시험 성공.
+- 동일 SHA [운영 도메인 검사 47612917716](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47612917716) 성공. 실제 로그와 다운로드 JSON 모두 정책 8개, 공개 소스 125개(의심 노출 0건), 배포 일치 41개, 공개 페이지 29개, 링크 78/78, 5종 성공 및 PASS를 확인.
+- [아티팩트 15971968630](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47612917716/artifacts/15971968630)을 GitHub 연결 도구에서 실제 ZIP 다운로드. 1486바이트, SHA-256 60646d18664475f249372b4b6b3ad4737c2d4efec0a9d1c754b35339a1fa973d가 API 메타데이터와 정확히 일치. ZIP CRC 정상, JSON·Markdown 2개 파일 확인. JSON schema 3, 실행 47612917716/회차 1, main push, 동일 SHA, 2026-12-06 14:24:42 KST 확인. 아티팩트 보존 만료 예정 2027-01-05 14:24:42 KST.
+- 도구의 신규 ZIP 모드는 `--archive /tmp/osr-live-public-health.zip --artifact-json /tmp/artifact.json`을 기존 `--report` 대신 사용한다. artifact.json은 해당 아티팩트의 GitHub API 단일 객체(목록 전체 아님)이다. 4MiB 압축 크기 및 파일당 1MiB 제한, 정확한 두 파일명·SHA256·크기·저장소 ID·run ID·SHA·main·미만료 검증. 압축 해제 파일을 생성하지 않는다. 불일치/변조/누락은 UNVERIFIED. `archive_digest_and_identity_match`는 제공된 메타데이터와 ZIP의 일치만 의미한다. 오프라인 메타데이터는 신뢰되지 않으며 출처/배포/승인을 자동 확정하지 않는다.
+- 운영자가 실제 GitHub에서 내려받은 위 아카이브의 무결성은 확인했지만, 신규 CLI의 실제 API 실행과 GitHub Pages 배포 기록, 관리자 수동 복구 승인, 별도 RE:CARE 및 DB 업무 기능은 아직 검증하지 않았다. 자동 복구 및 강제 푸시 금지.
