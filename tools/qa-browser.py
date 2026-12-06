@@ -41,6 +41,37 @@ with sync_playwright() as p:
                     if toggle.get_attribute("aria-expanded")!="true": errors.append(f"{route}: menu")
                     page.keyboard.press("Escape")
                     if toggle.get_attribute("aria-expanded")!="false": errors.append(f"{route}: Escape")
+            if route=="/events/":
+                records=page.locator("#education-records .education-record")
+                if records.count()!=8 or records.locator(".education-record-body li").count()!=24:
+                    errors.append(f"{route} {width}: education archive count mismatch")
+                if records.evaluate_all("(items)=>items.map(el=>el.id)")!=[f"education-{year}" for year in range(2026,2018,-1)]:
+                    errors.append(f"{route} {width}: education archive order mismatch")
+                if "연구소의 단독 주최·주관 실적을 의미하지 않습니다" not in page.locator("#education-records").inner_text():
+                    errors.append(f"{route} {width}: missing attribution qualification")
+                if page.evaluate("(window.OSR_EVENTS||[]).filter(x=>x.id.startsWith('education-record-')).length")!=24:
+                    errors.append(f"{route} {width}: searchable event records mismatch")
+                page.locator("#year").select_option("2026")
+                if page.locator("#list .event").count()!=3:
+                    errors.append(f"{route} {width}: 2026 archive filter mismatch")
+                page.locator("#year").select_option("")
+                first=records.first
+                if first.get_attribute("open") is None:
+                    errors.append(f"{route} {width}: latest year should be open")
+                last=records.last
+                last.locator("summary").click()
+                if last.get_attribute("open") is None or not last.locator(".education-record-body").is_visible():
+                    errors.append(f"{route} {width}: archive expansion failed")
+            if route=="/history/":
+                links=page.locator("#education-timeline a").evaluate_all("(items)=>items.map(el=>el.getAttribute('href'))")
+                if links!=[f"/events/#education-{year}" for year in range(2019,2027)]:
+                    errors.append(f"{route} {width}: education timeline links mismatch")
+            if route=="/members/jo/":
+                for section,count in (("career",20),("qualifications",24),("publications",2),("honors",8)):
+                    if page.locator("#"+section+" .expert-records li").count()!=count:
+                        errors.append(f"{route} {width}: incorrect profile records {section}")
+                if page.locator("#activities .portal-card").count()!=6:
+                    errors.append(f"{route} {width}: incomplete expedition records")
             if route=="/partners/":
                 cards=page.locator(".network-core-card")
                 names=cards.locator(".network-core-top > h3.network-core-name")

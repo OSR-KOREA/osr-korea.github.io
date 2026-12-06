@@ -78,6 +78,20 @@ with sync_playwright() as pw:
                         if p.locator('#'+section).count()!=1: errors.append(f'{route} {width}: missing profile section {section}')
                     if p.locator('.expert-intro strong').count()!=1 or '전문위원' not in p.locator('.expert-intro strong').inner_text(): errors.append(f'{route} {width}: expert role missing')
                     if p.locator('.expert-intro img.expert-avatar').count()!=1: errors.append(f'{route} {width}: expert character image missing')
+                if route=='/members/jo/':
+                    for section,count in (('career',20),('qualifications',24),('publications',2),('honors',8)):
+                        if p.locator('#'+section+' .expert-records li').count()!=count:
+                            errors.append(f'{route} {width}: incorrect record count {section}')
+                    if p.locator('#activities .portal-card').count()!=6:
+                        errors.append(f'{route} {width}: expedition count incorrect')
+                    if p.locator('.expert-nav a').count()!=7:
+                        errors.append(f'{route} {width}: profile navigation count incorrect')
+                    if '야리가다케(3,180m)' not in p.locator('#activities').inner_text():
+                        errors.append(f'{route} {width}: latest expedition missing')
+                    if '2026년 3월 10일' not in p.locator('main').inner_text():
+                        errors.append(f'{route} {width}: profile source date missing')
+                    if p.locator('main a[href^="tel:"], main a[href^="mailto:"]').count():
+                        errors.append(f'{route} {width}: unexpected personal contact link')
                 if route=='/partners/':
                     for section in ('institutions','people','activities','join'):
                         if p.locator('#'+section).count()!=1: errors.append(f'{route} {width}: missing network section {section}')
