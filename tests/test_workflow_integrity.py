@@ -93,6 +93,18 @@ class Tests(unittest.TestCase):
                     "      - 'tools/check-recovery-evidence.py'\n      - '!tools/check-recovery-evidence.py'")
         self.assertIn("recovery evidence trigger coverage missing", self.flags())
 
+    def test_live_baseline_changes_must_trigger_operating_check(self):
+        self.mutate("osr-live-public.yml",
+                    "      - 'docs/OPERATIONS-BASELINE-V1.8.0.md'",
+                    "      - 'docs/unrelated.md'")
+        self.assertIn("live baseline trigger coverage missing", self.flags())
+
+    def test_live_recovery_trigger_cannot_be_excluded(self):
+        self.mutate("osr-live-public.yml",
+                    "      - 'tools/check-recovery-evidence.py'",
+                    "      - 'tools/check-recovery-evidence.py'\n      - '!tools/check-recovery-evidence.py'")
+        self.assertIn("live baseline trigger coverage missing", self.flags())
+
     def test_deleted_governance_workflow_fails(self):
         (self.root / ".github/workflows/osr-operation-policy.yml").unlink()
         self.assertIn("workflow file missing", self.flags())
