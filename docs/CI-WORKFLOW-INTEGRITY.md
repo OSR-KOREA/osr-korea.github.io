@@ -27,6 +27,7 @@
 - 운영 도메인 검증은 정책·노출 검사·배포 파일·공개 HTTPS·자원 링크의 증빙을 누락 없이 운영자 보고서로 기록하고, 실패 시에도 보고 파일을 남김.
 - **운영보고서 단계 상태 위조 방지:** `--outcome-policy`·`--outcome-exposure`·`--outcome-revision`·`--outcome-public`·`--outcome-links`가 실제 `steps.check_*.outcome`에 연결됐는지 점검. 임의 `success` 하드코딩, 체크 ID 삭제·중복, 필수 판정 인자 제거를 탐지한다.
 - **운영 프로브의 실제 실패 전파 보장:** 5개 점검의 `shell: bash`와 `set -o pipefail` 선행 선언을 필수로 검사한다. 필수 명령을 `| tee`로 기록하면서 뒤쪽 명령의 종료코드만 반영하거나, `set +o pipefail`·`set +e`·`|| true`로 실패를 무시하는 구성을 차단한다. Bash 실행 계약시험은 실패한 Python 프로브가 `tee`에 가려지는 상황을 직접 재현한다.
+- 복구 증빙 관련 도구/시험 PR·push 경로 및 보고서 시험 명령 보호, 운영 기준선·복구 도구 변경 후 main push에서 실제 운영점검을 실행하도록 하는 경로를 보호한다. 기존 예약 주기와 읽기 전용 권한은 유지한다.
 - YAML 중복 키와 구문 오류로 서로 다른 도구가 다르게 해석하는 상황을 실패 처리.
 
 ## 2. 검사 실행 체계
@@ -34,7 +35,7 @@
 - 새 독립 검사: `OSR workflow integrity / integrity` — 모든 Pull Request에서 실행.
 - 기존 검사 보완: `OSR operational governance / osr-policy-check` 안에서도 같은 무결성 검사를 먼저 실행. 독립 워크플로 파일을 막 추가한 PR에서도 운영 정책 검사 경로를 통해 검증 가능.
 - YAML 파서는 `PyYAML==6.0.2`로 버전 고정하고 **BaseLoader**로 `on` 필드의 잘못된 불리언 변환을 방지.
-- 테스트: `tests/test_workflow_integrity.py`, **41개 변조·설정 회귀 계약시험**.
+- 테스트: `tests/test_workflow_integrity.py`, **44개 변조·설정 회귀 계약시험(PR #16 기준)**. 후속 기준선·복구 변경 시 운영 도메인 검사 트리거를 보호하는 시험 2개 추가(후속 PR 검증 결과 별도 확인).
 - 데이터 처리: 공개 워크플로 파일·소스 코드만 읽음. 방문자 정보, 사용자 IP, 쿠키, 인증 정보, GitHub 비밀키 값에 접근하지 않음.
 - 결제나 유료 외부 서비스 연결 없음. 기존 GitHub Actions 실행 범위 안에서 수행.
 

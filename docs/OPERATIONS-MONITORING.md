@@ -15,6 +15,8 @@
 
 ## 2. 정기점검 및 배포점검
 
+- 운영 기준선과 복구 도구 변경도 main push 실제 도메인 검증 대상에 포함하도록 후속 개선한다. 변경 후 동일 SHA 증빙을 확보하며 과거 PASS를 승계하지 않는다. [기준선](OPERATIONS-BASELINE-V1.8.0.md) 참조.
+
 | 점검 | 주기·실행 조건 | 범위 | 증빙 |
 |---|---|---|---|
 | 복구 영향 분석(수동) | 운영 승인 전 후보 SHA 입력 시만 실행 | 후보와 현재 소스 간 변경 파일·보안 영향 분류(코드·DB·배포 미수정) | [rollback impact preview](https://github.com/OSR-KOREA/osr-korea.github.io/actions/workflows/osr-rollback-preview.yml), JSON·Markdown(30일) |
