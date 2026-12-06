@@ -260,6 +260,17 @@ def inspect(root: Path):
                        step.get("if") == "always()" for step in steps if isinstance(step, dict)):
                 issues.append(prefix + "rollback report artifact required on all results")
         if filename == "osr-live-public.yml":
+            required_live_paths = {"tools/report-live-operations.py",
+                                   "tools/check-recovery-evidence.py",
+                                   "tools/preview-rollback.py",
+                                   "tests/test_rollback_preview.py",
+                                   "docs/OPERATIONS-BASELINE-V1.8.0.md"}
+            live_push = events.get("push")
+            live_paths = live_push.get("paths") if isinstance(live_push, dict) else None
+            if (not isinstance(live_paths, list)
+                    or any(not isinstance(item, str) or item.startswith("!") for item in live_paths)
+                    or not required_live_paths.issubset(live_paths)):
+                issues.append(prefix + "live baseline trigger coverage missing")
             joined = "\n".join(str(step.get("run", "")) for step in steps if isinstance(step, dict))
             for needed in ('--policy ', '--exposure ', '--revision ', '--public ', '--links ', '--json ', '--md ',
                            '--outcome-policy ', '--outcome-exposure ', '--outcome-revision ',
