@@ -61,6 +61,44 @@ class RollbackPreviewTests(unittest.TestCase):
         self.assertFalse(report["candidate_proven_healthy"])
         self.assertTrue(report["approval_required"])
 
+    def test_forward_and_rollback_directions_are_distinct(self):
+        report = preview.collect(self.repo, self.base, self.head)
+        self.assertEqual(report["schema_version"], 2)
+        self.assertEqual(report["comparison_direction"], "candidate_to_current")
+        self.assertEqual(report["rollback_direction"], "current_to_candidate")
+        paths = {x["path"]: (x["change"], x["rollback_change"])
+                 for x in report["changes"]}
+        self.assertEqual(paths["index.html"], ("D", "A"))
+        self.assertEqual(paths["assets/photo.webp"], ("A", "D"))
+        self.assertEqual(paths["cms/config.js"], ("M", "M"))
+        self.assertEqual(preview.REVERSE_CHANGE["T"], "T")
+        rendered = preview.markdown(report)
+        self.assertIn("후보→현재", rendered)
+        self.assertIn("현재→후보", rendered)
+        self.assertIn("| D | A | index.html |", rendered)
+        self.assertIn("| A | D | assets/photo.webp |", rendered)
+
+    def test_cli_refuses_existing_json_without_touching_it(self):
+        out = Path(self.tmp.name) / "existing"
+        out.mkdir()
+        existing = out / "preview.json"
+        existing.write_text("preserve me", encoding="utf-8")
+        process, _, path_md = self.run_cli(out=out)
+        self.assertEqual(process.returncode, 2)
+        self.assertIn("overwrite refused", process.stderr)
+        self.assertEqual(existing.read_text(encoding="utf-8"), "preserve me")
+        self.assertFalse(path_md.exists())
+
+    def test_cli_refuses_existing_markdown_before_creating_json(self):
+        out = Path(self.tmp.name) / "existing"
+        out.mkdir()
+        existing = out / "preview.md"
+        existing.write_text("preserve me", encoding="utf-8")
+        process, path_json, _ = self.run_cli(out=out)
+        self.assertEqual(process.returncode, 2)
+        self.assertEqual(existing.read_text(encoding="utf-8"), "preserve me")
+        self.assertFalse(path_json.exists())
+
     def test_same_candidate_and_current_has_no_changes(self):
         report = preview.collect(self.repo, self.head, self.head)
         self.assertEqual(report["status"], "NO_CHANGES")
