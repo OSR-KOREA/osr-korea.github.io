@@ -41,6 +41,27 @@ with sync_playwright() as p:
                     if toggle.get_attribute("aria-expanded")!="true": errors.append(f"{route}: menu")
                     page.keyboard.press("Escape")
                     if toggle.get_attribute("aria-expanded")!="false": errors.append(f"{route}: Escape")
+            if route in ("/","/history/","/events/"):
+                chart=page.locator(".osr-action-chart")
+                if chart.count()!=1:
+                    errors.append(f"{route} {width}: missing activity action graph")
+                else:
+                    source=json.loads(Path("events/activity-records.json").read_text(encoding="utf-8"))["records"]
+                    for metric,maximum in (("people",4000),("count",120)):
+                        chart.locator(f"input[value='{metric}']").check()
+                        panel=chart.locator(f"[data-series='{metric}']")
+                        bars=panel.locator("a.osr-action-year")
+                        expected=[sum((r["people"] or 0) if metric=="people" else 1 for r in source if r["year"]==y) for y in range(2019,2027)]
+                        if not panel.is_visible() or bars.count()!=8:
+                            errors.append(f"{route} {width}: metric switch failed {metric}")
+                        else:
+                            for i,bar in enumerate(bars.all()):
+                                info=bar.evaluate("""el=>{const t=el.querySelector('.osr-action-track').getBoundingClientRect(),f=el.querySelector('.osr-action-fill').getBoundingClientRect();return {value:Number(el.dataset.value),ratio:innerWidth<=700?f.width/t.width:f.height/t.height,href:el.getAttribute('href')}}""")
+                                if info["value"]!=expected[i] or abs(info["ratio"]-expected[i]/maximum)>0.006 or info["href"]!=f"/events/?year={2019+i}#activity-posts":
+                                    errors.append(f"{route} {width}: chart data/geometry/link mismatch {metric} {i}")
+                    chart.locator("input[value='people']").check()
+                    if page.evaluate("document.documentElement.scrollWidth>innerWidth+1"):
+                        errors.append(f"{route} {width}: graph overflow")
             if route=="/events/":
                 bars=page.locator(".activity-bars li")
                 expected=[977,590,1425,2413,4041,2340,3764,2637]
