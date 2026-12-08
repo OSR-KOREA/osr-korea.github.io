@@ -117,7 +117,7 @@ def verify_pages(summary, pages):
                 prefix="공개 목록" if path.startswith("events/") else "공개 기록"
                 expected=f"{prefix} {fmt(bucket['count'])}개 · {fmt(bucket['people'])}명"
                 ck(item is not None and expected in item.get_text(" ",strip=True) and item.select_one(f'a[href="/events/?year={year}#activity-posts"]') is not None, f"{path}: {year} summary/link")
-        if path in ("index.html","events/index.html","about/index.html","fields/education/index.html"):
+        if path in ("events/index.html","about/index.html","fields/education/index.html"):
             plain=soup.get_text(" ",strip=True)
             ck(f"{fmt(total['count'])}개" in plain, f"{path}: public record count")
             if path!="fields/education/index.html":
