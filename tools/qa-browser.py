@@ -59,6 +59,21 @@ with sync_playwright() as p:
                                 info=bar.evaluate("""el=>{const t=el.querySelector('.osr-action-track').getBoundingClientRect(),f=el.querySelector('.osr-action-fill').getBoundingClientRect();return {value:Number(el.dataset.value),ratio:innerWidth<=700?f.width/t.width:f.height/t.height,href:el.getAttribute('href')}}""")
                                 if info["value"]!=expected[i] or abs(info["ratio"]-expected[i]/maximum)>0.006 or info["href"]!=f"/events/?year={2019+i}#activity-posts":
                                     errors.append(f"{route} {width}: chart data/geometry/link mismatch {metric} {i}")
+                    for metric in ("people","count"):
+                        chart.locator(f"input[value='theme-{metric}']").check()
+                        panel=chart.locator(f"[data-series='theme-{metric}']")
+                        payload=json.loads(Path("events/activity-records.json").read_text(encoding="utf-8"))
+                        topics=[t["id"] for t in payload["themes"]]
+                        expected=[sum((r["people"] or 0) if metric=="people" else 1 for r in source if r["theme"]==t) for t in topics]
+                        maximum=int(panel.get_attribute("data-maximum"))
+                        bars=panel.locator("a.osr-topic-link")
+                        if not panel.is_visible() or bars.count()!=len(topics) or sum(expected)!=(17624 if metric=="people" else 616):
+                            errors.append(f"{route} {width}: topic chart coverage {metric}")
+                        else:
+                            for i,bar in enumerate(bars.all()):
+                                info=bar.evaluate("""el=>{const t=el.querySelector('.osr-topic-track').getBoundingClientRect(),f=el.querySelector('.osr-topic-fill').getBoundingClientRect();return {value:Number(el.dataset.value),ratio:f.width/t.width,href:el.getAttribute('href'),theme:el.dataset.theme}}""")
+                                if info["theme"]!=topics[i] or info["value"]!=expected[i] or abs(info["ratio"]-expected[i]/maximum)>0.008 or info["href"]!=f"/events/?year=all&theme={topics[i]}#activity-posts":
+                                    errors.append(f"{route} {width}: topic chart data/geometry/link mismatch {metric} {i}")
                     chart.locator("input[value='people']").check()
                     if page.evaluate("document.documentElement.scrollWidth>innerWidth+1"):
                         errors.append(f"{route} {width}: graph overflow")

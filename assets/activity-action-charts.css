@@ -36,3 +36,14 @@
 #main .osr-activity-hero .osr-action-metrics>div{background:#fff;border-color:#d6e1d7;border-top-color:#8fc4a0}
 #main .osr-activity-hero .subnav a{color:#fff;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:700px){#main .osr-action-home{padding-block:20px 6px}#main .osr-action-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#main .osr-action-metrics>div{padding:9px}#main .osr-action-bars{grid-template-columns:minmax(0,1fr);gap:2px}#main a.osr-action-year{grid-template-columns:46px minmax(0,1fr) 52px;grid-template-rows:minmax(44px,auto);gap:6px;padding:0 4px;justify-items:start}#main .osr-action-year-label{grid-column:1;grid-row:1}#main .osr-action-track{grid-column:2;grid-row:1;max-width:none;height:22px;justify-content:flex-start;align-items:stretch}#main .osr-action-fill{width:var(--ratio);height:100%;border-radius:5px}#main .osr-action-number{grid-column:3;grid-row:1;justify-self:end}#main .osr-activity-hero .subnav{gap:8px 12px}}
+
+#main .osr-action-controls>input[value="theme-people"]:checked~.osr-action-series[data-series="theme-people"],#main .osr-action-controls>input[value="theme-count"]:checked~.osr-action-series[data-series="theme-count"]{display:block}
+#main .osr-topic-bars{list-style:none;padding:0;margin:0;display:grid;gap:5px}
+#main .osr-topic-bars li{min-width:0;margin:0;padding:0}
+#main a.osr-topic-link{display:grid;grid-template-columns:minmax(145px,190px) minmax(0,1fr) 70px;align-items:center;gap:10px;min-height:44px;padding:5px;border:1px solid transparent;border-radius:7px;color:#234633;text-decoration:none}
+#main a.osr-topic-link:hover,#main a.osr-topic-link:focus-visible{border-color:#326a48;background:#eff5ef;outline:2px solid #326a48;outline-offset:1px;text-decoration:underline}
+#main .osr-topic-label{font-size:14px;font-weight:750;line-height:1.5;overflow-wrap:anywhere}
+#main .osr-topic-track{display:flex;align-items:stretch;height:25px;background:#e9f0e9;border-radius:5px;overflow:hidden;min-width:0}
+#main .osr-topic-fill{display:block;width:var(--ratio);background:#3f7456;border-radius:5px}
+#main .osr-topic-number{text-align:right;font-size:15px;font-variant-numeric:tabular-nums}
+@media(max-width:700px){#main a.osr-topic-link{grid-template-columns:minmax(92px,122px) minmax(0,1fr) 52px;gap:6px;padding:4px 2px}#main .osr-topic-label{font-size:12px}#main .osr-topic-number{font-size:13px}#main .osr-topic-track{height:20px}#main .osr-action-controls>label{margin-right:4px;padding-right:5px}}
