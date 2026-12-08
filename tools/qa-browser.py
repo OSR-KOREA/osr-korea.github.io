@@ -258,6 +258,29 @@ with sync_playwright() as p:
             if route=="/events/" and page.locator(f"#education-{future_year}").count()!=1:
                 errors.append("generated future event card missing")
             page.close()
+    # Home news strip: media only, including remote success and failure.
+    for width in (320,768,1440):
+        for mode in ("media","failure"):
+            page=browser.new_page(viewport={"width":width,"height":900})
+            requests=[]
+            def home_api(route):
+                body="window.OSRCMS={safe:v=>v||null,publicRows:async k=>{window.qaKinds=(window.qaKinds||[]).concat(k);"+("throw Error('offline');" if mode=="failure" else "return [1,2,3].map(i=>({id:'qa-'+i,kind:'media',title:'QA media '+i,event_date:'2026-01-0'+i,status:'published',organizer:'QA '+i,source_url:'https://example.invalid/'}));")+"}};"
+                route.fulfill(content_type="application/javascript",body=body)
+            page.route("**/cms/api.js?*",home_api)
+            page.goto(base+"/",wait_until="networkidle")
+            strip=page.locator("#cms-home")
+            if strip.locator(":scope > section").count()!=1 or strip.locator("h2").inner_text()!="언론에 비친 OSR" or page.evaluate("window.qaKinds")!=["media"]:
+                errors.append(f"home media-only {width} {mode}: section or fetch mismatch")
+            if strip.locator("a[href='/media/']").count()!=1 or strip.locator(".cms-card").count()!=(3 if mode=="media" else 0):
+                errors.append(f"home media-only {width} {mode}: cards or link mismatch")
+            if mode=="media":
+                grid=strip.locator(".home-media-grid")
+                columns=grid.evaluate("el=>getComputedStyle(el).gridTemplateColumns.split(' ').length")
+                if columns!=(3 if width>900 else 2 if width>600 else 1):
+                    errors.append(f"home media-only {width}: columns")
+            if page.evaluate("document.documentElement.scrollWidth>innerWidth+1"):
+                errors.append(f"home media-only {width} {mode}: overflow")
+            page.close()
     browser.close()
 server.shutdown()
 print(json.dumps({"checks":len(paths)*5,"errors":errors},ensure_ascii=False,indent=2))
