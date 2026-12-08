@@ -130,6 +130,8 @@ def main():
     if args.self_test or args.fingerprint:
         require(not args.manifest and not args.output,"Choose one operation")
         result=self_test(raw,pages) if args.self_test else {"baseSha256":digest(raw),**aggregate(parse(raw))}
+        if args.self_test:
+            result["snapshotTests"]=runpy.run_path(str(Path(__file__).with_name("activity-snapshot.py")))["self_test"](raw)
         print(json.dumps(result,ensure_ascii=False,indent=2))
         return
     require(args.manifest is not None,"Provide --manifest, --fingerprint, or --self-test")
