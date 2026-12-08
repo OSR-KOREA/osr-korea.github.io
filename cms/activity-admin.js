@@ -86,5 +86,84 @@ async function open({root,back,authorized,btn,say}){
  panel.append(e('h2','공개 교육·행사 실적 변경 검토'),e('p','현재 공개 기록 '+fmt(base.records.length)+'개 · 기준일 '+base.sourceDate),e('p','개인정보·원자료·내부 검토증적은 입력하지 마세요. 이 화면은 로컬 검토 요청 파일만 생성하며 공개 승인, DB 저장 또는 배포 기능이 아닙니다. 화면을 나가면 미저장 후보가 사라집니다.'),btn('콘텐츠 관리로 돌아가기',()=>{if(!pending.size||confirm('작성한 후보를 종료하시겠습니까?'))back()}),message,form,preview);
  filter();mode();root.replaceChildren(panel);report();say('공개 실적 변경 후보 작성 화면');
 }
-window.OSRActivityAdmin=Object.freeze({open});
+
+const FORMAT='osr-public-activity-snapshot-v1',MAX_BYTES=16*1024*1024;
+const exactKeys=(obj,keys)=>obj&&typeof obj==='object'&&!Array.isArray(obj)&&Object.keys(obj).length===keys.length&&keys.every(k=>Object.hasOwn(obj,k));
+const hashBytes=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');
+function validateData(bytes){
+ require(bytes.byteLength<=MAX_BYTES,'공개 자료 크기 한도 초과');
+ const d=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+ require(exactKeys(d,['sourceDate','records','themes','themeMethod'])&&validDate(d.sourceDate)&&Array.isArray(d.records)&&d.records.length&&Array.isArray(d.themes)&&d.themes.length&&typeof d.themeMethod==='string'&&d.themeMethod.trim(),'공개 실적 자료 구조 오류');
+ require(d.themes.every(t=>exactKeys(t,['id','label','description'])&&typeof t.id==='string'&&/^[a-z][a-z0-9-]*$/.test(t.id)&&typeof t.label==='string'&&t.label.trim()&&typeof t.description==='string'),'주제 정의 오류');
+ const themes=new Map(d.themes.map(t=>[t.id,t.label])),seen=new Set();
+ require(themes.size===d.themes.length,'주제 중복');
+ for(const row of d.records){validRow(row,themes,d.sourceDate);require(!seen.has(row.id),'실적 ID 중복');seen.add(row.id)}
+ require(Number.isSafeInteger(totals(d.records).people),'집계 범위 초과');
+ return d;
+}
+function encodeBytes(bytes){const view=new Uint8Array(bytes);let binary='';for(let i=0;i<view.length;i+=32768)binary+=String.fromCharCode(...view.subarray(i,i+32768));return btoa(binary)}
+async function verifySnapshot(packageData){
+ require(exactKeys(packageData,['format','createdAt','sourceSha256','sourceDate','payloadBase64'])&&packageData.format===FORMAT,'지원하지 않는 백업 형식');
+ require(typeof packageData.payloadBase64==='string'&&packageData.payloadBase64.length<=Math.ceil(MAX_BYTES/3)*4&&/^[A-Za-z0-9+/]*={0,2}$/.test(packageData.payloadBase64)&&packageData.payloadBase64.length%4===0,'백업 데이터 형식 또는 크기 오류');
+ const bytes=Uint8Array.from(atob(packageData.payloadBase64),c=>c.charCodeAt(0));
+ require(encodeBytes(bytes)===packageData.payloadBase64,'백업 인코딩 오류');
+ const hash=await hashBytes(bytes);
+ require(hash===packageData.sourceSha256,'백업 무결성 오류: SHA-256 불일치');
+ const data=validateData(bytes);
+ require(data.sourceDate===packageData.sourceDate,'백업 자료 기준일 불일치');
+ return {data,hash};
+}
+function groups(rows,key){const result=new Map();for(const r of rows){if(!result.has(r[key]))result.set(r[key],[]);result.get(r[key]).push(r)}return result}
+async function backup({root,back,authorized,btn,say}){
+ require(authorized(),'최고관리자 권한 또는 세션 확인 필요');
+ const generation=window.OSRCMS.sessionGeneration(),res=await fetch('/events/activity-records.json',{cache:'no-store',credentials:'omit'});
+ if(!res.ok)throw Error('공개 실적 조회 실패');
+ const bytes=await res.arrayBuffer(),base=validateData(bytes),hash=await hashBytes(bytes);
+ require(authorized()&&window.OSRCMS.sessionGeneration()===generation,'세션이 변경되었습니다.');
+ const panel=e('section');panel.id='activity-backup-panel';panel.className='cms-panel';
+ const active=()=>authorized()&&window.OSRCMS.sessionGeneration()===generation&&root.contains(panel);
+ const message=e('p');message.id='activity-backup-status';message.setAttribute('role','status');
+ const result=e('section');result.id='activity-backup-result';
+ const file=e('input');file.type='file';file.accept='.json,application/json';file.id='activity-backup-file';
+ const label=e('label','비교할 공개 실적 백업 JSON');label.htmlFor=file.id;
+ const current=totals(base.records);
+ const line=(a,b)=>'기록 '+fmt(a.count)+' → '+fmt(b.count)+'개 · 인원 '+fmt(a.people)+' → '+fmt(b.people)+'명 · 미기재 '+fmt(a.missing)+' → '+fmt(b.missing)+'개';
+ const exportButton=btn('공개 실적 백업 JSON 저장',()=>{
+  require(active(),'관리자 세션이 종료되었습니다.');
+  const pack={format:FORMAT,createdAt:new Date().toISOString(),sourceSha256:hash,sourceDate:base.sourceDate,payloadBase64:encodeBytes(bytes)};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(pack,null,2)+'\n'],{type:'application/json'}));
+  const a=e('a');a.href=url;a.download='osr-activity-snapshot-'+base.sourceDate+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  message.textContent='백업 파일 생성 · 별도 보호된 업무 공간에 보관하세요.';
+ });
+ const compareButton=btn('무결성 검사 및 복구 영향 비교',async()=>{
+  result.replaceChildren();message.textContent='';
+  try{
+   require(active(),'관리자 세션이 종료되었습니다.');
+   const chosen=file.files[0];require(chosen&&chosen.size<=Math.ceil(MAX_BYTES/3)*4+65536,'백업 파일 선택 또는 크기 확인');
+   const pack=JSON.parse(await chosen.text()),verified=await verifySnapshot(pack);
+   require(active(),'관리자 세션이 종료되었습니다.');
+   const old=verified.data,a=new Map(base.records.map(r=>[r.id,r])),b=new Map(old.records.map(r=>[r.id,r]));
+   const added=[...b.keys()].filter(k=>!a.has(k)).sort(),removed=[...a.keys()].filter(k=>!b.has(k)).sort(),updated=[...a.keys()].filter(k=>b.has(k)&&fields.some(f=>a.get(k)[f]!==b.get(k)[f])).sort();
+   result.append(e('h3','복구 영향 검토 (미적용)'),e('p','현재 기준일 '+base.sourceDate+' → 백업 기준일 '+old.sourceDate),e('p',line(current,totals(old.records))),e('p','복구 시 추가 '+fmt(added.length)+'개 · 제외 '+fmt(removed.length)+'개 · 수정 '+fmt(updated.length)+'개'),e('p',verified.hash===hash?'현재 원본과 바이트 동일':'현재 원본과 바이트 다름'),e('p',JSON.stringify(base.themes)===JSON.stringify(old.themes)&&base.themeMethod===old.themeMethod?'분류 정의 동일':'분류 정의 변경 · 별도 검토 필요'));
+   if(old.sourceDate<base.sourceDate)result.append(e('p','이전 기준일 자료입니다. 공개 제외 사유와 복구 권한을 다시 확인해야 합니다.'));
+   for(const [heading,ids] of [['복구 시 추가 ID',added],['복구 시 제외 ID',removed],['복구 시 수정 ID 및 필드',updated]]){
+    const detail=e('details'),summary=e('summary',heading+' '+fmt(ids.length)+'개'),list=e('ul');
+    for(const k of ids)list.append(e('li',k+(heading.startsWith('복구 시 수정')?' · '+fields.filter(f=>a.get(k)[f]!==b.get(k)[f]).join(', '):'')));
+    detail.append(summary,list);result.append(detail);
+   }
+   for(const [key,title] of [['year','연도별 집계'],['theme','주제별 집계']]){
+    const x=groups(base.records,key),y=groups(old.records,key),detail=e('details');detail.append(e('summary',title));
+    const list=e('ul');for(const k of [...new Set([...x.keys(),...y.keys()])].sort())list.append(e('li',String(k)+' · '+line(totals(x.get(k)||[]),totals(y.get(k)||[]))));detail.append(list);result.append(detail);
+   }
+   message.textContent='무결성 검사 통과 · 복구 검토만 완료 (승인·복구 아님)';
+  }catch(err){if(active()){result.replaceChildren();message.textContent='검토 실패: '+err.message}}
+ });
+ file.addEventListener('change',()=>{result.replaceChildren();message.textContent='';});
+ const actions=e('div');actions.className='cms-actions';actions.append(exportButton,btn('콘텐츠 관리로 돌아가기',back));
+ const form=e('div');form.className='cms-form';form.append(label,file,compareButton);
+ panel.append(e('h2','공개 실적 백업·복구 검토'),e('p','공개 기록 '+fmt(current.count)+'개 · 기록상 인원 '+fmt(current.people)+'명 · 기준일 '+base.sourceDate),e('p','공개 실적 JSON만 백업합니다. 해시는 손상 확인용이며 진본·공개 승인을 보장하지 않습니다. 선택한 백업은 이 브라우저에서만 읽고 업로드하지 않습니다. 자동 복구·DB 쓰기·공개는 제공하지 않습니다.'),actions,message,form,result);
+ root.replaceChildren(panel);say('공개 실적 백업 및 복구 영향 검토');
+}
+
+window.OSRActivityAdmin=Object.freeze({open,backup});
 })();
