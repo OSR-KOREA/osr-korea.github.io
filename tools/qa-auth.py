@@ -1,5 +1,5 @@
 """Isolated browser auth regression: no real credentials or production writes."""
-import http.server, threading, json, csv, base64, time
+import http.server, threading, json, csv, base64, time, hashlib
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -9,7 +9,7 @@ threading.Thread(target=server.serve_forever,daemon=True).start()
 base=f"http://127.0.0.1:{server.server_port}"
 with sync_playwright() as p:
     browser=p.chromium.launch()
-    for scenario in ("logout_failure","logout_pending","unauthorized","expiry","idle","warning","purge_history","editor_no_purge","analytics","contact","invalid_credentials","no_admin_role","invalid_session","editor_contact_denied","mfa_legacy","mfa_verified","mfa_blocked","mfa_enroll_cancel","mfa_enroll_pending_cancel","mfa_backup","mfa_editor_no_backup","mfa_first","mfa_editor_no_first"):
+    for scenario in ("activity_owner","activity_editor","logout_failure","logout_pending","unauthorized","expiry","idle","warning","purge_history","editor_no_purge","analytics","contact","invalid_credentials","no_admin_role","invalid_session","editor_contact_denied","mfa_legacy","mfa_verified","mfa_blocked","mfa_enroll_cancel","mfa_enroll_pending_cancel","mfa_backup","mfa_editor_no_backup","mfa_first","mfa_editor_no_first"):
         page=browser.new_page()
         state={"reject":False,"factor_ops":[],"role_calls":0}
         factor_id="22222222-2222-4222-8222-222222222222"
@@ -64,7 +64,7 @@ with sync_playwright() as p:
                 state["role_calls"]+=1
                 if scenario in ("mfa_verified","mfa_backup","mfa_editor_no_backup") and route.request.headers.get("authorization")!="Bearer "+aal2_token:
                     return route.fulfill(status=403,body="AAL2 required")
-                data=[] if scenario=="no_admin_role" else [{"role":"editor" if scenario in ("editor_no_purge","editor_contact_denied","mfa_editor_no_backup","mfa_editor_no_first") else "owner"}]
+                data=[] if scenario=="no_admin_role" else [{"role":"editor" if scenario in ("activity_editor","editor_no_purge","editor_contact_denied","mfa_editor_no_backup","mfa_editor_no_first") else "owner"}]
             elif "/rest/v1/osr_purge_log" in url:
                 data=[{"run_at":"2026-12-04T00:00:00Z","purged_count":3}]
             elif "/rest/v1/osr_daily_views" in url:
@@ -78,7 +78,11 @@ with sync_playwright() as p:
             else:
                 data=[]
             route.fulfill(status=200,content_type="application/json",body=json.dumps(data))
-        page.route("https://*.supabase.co/**",mock)
+        def guard_mock(route):
+            if scenario in ("activity_owner","activity_editor") and "/rest/v1/" in route.request.url:
+                assert route.request.method=="GET","Unexpected activity write"
+            mock(route)
+        page.route("https://*.supabase.co/**",guard_mock)
         if scenario in ("analytics","contact","editor_contact_denied","mfa_legacy","mfa_verified","mfa_blocked","mfa_enroll_cancel","mfa_backup","mfa_editor_no_backup","mfa_first","mfa_editor_no_first"):
             def test_config(route):
                 response=route.fetch()
@@ -196,6 +200,36 @@ with sync_playwright() as p:
             continue
         page.locator("#cms-admin").wait_for(state="visible")
         page.get_by_role("button",name="로그아웃",exact=True).wait_for()
+        if scenario in ("activity_owner","activity_editor"):
+            raw=Path("events/activity-records.json").read_bytes()
+            payload=json.loads(raw)
+            first=next(r for r in payload["records"] if r["people"] is not None)
+            page.get_by_role("button",name="공개 실적 변경 검토",exact=True).click()
+            panel=page.locator("#activity-admin-panel")
+            panel.wait_for()
+            form=panel.locator("form")
+            form.locator("[name=op]").select_option("update")
+            form.locator("[name=search]").fill(first["id"])
+            form.locator("[name=target]").select_option(first["id"])
+            assert form.locator("[name=id]").input_value()==first["id"]
+            assert form.locator("[name=id]").get_attribute("readonly") is not None
+            form.locator("[name=people]").fill(str(first["people"]+1))
+            panel.get_by_role("button",name="변경 후보 추가",exact=True).click()
+            panel.get_by_text("변경 요청 1건",exact=False).wait_for()
+            panel.get_by_role("button",name="변경 후보 추가",exact=True).click()
+            panel.get_by_text("대상 선택 또는 후보 중복 확인",exact=True).wait_for()
+            form.locator("[name=confirmed]").check()
+            with page.expect_download() as download:
+                panel.get_by_role("button",name="검토 요청 JSON 저장",exact=True).click()
+            manifest=json.loads(Path(download.value.path()).read_text(encoding="utf-8"))
+            assert manifest=={"baseSha256":hashlib.sha256(raw).hexdigest(),"sourceDate":payload["sourceDate"],"changes":[{"op":"update","id":first["id"],"record":{**first,"people":first["people"]+1}}]}
+            assert Path("events/activity-records.json").read_bytes()==raw
+            page.evaluate("()=>{const now=Date.now;Date.now=()=>now()+3601000}")
+            page.locator("#cms-login").wait_for(state="visible")
+            assert page.locator("#cms-admin").inner_html()==""
+            print("PASS",scenario)
+            page.close()
+            continue
         if scenario in ("purge_history","editor_no_purge"):
             button=page.get_by_role("button",name="개인정보 파기 이력 조회",exact=True)
             if scenario=="purge_history":
