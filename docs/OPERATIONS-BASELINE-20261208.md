@@ -8,9 +8,20 @@
 | 홈페이지 소스 | [main 23713dc](https://github.com/OSR-KOREA/osr-korea.github.io/commit/23713dc3be14e257522dacf31f1a9414048c4c61), PR #39 병합 |
 | PR #39 | 7종 성공: 워크플로 무결성, 도메인·SEO, 운영정책, 격리 MFA, 홈페이지 품질, 접근성·성능, 브라우저 QA |
 | 최신 공개 운영 | [실행 47997656699](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47997656699) 성공: 운영 정책, 인증정보 패턴, 최신 HTML·정적 자원, HTTPS·사이트맵·OG·404·RE:CARE 연결, 동일 도메인 링크, 상태 보고 |
-| 병합 후 추가 QA | [브라우저](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47997656683), [접근성·성능](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47997656568), [품질](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47997656570) 조회 시 실행 중. 종료 결과를 확인한다. [도메인·SEO](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47997656619), [격리 MFA](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47997656530), [포털](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47997656643) 성공 |
+| 병합 후 추가 QA | [브라우저](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47997656683), [접근성·성능](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47997656568), [품질](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47997656570) 모두 성공. 해당 main push 7종 전부 성공. [도메인·SEO](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47997656619), [격리 MFA](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47997656530), [포털](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47997656643) 성공 |
 | RE:CARE | [main ef4af79](https://github.com/OSR-KOREA/RECARE/commit/ef4af798f49070aae9afb548892a040e1d217a63), [별도 QA 47445904492](https://github.com/OSR-KOREA/RECARE/actions/runs/47445904492) 성공; 기존 [기능 12/12 및 axe 10조합 위반 0](https://github.com/OSR-KOREA/RECARE/actions/runs/47445496249) 증적은 해당 실행 시점의 결과 |
 | Supabase | 직전 읽기 전용 운영 조회에서 ACTIVE_HEALTHY, 공개 스키마 9개 테이블 모두 RLS 적용, 정책 16개, 보안 경고 1건(유출 비밀번호 검사 비활성), 미사용 인덱스 정보 5건. 설정·행 데이터 변경 없음. 전수 침투시험이나 실계정 검증을 의미하지 않음 |
+
+### 최신 접근성·성능 증적
+[실행 47997656568](https://github.com/OSR-KOREA/osr-korea.github.io/actions/runs/47997656568): axe 페이지·화면 조합 58개, 규칙 위반 0건. Lighthouse 로컬 실험실 3회 중앙값, 상한 2,800ms 모두 통과.
+
+| 경로 | LCP(ms) | 성능점수 | CLS |
+|---|---:|---:|---:|
+| 메인 | 2257.6 | 98 | 0 |
+| 연구자료실 | 1728.6 | 100 | 0.0056 |
+| 문의 | 1654.1 | 100 | 0 |
+
+실험실 자동 검사이며 실사용자 성능이나 수동 접근성 인증을 대신하지 않는다.
 
 ## 2. 후속 개발 산출물
 - 홈페이지 메인 금강산 세존봉 대표 사진 유지. 현장사진은 분야별·연혁 콘텐츠로 분산. 공개 실적 그래프는 주요 메뉴 아래에 배치하고 연도/주제 선택을 가로 배치한다.
