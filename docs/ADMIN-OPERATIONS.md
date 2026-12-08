@@ -30,3 +30,8 @@
 - OSR Actions: https://github.com/OSR-KOREA/osr-korea.github.io/actions
 - RECARE Actions: https://github.com/OSR-KOREA/RECARE/actions
 - 보안 설정 변경 및 파기 정책은 운영책임자 승인과 검증 기록을 남긴다.
+
+## 7. 공개 실적 집계 검증
+- 공개 정제 원본은 `events/activity-records.json`이며, 개인정보가 포함된 원자료는 저장하지 않는다. ID 중복·연도 불일치·미등록 주제·음수 인원·추가 비승인 필드는 배포 전 검증에서 실패 처리한다. 미기재는 null로 유지한다.
+- 저장소 루트에서 `python -m pip install beautifulsoup4==4.13.4` 후 `python tools/qa-activity-data.py` 실행: 전체·연도별·주제별 기록 수/인원/미기재를 자동 산출하고 메인·행사 실적·연혁·개요·교육 5개 페이지의 주요 표시값, 그래프·연도 링크를 비교한다. 브라우저 CI에서도 자동 실행한다.
+- 이 도구는 읽기 전용이며, 불일치 발견 시 담당자가 공개 범위와 기준일을 확인한 후 정적 HTML 및 기존 회귀시험을 함께 갱신해야 한다. 원자료 전체 참고 통계는 별도 승인·재검산 대상으로 유지한다. 화면 자동 생성은 별도 후속 작업이다.
