@@ -47,3 +47,11 @@
 #main .osr-topic-fill{display:block;width:var(--ratio);background:#3f7456;border-radius:5px}
 #main .osr-topic-number{text-align:right;font-size:15px;font-variant-numeric:tabular-nums}
 @media(max-width:700px){#main a.osr-topic-link{grid-template-columns:minmax(92px,122px) minmax(0,1fr) 52px;gap:6px;padding:4px 2px}#main .osr-topic-label{font-size:12px}#main .osr-topic-number{font-size:13px}#main .osr-topic-track{height:20px}#main .osr-action-controls>label{margin-right:4px;padding-right:5px}}
+
+/* Four horizontal radio/label pairs; two pairs per row on narrow screens. */
+#main .osr-action-controls{display:grid;grid-template-columns:repeat(4,16px minmax(0,1fr));align-items:center;gap:4px 6px}
+#main .osr-action-controls>input{display:block;width:16px;height:16px;min-width:16px;max-width:16px;margin:0;padding:0;justify-self:center;align-self:center}
+#main .osr-action-controls>label{display:flex;min-width:0;min-height:44px;margin:0;padding:6px 4px;line-height:1.4;overflow-wrap:anywhere;border-radius:5px}
+#main .osr-action-controls>input:checked+label{background:#e9f0e9;color:#234633}
+#main .osr-action-controls>.osr-action-series{grid-column:1/-1}
+@media(max-width:700px){#main .osr-action-controls{grid-template-columns:repeat(2,16px minmax(0,1fr));gap:4px 5px}}

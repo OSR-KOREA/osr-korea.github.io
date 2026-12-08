@@ -46,6 +46,21 @@ with sync_playwright() as p:
                 if chart.count()!=1:
                     errors.append(f"{route} {width}: missing activity action graph")
                 else:
+                    labels=chart.locator(".osr-action-controls>label").evaluate_all("(xs)=>xs.map(x=>{const r=x.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,right:r.right}})")
+                    if len(labels)!=4 or any(x["w"]<=0 or x["h"]<44 or x["right"]>width+1 for x in labels):
+                        errors.append(f"{route} {width}: graph control bounds")
+                    else:
+                        groups=4 if width>700 else 2
+                        for i in range(0,4,groups):
+                            row=labels[i:i+groups]
+                            if any(abs(x["y"]-row[0]["y"])>2 for x in row) or any(row[j]["x"]>=row[j+1]["x"] for j in range(len(row)-1)):
+                                errors.append(f"{route} {width}: graph controls not horizontal")
+                        if width<=700 and labels[2]["y"]<=labels[0]["y"]:
+                            errors.append(f"{route} {width}: graph controls second row missing")
+                    if route=="/" and not page.evaluate("Boolean(document.querySelector('.home-menu').compareDocumentPosition(document.querySelector('.osr-action-home')) & Node.DOCUMENT_POSITION_FOLLOWING)"):
+                        errors.append(f"{route} {width}: main menu must precede activity chart")
+                    if route=="/events/" and chart.locator("h2").inner_text()!="실적 현황":
+                        errors.append(f"{route} {width}: activity heading mismatch")
                     source=json.loads(Path("events/activity-records.json").read_text(encoding="utf-8"))["records"]
                     for metric,maximum in (("people",4000),("count",120)):
                         chart.locator(f"input[value='{metric}']").check()
