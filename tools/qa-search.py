@@ -24,6 +24,12 @@ with sync_playwright() as p:
         page.locator("#library-search button[type=reset]").click()
         expect(rows).to_have_count(6)
         print("PASS library_filter",width)
+        page.goto(base+"/safety/#first-aid")
+        expect(page.locator("main a[href='/library/#first-aid']")).to_be_visible()
+        page.locator("main a[href='/library/#first-aid']").click()
+        expect(page.locator("#first-aid")).to_be_visible()
+        expect(page.locator("#safety-resources")).to_be_visible()
+        print("PASS safety archive compatibility and consolidated library",width)
         for id in ("thesis-2012","climate-2022","welfare-2021","forest-2020","north-korea-2020","orange-2015"):
             page.goto(base+"/library/#"+id)
             expect(page.locator("#"+id+" details")).to_have_attribute("open","")

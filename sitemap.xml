@@ -10,7 +10,7 @@
   <url><loc>https://osr.co.kr/fields/</loc><image:image><image:loc>https://osr.co.kr/assets/photos/winter-ridge.jpg</image:loc></image:image><image:image><image:loc>https://osr.co.kr/assets/photos/climbing-equipment.jpg</image:loc></image:image></url>
   <url><loc>https://osr.co.kr/projects/</loc></url>
   <url><loc>https://osr.co.kr/events/</loc></url>
-  <url><loc>https://osr.co.kr/library/</loc></url>
+  <url><loc>https://osr.co.kr/library/</loc><image:image><image:loc>https://osr.co.kr/assets/photos/winter-ridge.jpg</image:loc></image:image><image:image><image:loc>https://osr.co.kr/assets/photos/climbing-equipment.jpg</image:loc></image:image></url>
   <url><loc>https://osr.co.kr/communication/</loc></url>
   <url><loc>https://osr.co.kr/notices/</loc></url>
   <url><loc>https://osr.co.kr/usage/</loc></url>
@@ -25,7 +25,6 @@
   <url><loc>https://osr.co.kr/fields/education/</loc><image:image><image:loc>https://osr.co.kr/assets/photos/climbing-equipment.jpg</image:loc></image:image></url>
   <url><loc>https://osr.co.kr/fields/disaster/</loc></url>
   <url><loc>https://osr.co.kr/fields/digital/</loc></url>
-  <url><loc>https://osr.co.kr/safety/</loc><image:image><image:loc>https://osr.co.kr/assets/photos/winter-ridge.jpg</image:loc></image:image><image:image><image:loc>https://osr.co.kr/assets/photos/climbing-equipment.jpg</image:loc></image:image></url>
   <url><loc>https://osr.co.kr/partners/</loc></url>
   <url><loc>https://osr.co.kr/faq/</loc></url>
   <url><loc>https://osr.co.kr/privacy/</loc></url>

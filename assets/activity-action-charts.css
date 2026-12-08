@@ -47,3 +47,12 @@
 #main .osr-topic-fill{display:block;width:var(--ratio);background:#3f7456;border-radius:5px}
 #main .osr-topic-number{text-align:right;font-size:15px;font-variant-numeric:tabular-nums}
 @media(max-width:700px){#main a.osr-topic-link{grid-template-columns:minmax(92px,122px) minmax(0,1fr) 52px;gap:6px;padding:4px 2px}#main .osr-topic-label{font-size:12px}#main .osr-topic-number{font-size:13px}#main .osr-topic-track{height:20px}#main .osr-action-controls>label{margin-right:4px;padding-right:5px}}
+
+/* Native radio controls: override board-wide input width/padding; align four choices across. */
+#main .osr-action-controls{display:grid;grid-template-columns:repeat(4,18px minmax(0,1fr));column-gap:6px;row-gap:4px;align-items:center}
+#main .osr-action-controls>input[type="radio"]{appearance:auto;display:block;box-sizing:border-box;width:18px;min-width:18px;max-width:18px;height:18px;min-height:18px;max-height:18px;padding:0;margin:0;border:0;border-radius:50%;background:transparent;justify-self:center;align-self:center}
+#main .osr-action-controls>label{display:flex;align-items:center;min-height:44px;min-width:0;margin:0;padding:5px 6px;line-height:1.45;border:1px solid transparent;border-radius:6px;overflow-wrap:anywhere}
+#main .osr-action-controls>input:checked+label{background:#e6f0e7;border-color:#b9cebb;color:#234633}
+#main .osr-action-controls>.osr-action-series{grid-column:1/-1;min-width:0;margin-top:6px}
+#main .osr-action-home{padding-top:0}
+@media(max-width:600px){#main .osr-action-controls{grid-template-columns:repeat(2,18px minmax(0,1fr));column-gap:4px}#main .osr-action-controls>label{font-size:12px;padding:4px}}
