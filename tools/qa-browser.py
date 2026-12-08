@@ -197,6 +197,31 @@ with sync_playwright() as p:
                 order=page.evaluate("document.querySelector('.home-menu').compareDocumentPosition(document.querySelector('.home-feature')) & Node.DOCUMENT_POSITION_FOLLOWING")
                 if not order: errors.append(f"{route}: feature order")
             page.close()
+    # Isolated official-event fixtures: no records, remote failure, and future published record.
+    for mode in ("empty","failure","published"):
+        page=browser.new_page(viewport={"width":390,"height":900})
+        page.route("**/events/events-data.js?*",lambda route:route.fulfill(content_type="application/javascript",body="window.OSR_EVENTS=[];"))
+        fixture='window.OSRCMS={publicRows:async()=>[]};' if mode=="empty" else 'window.OSRCMS={publicRows:async()=>{throw Error("offline");}};' if mode=="failure" else 'window.OSRCMS={publicRows:async()=>[{id:"qa-published",title:"QA fixture",event_date:"2026-01-01",status:"published",category:"QA",body:"QA fixture"}]};'
+        page.route("**/cms/api.js?*",lambda route:route.fulfill(content_type="application/javascript",body=fixture))
+        page.goto(base+"/events/",wait_until="networkidle")
+        status=page.locator("#official-posts-status")
+        form=page.locator("#filters")
+        if mode=="published":
+            if not form.is_visible() or status.is_visible() or page.locator("#list .event").count()!=1:
+                errors.append("official event fixture: published search missing")
+            page.locator("#query").fill("no matching item")
+            if not form.is_visible() or page.locator("#list .empty").count()!=1:
+                errors.append("official event fixture: filtered empty state")
+            page.locator("#query").fill("")
+            if page.locator("#list a[href='/post/?kind=event&id=qa-published']").count()!=1:
+                errors.append("official event fixture: detail link missing")
+        else:
+            expected="조회에 실패" if mode=="failure" else "게시물이 없습니다"
+            if form.is_visible() or not status.is_visible() or expected not in status.inner_text() or page.locator("#list .empty").count():
+                errors.append(f"official event fixture: redundant empty board or wrong status {mode}")
+        if not page.locator("#activity-register-filter").is_visible():
+            errors.append(f"official event fixture: primary archive unavailable {mode}")
+        page.close()
     browser.close()
 server.shutdown()
 print(json.dumps({"checks":len(paths)*5,"errors":errors},ensure_ascii=False,indent=2))
