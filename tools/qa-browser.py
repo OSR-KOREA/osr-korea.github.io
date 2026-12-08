@@ -1,5 +1,7 @@
 """Run from repo root: pip install playwright; playwright install chromium; python tools/qa-browser.py"""
-import http.server, threading, json, runpy
+import http.server, threading, json, runpy, re
+from copy import deepcopy
+from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
@@ -67,17 +69,19 @@ with sync_playwright() as p:
                     if route=="/events/" and chart.locator("h2").inner_text()!="실적 현황":
                         errors.append(f"{route} {width}: activity heading mismatch")
                     source=json.loads(Path("events/activity-records.json").read_text(encoding="utf-8"))["records"]
-                    for metric,maximum in (("people",4000),("count",120)):
+                    years=sorted({r['year'] for r in source})
+                    for metric in ("people","count"):
                         chart.locator(f"input[value='{metric}']").check()
                         panel=chart.locator(f"[data-series='{metric}']")
                         bars=panel.locator("a.osr-action-year")
-                        expected=[sum((r["people"] or 0) if metric=="people" else 1 for r in source if r["year"]==y) for y in range(2019,2027)]
-                        if not panel.is_visible() or bars.count()!=8:
+                        maximum=int(re.search(r"0~([\d,]+)",panel.locator(".osr-action-scale").inner_text())[1].replace(",",""))
+                        expected=[sum((r["people"] or 0) if metric=="people" else 1 for r in source if r["year"]==y) for y in years]
+                        if not panel.is_visible() or bars.count()!=len(years):
                             errors.append(f"{route} {width}: metric switch failed {metric}")
                         else:
                             for i,bar in enumerate(bars.all()):
-                                info=bar.evaluate("""el=>{const t=el.querySelector('.osr-action-track').getBoundingClientRect(),f=el.querySelector('.osr-action-fill').getBoundingClientRect();return {value:Number(el.dataset.value),ratio:innerWidth<=700?f.width/t.width:f.height/t.height,href:el.getAttribute('href')}}""")
-                                if info["value"]!=expected[i] or abs(info["ratio"]-expected[i]/maximum)>0.006 or info["href"]!=f"/events/?year={2019+i}#activity-posts":
+                                info=bar.evaluate("""el=>{const t=el.querySelector('.osr-action-track').getBoundingClientRect(),f=el.querySelector('.osr-action-fill').getBoundingClientRect();return {value:Number(el.dataset.value),ratio:innerWidth<=700||el.closest('.osr-action-bars-extended')?f.width/t.width:f.height/t.height,href:el.getAttribute('href')}}""")
+                                if info["value"]!=expected[i] or abs(info["ratio"]-expected[i]/maximum)>0.006 or info["href"]!=f"/events/?year={years[i]}#activity-posts":
                                     errors.append(f"{route} {width}: chart data/geometry/link mismatch {metric} {i}")
                     for metric in ("people","count"):
                         chart.locator(f"input[value='theme-{metric}']").check()
@@ -87,7 +91,7 @@ with sync_playwright() as p:
                         expected=[sum((r["people"] or 0) if metric=="people" else 1 for r in source if r["theme"]==t) for t in topics]
                         maximum=int(panel.get_attribute("data-maximum"))
                         bars=panel.locator("a.osr-topic-link")
-                        if not panel.is_visible() or bars.count()!=len(topics) or sum(expected)!=(17624 if metric=="people" else 616):
+                        if not panel.is_visible() or bars.count()!=len(topics) or sum(expected)!=(sum(r["people"] or 0 for r in source) if metric=="people" else len(source)):
                             errors.append(f"{route} {width}: topic chart coverage {metric}")
                         else:
                             for i,bar in enumerate(bars.all()):
@@ -106,17 +110,19 @@ with sync_playwright() as p:
                     layout=bar.evaluate("""el=>{const track=el.querySelector('.activity-track'),fill=el.querySelector('.activity-bar'),value=el.querySelector('.activity-value');return {ratio:fill.getBoundingClientRect().width/track.getBoundingClientRect().width,text:value.textContent,visible:value.getBoundingClientRect().right<=innerWidth}}""")
                     if i>=len(expected) or abs(layout["ratio"]-expected[i]/4500)>0.005 or layout["text"]!=f"{expected[i]:,}" or not layout["visible"]:
                         errors.append(f"{route} {width}: incorrect chart geometry {i}")
-                if page.locator(".activity-theme").count()!=8 or page.locator("#public-activity .activity-source-card").count()!=5:
+                if page.locator(".activity-theme").count()!=len(years) or page.locator("#public-activity .activity-source-card").count()!=5:
                     errors.append(f"{route} {width}: public/annual section count")
                 if "연구소의 단독 주최·주관 실적을 의미하지 않습니다" not in page.locator("#education-records").inner_text():
                     errors.append(f"{route} {width}: missing attribution qualification")
-                if page.locator("#activity-register-body tr").count()!=25 or "검색 결과 110개" not in page.locator("#activity-register-status").inner_text():
-                    errors.append(f"{route} {width}: 2026 register default mismatch")
+                latest_count=sum(r["year"]==years[-1] for r in source)
+                if page.locator("#activity-register-body tr").count()!=min(25,latest_count) or f"검색 결과 {latest_count:,}개" not in page.locator("#activity-register-status").inner_text():
+                    errors.append(f"{route} {width}: latest register default mismatch")
                 page.locator("#activity-year-filter").select_option("2019")
-                if page.locator("#activity-register-body tr").count()!=12 or "977명" not in page.locator("#activity-result-people").inner_text():
+                first_rows=[r for r in source if r["year"]==2019]
+                if page.locator("#activity-register-body tr").count()!=min(25,len(first_rows)) or f"{sum(r['people'] or 0 for r in first_rows):,}명" not in page.locator("#activity-result-people").inner_text():
                     errors.append(f"{route} {width}: 2019 register count or total mismatch")
                 page.locator("#activity-year-filter").select_option("all")
-                if "검색 결과 616개" not in page.locator("#activity-register-status").inner_text() or "17,624명" not in page.locator("#activity-result-people").inner_text():
+                if f"검색 결과 {len(source):,}개" not in page.locator("#activity-register-status").inner_text() or f"{sum(r['people'] or 0 for r in source):,}명" not in page.locator("#activity-result-people").inner_text():
                     errors.append(f"{route} {width}: all-year register totals mismatch")
                 page.locator("#activity-next").click()
                 if not page.locator("#activity-page-info").inner_text().startswith("2 /"):
@@ -146,7 +152,7 @@ with sync_playwright() as p:
                     errors.append(f"{route} {width}: original Sejonbong hero changed")
             if route=="/history/":
                 links=page.locator("#education-timeline [data-education-year] a").evaluate_all("(items)=>items.map(el=>el.getAttribute('href'))")
-                if links!=[f"/events/?year={year}#activity-posts" for year in range(2019,2027)] or page.locator("#education-timeline .osr-annual-examples li").count()!=16:
+                if links!=[f"/events/?year={year}#activity-posts" for year in years] or page.locator("#education-timeline .osr-annual-examples li").count()!=16:
                     errors.append(f"{route} {width}: education timeline links mismatch")
                 if page.locator(".history-phase").count()!=5 or page.locator("[data-history-record]").count()!=121 or page.locator("[data-history-publication]").count()!=7:
                     errors.append(f"{route} {width}: thematic history coverage mismatch")
@@ -227,6 +233,30 @@ with sync_playwright() as p:
         if not page.locator("#activity-register-filter").is_visible():
             errors.append(f"official event fixture: primary archive unavailable {mode}")
         page.close()
+    # Render generated future-year HTML without changing any repository files.
+    generator=runpy.run_path(str(Path(__file__).with_name("refresh-activity-pages.py")))
+    fixture=json.loads(Path("events/activity-records.json").read_text(encoding="utf-8"))
+    future_year=max(max(r["year"] for r in fixture["records"]),date.fromisoformat(fixture["sourceDate"]).year)+1
+    fixture["sourceDate"]=f"{future_year}-01-02"
+    fixture["records"].append({"id":f"{future_year}-999999999","year":future_year,"period":"01.02.","institution":"QA fixture","title":"QA fixture","people":12345,"theme":"disaster"})
+    generated=generator["refresh"](fixture,{p:Path(p).read_text(encoding="utf-8") for p in generator["PAGES"]})
+    for width in (320,390,768,1440):
+        for route,path in (("/","index.html"),("/events/","events/index.html"),("/history/","history/index.html")):
+            page=browser.new_page(viewport={"width":width,"height":900})
+            page.route(base+route,lambda route:route.fulfill(content_type="text/html; charset=utf-8",body=generated[path]))
+            page.route("**/events/activity-records.json?*",lambda route:route.fulfill(content_type="application/json",body=json.dumps(fixture,ensure_ascii=False)))
+            page.goto(base+route,wait_until="networkidle")
+            graph=page.locator(".osr-action-chart")
+            anchor=graph.locator(f"[data-series='people'] a[data-year='{future_year}']")
+            if not anchor.is_visible() or anchor.get_attribute("data-value")!="12345" or anchor.get_attribute("href")!=f"/events/?year={future_year}#activity-posts":
+                errors.append(f"generated future year {route} {width}: missing bar/link")
+            if page.evaluate("document.documentElement.scrollWidth>innerWidth+1"):
+                errors.append(f"generated future year {route} {width}: overflow")
+            if route=="/history/" and page.locator(f"#additional-education-years [data-education-year='{future_year}']").count()!=1:
+                errors.append("generated future history card missing")
+            if route=="/events/" and page.locator(f"#education-{future_year}").count()!=1:
+                errors.append("generated future event card missing")
+            page.close()
     browser.close()
 server.shutdown()
 print(json.dumps({"checks":len(paths)*5,"errors":errors},ensure_ascii=False,indent=2))
