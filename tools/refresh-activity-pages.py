@@ -50,10 +50,9 @@ def refresh(payload, pages):
     for path in PAGES:
         s=remove_generated(pages[path])
         if path in PAGES[:3]:
-            s=sub(s,rf'(<span>공개 기록 기간</span><strong>)\d+(<span class="osr-action-unit">년</span></strong><small>)\d{{4}}–\d{{4}}(</small>)',lambda m:m[1]+str(len(years))+m[2]+f"{years[0]}–{latest}"+m[3],1)
-            for label,value in (("공개 교육·행사 기록",count),("기록상 누적 인원",people)):
+            s=sub(s,rf'(<span>활동기간</span><strong>)\d+(<span class="osr-action-unit">년 간</span></strong><small>)\d{{4}}–\d{{4}}(</small>)',lambda m:m[1]+str(len(years))+m[2]+f"{years[0]}–{latest}"+m[3],1)
+            for label,value in (("활동건수",count),("활동인원",people),("활동주제",fmt(len(themes)))):
                 s=sub(s,rf'(<span>{label}</span><strong>){NUM}(<span class="osr-action-unit">)',lambda m:m[1]+value+m[2],1)
-            s=sub(s,rf'<span>\d{{4}}년 공개 기록</span><strong>{NUM}(<span class="osr-action-unit">개</span></strong><small>){NUM}명 · \d{{2}}\.\d{{2}}\. 기준</small>',lambda m:f'<span>{latest}년 공개 기록</span><strong>{fmt(annual[latest]["count"])}'+m[1]+f'{fmt(annual[latest]["people"])}명 · {stamp:%m.%d.} 기준</small>',1)
             for metric,step in (("people",1000),("count",20),("theme-people",1000),("theme-count",100)):
                 key=metric.removeprefix("theme-")
                 topic=metric.startswith("theme-")
