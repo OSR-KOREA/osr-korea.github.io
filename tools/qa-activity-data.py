@@ -67,11 +67,16 @@ def verify_pages(summary, pages):
         soup = BeautifulSoup(pages[path], "html.parser")
         if path in PAGES[:3]:
             cards = soup.select(".osr-action-metrics > div")
-            expected = [f"{len(years)}년", f"{fmt(total['count'])}개", f"{fmt(total['people'])}명", f"{fmt(annual[latest]['count'])}개"]
-            ck(len(cards)==4 and [c.strong.get_text(strip=True) if c.strong else "" for c in cards]==expected, f"{path}: headline metrics")
-            if len(cards)==4:
-                ck(cards[0].small is not None and cards[0].small.get_text(strip=True)==f"{years[0]}–{latest}", f"{path}: period")
-                ck(cards[3].span is not None and cards[3].span.get_text(strip=True)==f"{latest}년 공개 기록" and cards[3].small is not None and cards[3].small.get_text(strip=True)==f"{fmt(annual[latest]['people'])}명 · {stamp:%m.%d.} 기준", f"{path}: latest year")
+            expected = [
+                ("활동기간", f"{len(years)}년 간", f"{years[0]}–{latest}"),
+                ("활동건수", f"{fmt(total['count'])}개", "프로그램"),
+                ("활동인원", f"{fmt(total['people'])}명", "실적"),
+                ("활동주제", f"{fmt(len(themes))}개", "주제"),
+            ]
+            actual = [(c.span.get_text(strip=True) if c.span else "",
+                       c.strong.get_text(strip=True) if c.strong else "",
+                       c.small.get_text(strip=True) if c.small else "") for c in cards]
+            ck(actual==expected, f"{path}: headline metric labels, values and subtitles")
             for metric in ("people", "count", "theme-people", "theme-count"):
                 panels = soup.select(f'[data-series="{metric}"]')
                 if len(panels)!=1:
@@ -143,10 +148,13 @@ def check_repository():
         try: aggregate(changed)
         except ValueError: pass
         else: raise ValueError("Negative schema contract accepted: "+mutation)
-    for mutation in ("headline","bar","link"):
+    for mutation in ("headline","headline_label","headline_subtitle","headline_theme_count","bar","link"):
         changed=dict(pages)
         s=BeautifulSoup(changed["index.html"],"html.parser")
         if mutation=="headline": s.select_one(".osr-action-metrics strong").string="0"
+        elif mutation=="headline_label": s.select_one(".osr-action-metrics > div > span").string="QA"
+        elif mutation=="headline_subtitle": s.select(".osr-action-metrics small")[2].string="QA"
+        elif mutation=="headline_theme_count": s.select(".osr-action-metrics strong")[3].string="110개"
         elif mutation=="bar": s.select_one(".osr-action-year")["data-value"]="-1"
         elif mutation=="link": s.select_one(".osr-action-year")["href"]="/"
         changed["index.html"]=str(s)
@@ -159,7 +167,7 @@ def check_repository():
     delta=aggregate(changed)["total"]
     require(delta=={"count":summary["total"]["count"]+1,"people":summary["total"]["people"],"missing":summary["total"]["missing"]+1}, "Null count contract failed")
     require(bool(verify_pages(aggregate(changed),pages)), "Stale display after record insertion not detected")
-    return {"status":"PASS","pages":len(PAGES),"contract_tests":10,**summary}
+    return {"status":"PASS","pages":len(PAGES),"contract_tests":13,**summary}
 
 if __name__=="__main__":
     print(json.dumps(check_repository(),ensure_ascii=False,indent=2))
