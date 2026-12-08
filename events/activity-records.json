@@ -7,7 +7,8 @@
       "period": "11.19.",
       "institution": "국립밀양등산학교",
       "title": "사니와 배낭꾸리기, 쇠점골트레킹",
-      "people": 29
+      "people": 29,
+      "theme": "mountain"
     },
     {
       "id": "2026-124",
@@ -15,7 +16,8 @@
       "period": "11.16.",
       "institution": "라이프라인코리아",
       "title": "커뮤니티훈련",
-      "people": 37
+      "people": 37,
+      "theme": "mixed"
     },
     {
       "id": "2026-123",
@@ -23,7 +25,8 @@
       "period": "11.12.",
       "institution": "여주시자원봉사센터",
       "title": "설해대응, 생존배낭",
-      "people": 41
+      "people": 41,
+      "theme": "disaster"
     },
     {
       "id": "2026-122",
@@ -31,7 +34,8 @@
       "period": "11.11.",
       "institution": "미추홀구청",
       "title": "방재물품DIY",
-      "people": 19
+      "people": 19,
+      "theme": "disaster"
     },
     {
       "id": "2026-121",
@@ -39,7 +43,8 @@
       "period": "11.04.-05.",
       "institution": "레디조",
       "title": "동서트레일 10구간",
-      "people": 5
+      "people": 5,
+      "theme": "mountain"
     },
     {
       "id": "2026-120",
@@ -47,7 +52,8 @@
       "period": "11.02.",
       "institution": "국립밀양등산학교",
       "title": "스포츠클라이밍",
-      "people": 20
+      "people": 20,
+      "theme": "mountain"
     },
     {
       "id": "2026-119",
@@ -55,7 +61,8 @@
       "period": "11.01.",
       "institution": "국립밀양등산학교",
       "title": "사니와 배낭꾸리기",
-      "people": 9
+      "people": 9,
+      "theme": "mountain"
     },
     {
       "id": "2026-118",
@@ -63,7 +70,8 @@
       "period": "10.30.",
       "institution": "광진구청",
       "title": "아차산야간트래킹 4회차",
-      "people": 15
+      "people": 15,
+      "theme": "mountain"
     },
     {
       "id": "2026-117",
@@ -71,7 +79,8 @@
       "period": "10.29.",
       "institution": "라이프라인코리아",
       "title": "대구 종합훈련",
-      "people": 107
+      "people": 107,
+      "theme": "mixed"
     },
     {
       "id": "2026-115",
@@ -79,7 +88,8 @@
       "period": "10.27.",
       "institution": "평택시자원봉사센터",
       "title": "재난현장사례, 생존배낭워크숍",
-      "people": 34
+      "people": 34,
+      "theme": "disaster"
     },
     {
       "id": "2026-114",
@@ -87,7 +97,8 @@
       "period": "10.25.",
       "institution": "등산교육위원회",
       "title": "등반 실기 시험",
-      "people": 9
+      "people": 9,
+      "theme": "leader"
     },
     {
       "id": "2026-113",
@@ -95,7 +106,8 @@
       "period": "10.24.",
       "institution": "등산교육위원회",
       "title": "응급처치 실습, 응급처치 시험, 등반 실기",
-      "people": 9
+      "people": 9,
+      "theme": "leader"
     },
     {
       "id": "2026-112",
@@ -103,7 +115,8 @@
       "period": "10.23.",
       "institution": "광진구청",
       "title": "아차산야간트래킹 3회차",
-      "people": 19
+      "people": 19,
+      "theme": "mountain"
     },
     {
       "id": "2026-111",
@@ -111,7 +124,8 @@
       "period": "10.21.",
       "institution": "산울림청소년센터",
       "title": "숲밧줄놀이",
-      "people": 18
+      "people": 18,
+      "theme": "nature"
     },
     {
       "id": "2026-110",
@@ -119,7 +133,8 @@
       "period": "10.16.-18.",
       "institution": "국립밀양등산학교",
       "title": "LNT, 등산기초, 백패킹의 이해, 학교~간우월산~야영장, 산악인의 밤, 쇠점골 산행",
-      "people": 25
+      "people": 25,
+      "theme": "nature"
     },
     {
       "id": "2026-108",
@@ -127,7 +142,8 @@
       "period": "10.14.",
       "institution": "국립밀양등산학교",
       "title": "안전산행99초챌린지, 스포츠클라이밍 / 두반 참여 로테이션 진행",
-      "people": 36
+      "people": 36,
+      "theme": "mountain"
     },
     {
       "id": "2026-107",
@@ -135,7 +151,8 @@
       "period": "10.10.-11.",
       "institution": "한국등산학교",
       "title": "백운대 슬랩 / 인수봉 비둘기 길",
-      "people": null
+      "people": null,
+      "theme": "mountain"
     },
     {
       "id": "2026-105",
@@ -143,7 +160,8 @@
       "period": "10.04.-05.",
       "institution": "등산교육위원회",
       "title": "등산강사 3급 워크숍",
-      "people": 7
+      "people": 7,
+      "theme": "leader"
     },
     {
       "id": "2026-104",
@@ -151,7 +169,8 @@
       "period": "10.03.-04.",
       "institution": "트래블마스터즈",
       "title": "배낭꾸리기, 스틱사용법, LNT, 지리산둘레길(성심원 구간), 숲밧줄놀이, 수료식",
-      "people": 24
+      "people": 24,
+      "theme": "nature"
     },
     {
       "id": "2026-103",
@@ -159,7 +178,8 @@
       "period": "10.02.",
       "institution": "광진구청",
       "title": "아차산야간트래킹 1회차",
-      "people": 14
+      "people": 14,
+      "theme": "mountain"
     },
     {
       "id": "2026-109",
@@ -167,7 +187,8 @@
       "period": "10.-15.",
       "institution": "국립밀양등산학교",
       "title": "안전산행100초챌린지, 스포츠클라이밍 / 두반 참여 로테이션 진행",
-      "people": 42
+      "people": 42,
+      "theme": "mountain"
     },
     {
       "id": "2026-100",
@@ -175,7 +196,8 @@
       "period": "09.21.-22.",
       "institution": "트래블마스터즈",
       "title": "어깨동무백패킹(반대로 걷기)",
-      "people": 49
+      "people": 49,
+      "theme": "mountain"
     },
     {
       "id": "2026-99",
@@ -183,7 +205,8 @@
       "period": "09.19.-20.",
       "institution": "원피크(한등트)",
       "title": "백패킹(캠핑, 하이킹)",
-      "people": 5
+      "people": 5,
+      "theme": "nature"
     },
     {
       "id": "2026-98",
@@ -191,7 +214,8 @@
       "period": "09.18.",
       "institution": "강원사회서비스원",
       "title": "재난대피",
-      "people": 15
+      "people": 15,
+      "theme": "disaster"
     },
     {
       "id": "2026-97",
@@ -199,7 +223,8 @@
       "period": "09.17.",
       "institution": "라이프라인코리아",
       "title": "재난심리, 방재물품",
-      "people": 54
+      "people": 54,
+      "theme": "disaster"
     },
     {
       "id": "2026-96",
@@ -207,7 +232,8 @@
       "period": "09.16.",
       "institution": "파주시자원봉사센터",
       "title": "재난물품워크숍",
-      "people": 25
+      "people": 25,
+      "theme": "disaster"
     },
     {
       "id": "2026-95",
@@ -215,7 +241,8 @@
       "period": "09.12.",
       "institution": "한국등산학교",
       "title": "독도법",
-      "people": 29
+      "people": 29,
+      "theme": "mountain"
     },
     {
       "id": "2026-94",
@@ -223,7 +250,8 @@
       "period": "09.11.",
       "institution": "트래블마스터즈",
       "title": "어깨동무백패킹(반대로 걷기) - 우천으로 실내 활동",
-      "people": 15
+      "people": 15,
+      "theme": "mountain"
     },
     {
       "id": "2026-93",
@@ -231,7 +259,8 @@
       "period": "09.05.",
       "institution": "한국등산학교",
       "title": "정규반 105기 1주차",
-      "people": 22
+      "people": 22,
+      "theme": "leader"
     },
     {
       "id": "2026-92",
@@ -239,7 +268,8 @@
       "period": "09.02.-04.",
       "institution": "플레이아웃사이드",
       "title": "캠핑, 카누, 하이킹, 캠핑요리",
-      "people": 44
+      "people": 44,
+      "theme": "nature"
     },
     {
       "id": "2026-91",
@@ -247,7 +277,8 @@
       "period": "08.31.-09.01.",
       "institution": "트래블마스터즈",
       "title": "어깨동무백패킹(반대로 걷기) - 우천으로 실내 활동",
-      "people": 16
+      "people": 16,
+      "theme": "mountain"
     },
     {
       "id": "2026-90",
@@ -255,7 +286,8 @@
       "period": "08.30.",
       "institution": "등산교육위원회",
       "title": "인왕산 릿지 등반",
-      "people": 17
+      "people": 17,
+      "theme": "mountain"
     },
     {
       "id": "2026-88",
@@ -263,7 +295,8 @@
       "period": "08.28.",
       "institution": "라이프라인코리아",
       "title": "재난대피, 재난심리",
-      "people": 62
+      "people": 62,
+      "theme": "disaster"
     },
     {
       "id": "2026-86",
@@ -271,7 +304,8 @@
       "period": "08.23.",
       "institution": "등산교육위원회",
       "title": "암벽등반(등반, 하강, 등강, 후등자 빌레이)",
-      "people": 18
+      "people": 18,
+      "theme": "mountain"
     },
     {
       "id": "2026-85",
@@ -279,7 +313,8 @@
       "period": "08.22.",
       "institution": "등산교육위원회",
       "title": "우천 - 장비착용 및 사용, 로프관리, 등반, 하강, 후등자 빌레이",
-      "people": 18
+      "people": 18,
+      "theme": "mountain"
     },
     {
       "id": "2026-84",
@@ -287,7 +322,8 @@
       "period": "08.22.",
       "institution": "구리시자원봉사센터",
       "title": "재난물품워크숍",
-      "people": 19
+      "people": 19,
+      "theme": "disaster"
     },
     {
       "id": "2026-83",
@@ -295,7 +331,8 @@
       "period": "08.20.",
       "institution": "강원도공무원교육원",
       "title": "아침가리계곡 트래킹",
-      "people": 19
+      "people": 19,
+      "theme": "mountain"
     },
     {
       "id": "2026-82",
@@ -303,7 +340,8 @@
       "period": "08.07.",
       "institution": "산울림청소년센터",
       "title": "숲밧줄놀이",
-      "people": 24
+      "people": 24,
+      "theme": "nature"
     },
     {
       "id": "2026-80",
@@ -311,7 +349,8 @@
       "period": "08.07.",
       "institution": "산울림청소년센터",
       "title": "숲밧줄놀이",
-      "people": 14
+      "people": 14,
+      "theme": "nature"
     },
     {
       "id": "2026-79",
@@ -319,7 +358,8 @@
       "period": "08.02.",
       "institution": "홍성군자원봉사센터",
       "title": "생존매듭워크숍",
-      "people": 92
+      "people": 92,
+      "theme": "disaster"
     },
     {
       "id": "2026-78",
@@ -327,7 +367,8 @@
       "period": "08.01.",
       "institution": "트래블마스터즈",
       "title": "강사 워크숍(인왕산 릿지, 인왕골, 힐산장)",
-      "people": 9
+      "people": 9,
+      "theme": "leader"
     },
     {
       "id": "2026-77",
@@ -335,7 +376,8 @@
       "period": "07.31.",
       "institution": "라이프라인코리아",
       "title": "재난자원봉사론, 생존매듭",
-      "people": 36
+      "people": 36,
+      "theme": "disaster"
     },
     {
       "id": "2026-76",
@@ -343,7 +385,8 @@
       "period": "07.30.",
       "institution": "산울림청소년센터",
       "title": "숲밧줄놀이",
-      "people": 34
+      "people": 34,
+      "theme": "nature"
     },
     {
       "id": "2026-75",
@@ -351,7 +394,8 @@
       "period": "07.29.",
       "institution": "라이프라인코리아",
       "title": "생존배낭꾸리기, 재난비상식",
-      "people": 32
+      "people": 32,
+      "theme": "disaster"
     },
     {
       "id": "2026-74",
@@ -359,7 +403,8 @@
       "period": "07.27.-28.",
       "institution": "국립밀양등산학교",
       "title": "LNT, 사니와 배낭꾸리기, 99초 챌린지, 클라이밍, 쇠점골 산행",
-      "people": 18
+      "people": 18,
+      "theme": "mountain"
     },
     {
       "id": "2026-73",
@@ -367,7 +412,8 @@
       "period": "07.25.",
       "institution": "계양구자원봉사센터",
       "title": "생존배낭워크숍, 재난OX퀴즈",
-      "people": 50
+      "people": 50,
+      "theme": "disaster"
     },
     {
       "id": "2026-72",
@@ -375,7 +421,8 @@
       "period": "07.22.",
       "institution": "경기도자원봉사센터",
       "title": "재난재해워크숍 재난현장사례",
-      "people": 32
+      "people": 32,
+      "theme": "disaster"
     },
     {
       "id": "2026-71",
@@ -383,7 +430,8 @@
       "period": "07.15.",
       "institution": "라이프라인코리아",
       "title": "재난자원봉사론, 생존매듭",
-      "people": 52
+      "people": 52,
+      "theme": "disaster"
     },
     {
       "id": "2026-70",
@@ -391,7 +439,8 @@
       "period": "07.11.",
       "institution": "의정부시자원봉사센터",
       "title": "생존매듭, 재난물품",
-      "people": 23
+      "people": 23,
+      "theme": "disaster"
     },
     {
       "id": "2026-69",
@@ -399,7 +448,8 @@
       "period": "07.10.",
       "institution": "라이프라인코리아",
       "title": "재난자원봉사론, 재난물품",
-      "people": 50
+      "people": 50,
+      "theme": "disaster"
     },
     {
       "id": "2026-68",
@@ -407,7 +457,8 @@
       "period": "07.09.",
       "institution": "라이프라인코리아",
       "title": "재난자원봉사론, 재난물품",
-      "people": 37
+      "people": 37,
+      "theme": "disaster"
     },
     {
       "id": "2026-66",
@@ -415,7 +466,8 @@
       "period": "07.07.",
       "institution": "여주시자원봉사센터",
       "title": "수해복구대비워크숍, 재난물품워크숍",
-      "people": 33
+      "people": 33,
+      "theme": "disaster"
     },
     {
       "id": "2026-65",
@@ -423,7 +475,8 @@
       "period": "07.03.",
       "institution": "라이프라인코리아",
       "title": "응급처치, 생존매듭",
-      "people": 28
+      "people": 28,
+      "theme": "disaster"
     },
     {
       "id": "2026-63",
@@ -431,7 +484,8 @@
       "period": "06.29.",
       "institution": "라이프라인코리아",
       "title": "재난자원봉사론, 재난물품",
-      "people": 33
+      "people": 33,
+      "theme": "disaster"
     },
     {
       "id": "2026-62",
@@ -439,7 +493,8 @@
       "period": "06.25.-26.",
       "institution": "트래블마스터즈",
       "title": "어깨동무백패킹(반대로 걷기)",
-      "people": 15
+      "people": 15,
+      "theme": "mountain"
     },
     {
       "id": "2026-61",
@@ -447,7 +502,8 @@
       "period": "06.24.",
       "institution": "라이프라인코리아",
       "title": "재난대피, 응급처치",
-      "people": 52
+      "people": 52,
+      "theme": "disaster"
     },
     {
       "id": "2026-60",
@@ -455,7 +511,8 @@
       "period": "06.22.",
       "institution": "부천시자원봉사센터",
       "title": "생존배낭워크숍",
-      "people": 29
+      "people": 29,
+      "theme": "disaster"
     },
     {
       "id": "2026-58",
@@ -463,7 +520,8 @@
       "period": "06.20.",
       "institution": "로미지안가든",
       "title": "지오캐싱, 숲밧줄놀이",
-      "people": 20
+      "people": 20,
+      "theme": "nature"
     },
     {
       "id": "2026-57",
@@ -471,7 +529,8 @@
       "period": "06.19.-20.",
       "institution": "원피크(한등트)",
       "title": "백패킹(산행, 지오캐싱, 숲치유)",
-      "people": 31
+      "people": 31,
+      "theme": "nature"
     },
     {
       "id": "2026-56",
@@ -479,7 +538,8 @@
       "period": "06.18.",
       "institution": "라이프라인코리아",
       "title": "재난자원봉사론, 재난물품",
-      "people": 43
+      "people": 43,
+      "theme": "disaster"
     },
     {
       "id": "2026-55",
@@ -487,7 +547,8 @@
       "period": "06.17.-18.",
       "institution": "트래블마스터즈",
       "title": "어깨동무백패킹(반대로 걷기)",
-      "people": 19
+      "people": 19,
+      "theme": "mountain"
     },
     {
       "id": "2026-54",
@@ -495,7 +556,8 @@
       "period": "06.16.",
       "institution": "라이프라인코리아",
       "title": "재난자원봉사론, 재난물품",
-      "people": 31
+      "people": 31,
+      "theme": "disaster"
     },
     {
       "id": "2026-59",
@@ -503,7 +565,8 @@
       "period": "06.14.",
       "institution": "한국산악연수원",
       "title": "생활스포츠지도사 3급 실기구술 대비 강습회 2차",
-      "people": null
+      "people": null,
+      "theme": "leader"
     },
     {
       "id": "2026-53",
@@ -511,7 +574,8 @@
       "period": "06.14.",
       "institution": "한국산악연수원",
       "title": "생활스포츠지도사 3급 실기구술 대비 강습회 1차",
-      "people": 27
+      "people": 27,
+      "theme": "leader"
     },
     {
       "id": "2026-52",
@@ -519,7 +583,8 @@
       "period": "06.10.-12.",
       "institution": "국립밀양등산학교",
       "title": "사니와배낭꾸리기, 간월산 산행, 숲밧줄놀이, 쇠점골 산행",
-      "people": null
+      "people": null,
+      "theme": "nature"
     },
     {
       "id": "2026-51",
@@ -527,7 +592,8 @@
       "period": "06.07.",
       "institution": "등산교육위원회",
       "title": "스포츠클라이밍, 노르딕워킹, 산악안전, 매듭법",
-      "people": null
+      "people": null,
+      "theme": "mountain"
     },
     {
       "id": "2026-50",
@@ -535,7 +601,8 @@
       "period": "06.06.-07.",
       "institution": "국립속초등산학교",
       "title": "가족캠핑그림, 99초, 캠핑법, 클라이밍, 포래스트캐싱",
-      "people": 28
+      "people": 28,
+      "theme": "nature"
     },
     {
       "id": "2026-49",
@@ -543,7 +610,8 @@
       "period": "06.05.",
       "institution": "광진구청",
       "title": "야간트래킹 5회차",
-      "people": null
+      "people": null,
+      "theme": "mountain"
     },
     {
       "id": "2026-48",
@@ -551,7 +619,8 @@
       "period": "06.05.",
       "institution": "등산교육위원회",
       "title": "스포츠클라이밍, 노르딕워킹, 산악안전, 매듭법",
-      "people": null
+      "people": null,
+      "theme": "mountain"
     },
     {
       "id": "2026-47",
@@ -559,7 +628,8 @@
       "period": "06.02.",
       "institution": "산울림청소년센터",
       "title": "숲밧줄놀이",
-      "people": 24
+      "people": 24,
+      "theme": "nature"
     },
     {
       "id": "2026-46",
@@ -567,7 +637,8 @@
       "period": "05.30.-31.",
       "institution": "국립밀양등산학교",
       "title": "99초 챌린지, 스포츠클라이밍, 쇠점골 산행",
-      "people": 26
+      "people": 26,
+      "theme": "mountain"
     },
     {
       "id": "2026-45",
@@ -575,7 +646,8 @@
       "period": "05.29.",
       "institution": "광진구청",
       "title": "야간트래킹 4회차",
-      "people": 13
+      "people": 13,
+      "theme": "mountain"
     },
     {
       "id": "2026-44",
@@ -583,7 +655,8 @@
       "period": "05.27.",
       "institution": "산울림청소년센터",
       "title": "숲밧줄놀이",
-      "people": 24
+      "people": 24,
+      "theme": "nature"
     },
     {
       "id": "2026-43",
@@ -591,7 +664,8 @@
       "period": "05.22.-23.",
       "institution": "국립밀양등산학교",
       "title": "안전산행기초",
-      "people": 60
+      "people": 60,
+      "theme": "mountain"
     },
     {
       "id": "2026-42",
@@ -599,7 +673,8 @@
       "period": "05.21.",
       "institution": "국립밀양등산학교",
       "title": "스포츠클라이밍",
-      "people": 41
+      "people": 41,
+      "theme": "mountain"
     },
     {
       "id": "2026-41",
@@ -607,7 +682,8 @@
       "period": "05.20.",
       "institution": "국립밀양등산학교",
       "title": "우천 호박소산행, 99초 챌린지, 스포츠클라이밍",
-      "people": 22
+      "people": 22,
+      "theme": "mountain"
     },
     {
       "id": "2026-40",
@@ -615,7 +691,8 @@
       "period": "05.18.-19.",
       "institution": "트래블마스터즈",
       "title": "어깨동무백패킹",
-      "people": null
+      "people": null,
+      "theme": "mountain"
     },
     {
       "id": "2026-39",
@@ -623,7 +700,8 @@
       "period": "05.17.",
       "institution": "한국등산학교",
       "title": "졸업식 선인봉등반",
-      "people": null
+      "people": null,
+      "theme": "leader"
     },
     {
       "id": "2026-38",
@@ -631,7 +709,8 @@
       "period": "05.16.",
       "institution": "동작구청",
       "title": "스포츠클라이밍 4회차",
-      "people": 10
+      "people": 10,
+      "theme": "mountain"
     },
     {
       "id": "2026-37",
@@ -639,7 +718,8 @@
       "period": "05.15.",
       "institution": "광진구청",
       "title": "야간트래킹 2회차",
-      "people": 12
+      "people": 12,
+      "theme": "mountain"
     },
     {
       "id": "2026-36",
@@ -647,7 +727,8 @@
       "period": "05.15.",
       "institution": "국립밀양등산학교",
       "title": "99초 챌린지, 스포츠클라이밍",
-      "people": 20
+      "people": 20,
+      "theme": "mountain"
     },
     {
       "id": "2026-35",
@@ -655,7 +736,8 @@
       "period": "05.14.",
       "institution": "라이프라인코리아",
       "title": "재난자원봉사론, 재난물품",
-      "people": 34
+      "people": 34,
+      "theme": "disaster"
     },
     {
       "id": "2026-34",
@@ -663,7 +745,8 @@
       "period": "05.09.",
       "institution": "동작구청",
       "title": "스포츠클라이밍 3회차",
-      "people": 9
+      "people": 9,
+      "theme": "mountain"
     },
     {
       "id": "2026-33",
@@ -671,7 +754,8 @@
       "period": "05.08.",
       "institution": "광진구청",
       "title": "야간트래킹 1회차",
-      "people": 20
+      "people": 20,
+      "theme": "mountain"
     },
     {
       "id": "2026-32",
@@ -679,7 +763,8 @@
       "period": "05.07.",
       "institution": "미추홀구청",
       "title": "생존매듭워크숍",
-      "people": 20
+      "people": 20,
+      "theme": "disaster"
     },
     {
       "id": "2026-31",
@@ -687,7 +772,8 @@
       "period": "05.02.",
       "institution": "등산교육위원회",
       "title": "스포츠클라이밍 2회차",
-      "people": 12
+      "people": 12,
+      "theme": "mountain"
     },
     {
       "id": "2026-30",
@@ -695,7 +781,8 @@
       "period": "04.29.",
       "institution": "국립밀양등산학교",
       "title": "99초 챌린지, 스포츠클라이밍",
-      "people": 24
+      "people": 24,
+      "theme": "mountain"
     },
     {
       "id": "2026-29",
@@ -703,7 +790,8 @@
       "period": "04.26.",
       "institution": "한국등산학교",
       "title": "암벽등반 실기, 빌레이, 하강",
-      "people": null
+      "people": null,
+      "theme": "mountain"
     },
     {
       "id": "2026-28",
@@ -711,7 +799,8 @@
       "period": "04.25.",
       "institution": "등산교육위원회",
       "title": "스포츠클라이밍 1회차",
-      "people": 14
+      "people": 14,
+      "theme": "mountain"
     },
     {
       "id": "2026-27",
@@ -719,7 +808,8 @@
       "period": "04.23.-24.",
       "institution": "트래블마스터즈",
       "title": "어깨동무백패킹",
-      "people": 5
+      "people": 5,
+      "theme": "mountain"
     },
     {
       "id": "2026-26",
@@ -727,7 +817,8 @@
       "period": "04.21.-22.",
       "institution": "국립밀양등산학교",
       "title": "LNT, 사니와 배낭꾸리기, 99초 챌린지, 클라이밍, 천황산 산행",
-      "people": 40
+      "people": 40,
+      "theme": "mountain"
     },
     {
       "id": "2026-25",
@@ -735,7 +826,8 @@
       "period": "04.15.",
       "institution": "산울림청소년센터",
       "title": "원미산 등산",
-      "people": 25
+      "people": 25,
+      "theme": "mountain"
     },
     {
       "id": "2026-24",
@@ -743,7 +835,8 @@
       "period": "04.12.",
       "institution": "한국등산학교",
       "title": "암벽등반 실기, 빌레이, 하강(기초슬랩)",
-      "people": null
+      "people": null,
+      "theme": "mountain"
     },
     {
       "id": "2026-23",
@@ -751,7 +844,8 @@
       "period": "04.11.",
       "institution": "한국등산학교",
       "title": "입학식, 일반등산 이론",
-      "people": null
+      "people": null,
+      "theme": "leader"
     },
     {
       "id": "2026-22",
@@ -759,7 +853,8 @@
       "period": "04.11.",
       "institution": "구리시자원봉사센터",
       "title": "방재물품DIY",
-      "people": 39
+      "people": 39,
+      "theme": "disaster"
     },
     {
       "id": "2026-21",
@@ -767,7 +862,8 @@
       "period": "04.10.",
       "institution": "라이프라인코리아",
       "title": "재난대응 활용 워크숍",
-      "people": 42
+      "people": 42,
+      "theme": "disaster"
     },
     {
       "id": "2026-20",
@@ -775,7 +871,8 @@
       "period": "03.31.",
       "institution": "전석복지재단",
       "title": "생존배낭워크숍, 재난물품",
-      "people": 7
+      "people": 7,
+      "theme": "disaster"
     },
     {
       "id": "2026-19",
@@ -783,7 +880,8 @@
       "period": "03.30.",
       "institution": "전석복지재단",
       "title": "생존배낭워크숍, 재난물품",
-      "people": 19
+      "people": 19,
+      "theme": "disaster"
     },
     {
       "id": "2026-18",
@@ -791,7 +889,8 @@
       "period": "03.28.-29.",
       "institution": "국립속초등산학교",
       "title": "가족캠핑그림, 99초, 캠핑법, 클라이밍, 포래스트캐싱",
-      "people": 3
+      "people": 3,
+      "theme": "nature"
     },
     {
       "id": "2026-17",
@@ -799,7 +898,8 @@
       "period": "03.26.-27.",
       "institution": "트래블마스터즈",
       "title": "어깨동무백패킹",
-      "people": 5
+      "people": 5,
+      "theme": "mountain"
     },
     {
       "id": "2026-16",
@@ -807,7 +907,8 @@
       "period": "03.25.",
       "institution": "전석복지재단",
       "title": "생존배낭 재난물품워크숍",
-      "people": 7
+      "people": 7,
+      "theme": "disaster"
     },
     {
       "id": "2026-15",
@@ -815,7 +916,8 @@
       "period": "03.25.",
       "institution": "전석복지재단",
       "title": "생존배낭 버전업",
-      "people": 6
+      "people": 6,
+      "theme": "disaster"
     },
     {
       "id": "2026-14",
@@ -823,7 +925,8 @@
       "period": "03.24.",
       "institution": "전석복지재단",
       "title": "생존배낭 재난물품워크숍",
-      "people": 13
+      "people": 13,
+      "theme": "disaster"
     },
     {
       "id": "2026-13",
@@ -831,7 +934,8 @@
       "period": "03.24.",
       "institution": "전석복지재단",
       "title": "생존배낭 버전업",
-      "people": 1
+      "people": 1,
+      "theme": "disaster"
     },
     {
       "id": "2026-12",
@@ -839,7 +943,8 @@
       "period": "03.21.",
       "institution": "국립밀양등산학교",
       "title": "사니와배낭꾸리기, 스포츠클라이밍",
-      "people": 52
+      "people": 52,
+      "theme": "mountain"
     },
     {
       "id": "2026-11",
@@ -847,7 +952,8 @@
       "period": "03.19.-20.",
       "institution": "트래블마스터즈",
       "title": "어깨동무백패킹",
-      "people": 17
+      "people": 17,
+      "theme": "mountain"
     },
     {
       "id": "2026-8",
@@ -855,7 +961,8 @@
       "period": "03.10.",
       "institution": "구리시자원봉사센터",
       "title": "안전한 마을 만들기 OT(재난대응, 생존배낭, 방재물품DIY)",
-      "people": 18
+      "people": 18,
+      "theme": "disaster"
     },
     {
       "id": "2026-9",
@@ -863,7 +970,8 @@
       "period": "03.04.",
       "institution": "구리시자원봉사센터",
       "title": "생존배낭워크숍",
-      "people": 43
+      "people": 43,
+      "theme": "disaster"
     },
     {
       "id": "2026-6",
@@ -871,7 +979,8 @@
       "period": "02.04.",
       "institution": "영월군자원봉사센터",
       "title": "생존매듭",
-      "people": null
+      "people": null,
+      "theme": "disaster"
     },
     {
       "id": "2026-5",
@@ -879,7 +988,8 @@
       "period": "01.23.",
       "institution": "국립밀양등산학교",
       "title": "스포츠클라이밍, 99초 챌린지",
-      "people": 22
+      "people": 22,
+      "theme": "mountain"
     },
     {
       "id": "2025-109",
@@ -887,7 +997,8 @@
       "period": "12.16.",
       "institution": "구리시자원봉사센터",
       "title": "응급처치법, 심폐소생술",
-      "people": 12
+      "people": 12,
+      "theme": "firstaid"
     },
     {
       "id": "2025-108",
@@ -895,7 +1006,8 @@
       "period": "12.15.",
       "institution": "사당4동 주민센터",
       "title": "생존배낭워크숍",
-      "people": 15
+      "people": 15,
+      "theme": "disaster"
     },
     {
       "id": "2025-107",
@@ -903,7 +1015,8 @@
       "period": "12.13",
       "institution": "사당4동 주민센터",
       "title": "생존배낭워크숍",
-      "people": 29
+      "people": 29,
+      "theme": "disaster"
     },
     {
       "id": "2025-106",
@@ -911,7 +1024,8 @@
       "period": "12.05.-06.",
       "institution": "국립속초등산학교",
       "title": "워크숍",
-      "people": null
+      "people": null,
+      "theme": "mixed"
     },
     {
       "id": "2025-105",
@@ -919,7 +1033,8 @@
       "period": "11.29.",
       "institution": "등산교육위원회",
       "title": "스포츠클라이밍, 트래킹(솔밭공원)",
-      "people": 35
+      "people": 35,
+      "theme": "mountain"
     },
     {
       "id": "2025-104",
@@ -927,7 +1042,8 @@
       "period": "11.22.",
       "institution": "대한산악연맹",
       "title": "등산강사 세미나",
-      "people": null
+      "people": null,
+      "theme": "leader"
     },
     {
       "id": "2025-103",
@@ -935,7 +1051,8 @@
       "period": "11.21.-22.",
       "institution": "국립밀양등산학교",
       "title": "강사 워크숍(프로그램 시연)",
-      "people": 27
+      "people": 27,
+      "theme": "leader"
     },
     {
       "id": "2025-102",
@@ -943,7 +1060,8 @@
       "period": "11.18.",
       "institution": "대덕구청",
       "title": "응급처치, 운반법",
-      "people": 121
+      "people": 121,
+      "theme": "firstaid"
     },
     {
       "id": "2025-101",
@@ -951,7 +1069,8 @@
       "period": "11.17.",
       "institution": "오정종합사회복지관",
       "title": "생존배낭워크숍",
-      "people": 22
+      "people": 22,
+      "theme": "disaster"
     },
     {
       "id": "2025-100",
@@ -959,7 +1078,8 @@
       "period": "11.14.",
       "institution": "국립밀양등산학교",
       "title": "스포츠클라이밍",
-      "people": 35
+      "people": 35,
+      "theme": "mountain"
     },
     {
       "id": "2025-99",
@@ -967,7 +1087,8 @@
       "period": "11.14.",
       "institution": "국립밀양등산학교",
       "title": "안전산행 99초",
-      "people": 31
+      "people": 31,
+      "theme": "mountain"
     },
     {
       "id": "2025-98",
@@ -975,7 +1096,8 @@
       "period": "11.12.",
       "institution": "라이프라인코리아",
       "title": "대피훈련",
-      "people": 21
+      "people": 21,
+      "theme": "disaster"
     },
     {
       "id": "2025-96",
@@ -983,7 +1105,8 @@
       "period": "11.03.",
       "institution": "산울림청소년센터",
       "title": "지오캐싱",
-      "people": 12
+      "people": 12,
+      "theme": "nature"
     },
     {
       "id": "2025-95",
@@ -991,7 +1114,8 @@
       "period": "11.02.",
       "institution": "한국대학산악연맹",
       "title": "암벽등반",
-      "people": 8
+      "people": 8,
+      "theme": "mountain"
     },
     {
       "id": "2025-94",
@@ -999,7 +1123,8 @@
       "period": "11.01.",
       "institution": "미추홀구자원봉사센터",
       "title": "안전골든벨, 응급처치, 비상식, 생존배낭",
-      "people": 87
+      "people": 87,
+      "theme": "disaster"
     },
     {
       "id": "2025-93",
@@ -1007,7 +1132,8 @@
       "period": "10.31.",
       "institution": "등산교육위원회(광진구청)",
       "title": "야간트레킹(아차산)",
-      "people": 8
+      "people": 8,
+      "theme": "mountain"
     },
     {
       "id": "2025-91",
@@ -1015,7 +1141,8 @@
       "period": "10.29.",
       "institution": "국립밀양등산학교",
       "title": "사니와 배낭꾸리기, 산행(천황산)",
-      "people": 44
+      "people": 44,
+      "theme": "mountain"
     },
     {
       "id": "2025-90",
@@ -1023,7 +1150,8 @@
       "period": "10.27.",
       "institution": "산울림청소년센터",
       "title": "원미산 야간산행",
-      "people": 13
+      "people": 13,
+      "theme": "mountain"
     },
     {
       "id": "2025-89",
@@ -1031,7 +1159,8 @@
       "period": "10.26.",
       "institution": "등산교육위원회",
       "title": "LNT 산행(도봉산)",
-      "people": 8
+      "people": 8,
+      "theme": "mountain"
     },
     {
       "id": "2025-88",
@@ -1039,7 +1168,8 @@
       "period": "10.25.",
       "institution": "산울림청소년센터",
       "title": "텐트철영, 숲밧줄놀이, 원미산 등산",
-      "people": null
+      "people": null,
+      "theme": "nature"
     },
     {
       "id": "2025-87",
@@ -1047,7 +1177,8 @@
       "period": "10.23.",
       "institution": "국립밀양등산학교",
       "title": "스포츠클라이밍",
-      "people": 4
+      "people": 4,
+      "theme": "mountain"
     },
     {
       "id": "2025-86",
@@ -1055,7 +1186,8 @@
       "period": "10.22.",
       "institution": "국립밀양등산학교",
       "title": "사니와 배낭꾸리기, 산행(천황산)",
-      "people": 43
+      "people": 43,
+      "theme": "mountain"
     },
     {
       "id": "2025-85",
@@ -1063,7 +1195,8 @@
       "period": "10.21.",
       "institution": "영주시자원봉사센터",
       "title": "생존배낭워크숍, 비상식체험",
-      "people": 18
+      "people": 18,
+      "theme": "disaster"
     },
     {
       "id": "2025-84",
@@ -1071,7 +1204,8 @@
       "period": "10.20.",
       "institution": "산울림청소년센터",
       "title": "비상쉘터만들기, 비상식체험",
-      "people": 16
+      "people": 16,
+      "theme": "disaster"
     },
     {
       "id": "2025-92",
@@ -1079,7 +1213,8 @@
       "period": "10.17.",
       "institution": "등산교육위원회(광진구청)",
       "title": "야간트레킹(아차산)",
-      "people": 7
+      "people": 7,
+      "theme": "mountain"
     },
     {
       "id": "2025-83",
@@ -1087,7 +1222,8 @@
       "period": "10.17.",
       "institution": "등산교육위원회(광진구청)",
       "title": "야간트레킹(아차산)",
-      "people": 9
+      "people": 9,
+      "theme": "mountain"
     },
     {
       "id": "2025-82",
@@ -1095,7 +1231,8 @@
       "period": "10.15.",
       "institution": "천안도시공사",
       "title": "생존배낭워크숍",
-      "people": 15
+      "people": 15,
+      "theme": "disaster"
     },
     {
       "id": "2025-81",
@@ -1103,7 +1240,8 @@
       "period": "10.15.",
       "institution": "라이프라인코리아",
       "title": "생존배낭워크숍",
-      "people": 13
+      "people": 13,
+      "theme": "disaster"
     },
     {
       "id": "2025-80",
@@ -1111,7 +1249,8 @@
       "period": "10.01.",
       "institution": "미추홀구청",
       "title": "생존배낭워크숍",
-      "people": 41
+      "people": 41,
+      "theme": "disaster"
     },
     {
       "id": "2025-79",
@@ -1119,7 +1258,8 @@
       "period": "09.29.-30.",
       "institution": "라이프라인코리아",
       "title": "재난종합훈련",
-      "people": 8
+      "people": 8,
+      "theme": "disaster"
     },
     {
       "id": "2025-78",
@@ -1127,7 +1267,8 @@
       "period": "09.26.-28.",
       "institution": "국립밀양등산학교",
       "title": "특별교육 백패킹 장거리산행(가지산) 이론 : 세계의 산, 자연보호, 등산장비",
-      "people": 19
+      "people": 19,
+      "theme": "mountain"
     },
     {
       "id": "2025-77",
@@ -1135,7 +1276,8 @@
       "period": "09.25.",
       "institution": "라이프라인코리아",
       "title": "방재물품DIY, 생존배낭",
-      "people": 32
+      "people": 32,
+      "theme": "disaster"
     },
     {
       "id": "2025-76",
@@ -1143,7 +1285,8 @@
       "period": "09.24.",
       "institution": "국립밀양등산학교",
       "title": "생존배낭, 스포츠클라이밍",
-      "people": 58
+      "people": 58,
+      "theme": "mixed"
     },
     {
       "id": "2025-75",
@@ -1151,7 +1294,8 @@
       "period": "09.20.",
       "institution": "등산교욱위원회",
       "title": "오르락내리락 2030 도전산악스포츠 : 암벽등반(등반, 하강, 선후등 빌레이)",
-      "people": 14
+      "people": 14,
+      "theme": "mountain"
     },
     {
       "id": "2025-74",
@@ -1159,7 +1303,8 @@
       "period": "09.20.",
       "institution": "강북구자원봉사센터",
       "title": "생존배낭워크숍",
-      "people": 80
+      "people": 80,
+      "theme": "disaster"
     },
     {
       "id": "2025-73",
@@ -1167,7 +1312,8 @@
       "period": "09.19.",
       "institution": "등산교육위원회(광진구청)",
       "title": "야간트레킹(아차산)",
-      "people": 10
+      "people": 10,
+      "theme": "mountain"
     },
     {
       "id": "2025-72",
@@ -1175,7 +1321,8 @@
       "period": "09.19.",
       "institution": "로미지안가든",
       "title": "밧줄놀이, 지오캐싱",
-      "people": 20
+      "people": 20,
+      "theme": "nature"
     },
     {
       "id": "2025-71",
@@ -1183,7 +1330,8 @@
       "period": "09.18.",
       "institution": "국립밀양등산학교",
       "title": "안전산행 99초, 스포츠 클라이밍",
-      "people": 18
+      "people": 18,
+      "theme": "mountain"
     },
     {
       "id": "2025-70",
@@ -1191,7 +1339,8 @@
       "period": "09.17.",
       "institution": "부천시자원봉사센터",
       "title": "생존배낭워크숍",
-      "people": 21
+      "people": 21,
+      "theme": "disaster"
     },
     {
       "id": "2025-69",
@@ -1199,7 +1348,8 @@
       "period": "09.15.",
       "institution": "천안도시공사",
       "title": "생존배낭워크숍",
-      "people": 21
+      "people": 21,
+      "theme": "disaster"
     },
     {
       "id": "2025-68",
@@ -1207,7 +1357,8 @@
       "period": "09.11.",
       "institution": "심원중학교 학부모회",
       "title": "생존배낭꾸리기",
-      "people": 31
+      "people": 31,
+      "theme": "disaster"
     },
     {
       "id": "2025-67",
@@ -1215,7 +1366,8 @@
       "period": "09.09.",
       "institution": "성북구 월곡1동 주민자치회",
       "title": "생존배낭꾸리기",
-      "people": 28
+      "people": 28,
+      "theme": "disaster"
     },
     {
       "id": "2025-66",
@@ -1223,7 +1375,8 @@
       "period": "09.07.",
       "institution": "등산교욱위원회",
       "title": "오르락내리락 2030 도전산악스포츠 : 스포츠클라이밍(지구력, 볼더링), 이론, 매듭법, 스포츠테이핑",
-      "people": 17
+      "people": 17,
+      "theme": "mixed"
     },
     {
       "id": "2025-65",
@@ -1231,7 +1384,8 @@
       "period": "09.06.",
       "institution": "등산교육위원회",
       "title": "오르락내리락 2030 도전산악스포츠 : 스포츠클라이밍(지구력, 볼더링), 이론",
-      "people": 24
+      "people": 24,
+      "theme": "mountain"
     },
     {
       "id": "2025-64",
@@ -1239,7 +1393,8 @@
       "period": "09.02. / 14:00~15:00",
       "institution": "강원도자원봉사센터",
       "title": "생존매듭법",
-      "people": 46
+      "people": 46,
+      "theme": "disaster"
     },
     {
       "id": "2025-63",
@@ -1247,7 +1402,8 @@
       "period": "09.02. / 15:00~16:00",
       "institution": "강원도자원봉사센터",
       "title": "생존매듭법",
-      "people": 46
+      "people": 46,
+      "theme": "disaster"
     },
     {
       "id": "2025-62",
@@ -1255,7 +1411,8 @@
       "period": "09.02.",
       "institution": "라이프라인코리아",
       "title": "커뮤니티방재론, 응급처치법",
-      "people": 59
+      "people": 59,
+      "theme": "disaster"
     },
     {
       "id": "2025-60",
@@ -1263,7 +1420,8 @@
       "period": "08.22.-24.",
       "institution": "국립밀양등산학교",
       "title": "특별교육 백패킹 장거리산행(가지산) 이론 : 세계의 산, 자연보호, 등산장비",
-      "people": 21
+      "people": 21,
+      "theme": "mountain"
     },
     {
       "id": "2025-59",
@@ -1271,7 +1429,8 @@
       "period": "08.21.",
       "institution": "라이프라인코리아",
       "title": "재난비상식, 생존매듭법",
-      "people": 32
+      "people": 32,
+      "theme": "disaster"
     },
     {
       "id": "2025-58",
@@ -1279,7 +1438,8 @@
       "period": "08.19.-20.",
       "institution": "더프라미스",
       "title": "재난약자대피소훈련",
-      "people": 90
+      "people": 90,
+      "theme": "disaster"
     },
     {
       "id": "2025-57",
@@ -1287,7 +1447,8 @@
       "period": "08.16.",
       "institution": "등산교육위원회",
       "title": "숲밧줄놀이, 트리클라이밍",
-      "people": 24
+      "people": 24,
+      "theme": "nature"
     },
     {
       "id": "2025-56",
@@ -1295,7 +1456,8 @@
       "period": "08.15.",
       "institution": "등산교육위원회",
       "title": "숲밧줄놀이, 텐트설치 및 회수, 등산상식퀴즈",
-      "people": 28
+      "people": 28,
+      "theme": "nature"
     },
     {
       "id": "2025-55",
@@ -1303,7 +1465,8 @@
       "period": "08.14.",
       "institution": "등산교육위원회",
       "title": "숲밧줄놀이, 텐트설치 및 회수, 등산상식퀴즈",
-      "people": 20
+      "people": 20,
+      "theme": "nature"
     },
     {
       "id": "2025-54",
@@ -1311,7 +1474,8 @@
       "period": "08.13.",
       "institution": "등산교육위원회",
       "title": "숲밧줄놀이, 텐트설치 및 회수, 등산상식퀴즈",
-      "people": 25
+      "people": 25,
+      "theme": "nature"
     },
     {
       "id": "2025-53",
@@ -1319,7 +1483,8 @@
       "period": "08.08.-09.",
       "institution": "국립속초등산학교",
       "title": "일반등산, 캠핑법, 스포츠클라이밍",
-      "people": 32
+      "people": 32,
+      "theme": "nature"
     },
     {
       "id": "2025-52",
@@ -1327,7 +1492,8 @@
       "period": "08.05.",
       "institution": "국립밀양등산학교",
       "title": "우리 가족 클라이밍 세계로(알반과정)",
-      "people": 7
+      "people": 7,
+      "theme": "mountain"
     },
     {
       "id": "2025-51",
@@ -1335,7 +1501,8 @@
       "period": "08.04.-05.",
       "institution": "국립밀양등산학교",
       "title": "안전산행기초(사니와 배낭꾸리기, 안전산행99초, 스포츠클라이밍, 쇠점골 산행)",
-      "people": 17
+      "people": 17,
+      "theme": "mountain"
     },
     {
       "id": "2025-50",
@@ -1343,7 +1510,8 @@
       "period": "08.01.",
       "institution": "국립밀양등산학교",
       "title": "사니와 배낭꾸리기, 스포츠클라이밍",
-      "people": 31
+      "people": 31,
+      "theme": "mountain"
     },
     {
       "id": "2025-49",
@@ -1351,7 +1519,8 @@
       "period": "07.29.",
       "institution": "서울남부연맹",
       "title": "스포츠클라이밍",
-      "people": 42
+      "people": 42,
+      "theme": "mountain"
     },
     {
       "id": "2025-47",
@@ -1359,7 +1528,8 @@
       "period": "07.21.",
       "institution": "라이프라인코리아",
       "title": "자원봉사론, 응급처치워크숍",
-      "people": 34
+      "people": 34,
+      "theme": "firstaid"
     },
     {
       "id": "2025-46",
@@ -1367,7 +1537,8 @@
       "period": "07.19.-20.",
       "institution": "국립밀양등산학교",
       "title": "사니와 배낭꾸리기, 스포츠클라이밍, 노르딕워킹, 명상 노르딕워킹, 밧줄놀이",
-      "people": 17
+      "people": 17,
+      "theme": "nature"
     },
     {
       "id": "2025-45",
@@ -1375,7 +1546,8 @@
       "period": "07.18.",
       "institution": "강원도공무원교육원",
       "title": "아침가리계곡트레킹",
-      "people": null
+      "people": null,
+      "theme": "mountain"
     },
     {
       "id": "2025-43",
@@ -1383,7 +1555,8 @@
       "period": "07.16.",
       "institution": "라이프라인코리아",
       "title": "재난비상식, 응급처치, 생존매듭, 방재물품DIY",
-      "people": 34
+      "people": 34,
+      "theme": "disaster"
     },
     {
       "id": "2025-42",
@@ -1391,7 +1564,8 @@
       "period": "07.11.",
       "institution": "라이프라인코리아",
       "title": "재난대피, 방재물품DIY",
-      "people": 24
+      "people": 24,
+      "theme": "disaster"
     },
     {
       "id": "2025-41",
@@ -1399,7 +1573,8 @@
       "period": "07.08.",
       "institution": "라이프라인코리아",
       "title": "재난비상식, 방재물품DIY",
-      "people": 32
+      "people": 32,
+      "theme": "disaster"
     },
     {
       "id": "2025-39",
@@ -1407,7 +1582,8 @@
       "period": "07.04.",
       "institution": "라이프라인코리아",
       "title": "재난대응워크숍, 방재물품DIY",
-      "people": 37
+      "people": 37,
+      "theme": "disaster"
     },
     {
       "id": "2025-38",
@@ -1415,7 +1591,8 @@
       "period": "07.03.",
       "institution": "라이프라인코리아",
       "title": "재난대응워크숍, 방재물품DIY",
-      "people": 33
+      "people": 33,
+      "theme": "disaster"
     },
     {
       "id": "2025-37",
@@ -1423,7 +1600,8 @@
       "period": "06.25.",
       "institution": "라이프라인코리아",
       "title": "생활안전교육",
-      "people": 53
+      "people": 53,
+      "theme": "disaster"
     },
     {
       "id": "2025-36",
@@ -1431,7 +1609,8 @@
       "period": "06.22.",
       "institution": "등산교육위원회",
       "title": "오전 : 응급처치법 이론 실습 오후 : 클라이밍 구술면접 응급처치 실습",
-      "people": 32
+      "people": 32,
+      "theme": "leader"
     },
     {
       "id": "2025-35",
@@ -1439,7 +1618,8 @@
       "period": "06.21.",
       "institution": "로미지안가든",
       "title": "숲밧줄놀이",
-      "people": 41
+      "people": 41,
+      "theme": "nature"
     },
     {
       "id": "2025-34",
@@ -1447,7 +1627,8 @@
       "period": "06.19.",
       "institution": "가평군자원봉사센터",
       "title": "재난비상식, 재난대피, 방재물품DIY",
-      "people": 30
+      "people": 30,
+      "theme": "disaster"
     },
     {
       "id": "2025-33",
@@ -1455,7 +1636,8 @@
       "period": "06.15.",
       "institution": "산울림청소년센터",
       "title": "숲밧줄놀이, 쉘터만들기",
-      "people": 15
+      "people": 15,
+      "theme": "nature"
     },
     {
       "id": "2025-32",
@@ -1463,7 +1645,8 @@
       "period": "06.13.",
       "institution": "등산교육위원회(광진구청)",
       "title": "야간트레킹(아차산)",
-      "people": 11
+      "people": 11,
+      "theme": "mountain"
     },
     {
       "id": "2025-31",
@@ -1471,7 +1654,8 @@
       "period": "06.12.",
       "institution": "라이프라인코리아",
       "title": "재난비상식, 응급처치",
-      "people": 42
+      "people": 42,
+      "theme": "disaster"
     },
     {
       "id": "2025-30",
@@ -1479,7 +1663,8 @@
       "period": "06.11.",
       "institution": "라이프라인코리아",
       "title": "재난대피, 응급처치",
-      "people": 32
+      "people": 32,
+      "theme": "disaster"
     },
     {
       "id": "2025-29",
@@ -1487,7 +1672,8 @@
       "period": "06.05.",
       "institution": "라이프라인코리아",
       "title": "재난심리워크숍, 응급처치워크숍",
-      "people": 42
+      "people": 42,
+      "theme": "disaster"
     },
     {
       "id": "2025-28",
@@ -1495,7 +1681,8 @@
       "period": "06.01.",
       "institution": "산울림청소년센터",
       "title": "숲밧줄놀이, 쉘터만들기",
-      "people": 25
+      "people": 25,
+      "theme": "nature"
     },
     {
       "id": "2025-27",
@@ -1503,7 +1690,8 @@
       "period": "05.30.",
       "institution": "등산교육위원회(광진구청)",
       "title": "야간트레킹(아차산)",
-      "people": 13
+      "people": 13,
+      "theme": "mountain"
     },
     {
       "id": "2025-25",
@@ -1511,7 +1699,8 @@
       "period": "05.26.-27.",
       "institution": "국립밀양등산학교",
       "title": "안전산행 99초, 스포츠 클라이밍, 천황산 산행 4km(얼음골+케이블카)",
-      "people": 32
+      "people": 32,
+      "theme": "mountain"
     },
     {
       "id": "2025-24",
@@ -1519,7 +1708,8 @@
       "period": "05.22.-24.",
       "institution": "국립밀양등산학교",
       "title": "청소년박람회(산행 OX퀴즈, 간이 레스큐튜브 만들기)",
-      "people": 376
+      "people": 376,
+      "theme": "mixed"
     },
     {
       "id": "2025-23",
@@ -1527,7 +1717,8 @@
       "period": "05.21.",
       "institution": "라이프라인코리아",
       "title": "재난안전교육",
-      "people": 53
+      "people": 53,
+      "theme": "disaster"
     },
     {
       "id": "2025-22",
@@ -1535,7 +1726,8 @@
       "period": "05.17.",
       "institution": "교하청소년문화의집",
       "title": "청소년 도보 프로그램(율곡습지공원~리비교 역사문화공원)",
-      "people": 26
+      "people": 26,
+      "theme": "mountain"
     },
     {
       "id": "2025-21",
@@ -1543,7 +1735,8 @@
       "period": "05.16.",
       "institution": "등산교육위원회(광진구청)",
       "title": "야간트레킹(아차산)",
-      "people": 7
+      "people": 7,
+      "theme": "mountain"
     },
     {
       "id": "2025-20",
@@ -1551,7 +1744,8 @@
       "period": "05.13.-15.",
       "institution": "트레블마스터즈",
       "title": "트레킹(백령도~대청도)",
-      "people": 82
+      "people": 82,
+      "theme": "mountain"
     },
     {
       "id": "2025-19",
@@ -1559,7 +1753,8 @@
       "period": "05.09.",
       "institution": "등산교육위원회(광진구청)",
       "title": "야간트레킹",
-      "people": 7
+      "people": 7,
+      "theme": "mountain"
     },
     {
       "id": "2025-18",
@@ -1567,7 +1762,8 @@
       "period": "05.09.-11.",
       "institution": "국립밀양등산학교",
       "title": "모바일 클라이밍",
-      "people": 549
+      "people": 549,
+      "theme": "mountain"
     },
     {
       "id": "2025-17",
@@ -1575,7 +1771,8 @@
       "period": "04.30.",
       "institution": "용산구자원봉사센터",
       "title": "생존매듭법",
-      "people": 13
+      "people": 13,
+      "theme": "disaster"
     },
     {
       "id": "2025-16",
@@ -1583,7 +1780,8 @@
       "period": "04.30.",
       "institution": "서울둘레길",
       "title": "서울둘레길 21코스(신방학중~도봉산 만남의광장)",
-      "people": 81
+      "people": 81,
+      "theme": "mountain"
     },
     {
       "id": "2025-15",
@@ -1591,7 +1789,8 @@
       "period": "04.26.",
       "institution": "라이프라인코리아",
       "title": "대피, 응급처치, 생존물품",
-      "people": 88
+      "people": 88,
+      "theme": "disaster"
     },
     {
       "id": "2025-14",
@@ -1599,7 +1798,8 @@
       "period": "04.23.",
       "institution": "라이프라인코리아",
       "title": "화재안전교육",
-      "people": 53
+      "people": 53,
+      "theme": "disaster"
     },
     {
       "id": "2025-13",
@@ -1607,7 +1807,8 @@
       "period": "04.19.",
       "institution": "부천시여성청소년센터",
       "title": "생존배낭꾸리기, 심폐소생술",
-      "people": 31
+      "people": 31,
+      "theme": "disaster"
     },
     {
       "id": "2025-12",
@@ -1615,7 +1816,8 @@
       "period": "04.18.",
       "institution": "라이프라인코리아",
       "title": "운반법, 응급처치법, 라이프해킹",
-      "people": 24
+      "people": 24,
+      "theme": "disaster"
     },
     {
       "id": "2025-11",
@@ -1623,7 +1825,8 @@
       "period": "04.17.",
       "institution": "대전시 대덕구청",
       "title": "생존매듭법",
-      "people": 3
+      "people": 3,
+      "theme": "disaster"
     },
     {
       "id": "2025-10",
@@ -1631,7 +1834,8 @@
       "period": "04.11.",
       "institution": "라이프라인코리아",
       "title": "운반법, 응급처치법, 라이프해킹",
-      "people": 4
+      "people": 4,
+      "theme": "disaster"
     },
     {
       "id": "2025-8",
@@ -1639,7 +1843,8 @@
       "period": "03.28.-30.",
       "institution": "더프라미스",
       "title": "구호활동(필요물품지원, 공무원 소방관 진화대 간식지원, 아동청소년 물품지원)",
-      "people": null
+      "people": null,
+      "theme": "disaster"
     },
     {
       "id": "2025-7",
@@ -1647,7 +1852,8 @@
       "period": "03.22.",
       "institution": "구리시자원봉사센터",
       "title": "대피법, 심폐소생술, 재난비상식, 안전 모니터링 활동",
-      "people": 52
+      "people": 52,
+      "theme": "disaster"
     },
     {
       "id": "2025-6",
@@ -1655,7 +1861,8 @@
       "period": "03.12.",
       "institution": "구리시자원봉사센터",
       "title": "재난대응 체험학교 오리엔테이션",
-      "people": 13
+      "people": 13,
+      "theme": "disaster"
     },
     {
       "id": "2025-5",
@@ -1663,7 +1870,8 @@
       "period": "02.13.",
       "institution": "트레블마스터즈",
       "title": "스키입문자 교육",
-      "people": 6
+      "people": 6,
+      "theme": "mountain"
     },
     {
       "id": "2024-87",
@@ -1671,7 +1879,8 @@
       "period": "12.30.",
       "institution": "국립밀양등산학교",
       "title": "스포츠클라이밍 체험",
-      "people": 22
+      "people": 22,
+      "theme": "mountain"
     },
     {
       "id": "2024-86",
@@ -1679,7 +1888,8 @@
       "period": "12.27.",
       "institution": "라이프라인코리아",
       "title": "생존배낭워크숍",
-      "people": null
+      "people": null,
+      "theme": "disaster"
     },
     {
       "id": "2024-85",
@@ -1687,7 +1897,8 @@
       "period": "12.20.",
       "institution": "라이프라인코리아",
       "title": "생존배낭 물품 배우기",
-      "people": 41
+      "people": 41,
+      "theme": "disaster"
     },
     {
       "id": "2024-84",
@@ -1695,7 +1906,8 @@
       "period": "12.15.-16.",
       "institution": "국립밀양등산학교",
       "title": "캠핑, 등반 등 장비정리",
-      "people": 6
+      "people": 6,
+      "theme": "nature"
     },
     {
       "id": "2024-83",
@@ -1703,7 +1915,8 @@
       "period": "12.12.",
       "institution": "라이프라인코리아",
       "title": "전북자원봉사센터 재난약자 종합훈련(응급처치, 운반법, 라이프해킹)",
-      "people": 64
+      "people": 64,
+      "theme": "disaster"
     },
     {
       "id": "2024-82",
@@ -1711,7 +1924,8 @@
       "period": "12.05.",
       "institution": "라이프라인코리아",
       "title": "생존매듭법",
-      "people": 14
+      "people": 14,
+      "theme": "disaster"
     },
     {
       "id": "2024-81",
@@ -1719,7 +1933,8 @@
       "period": "12.04.",
       "institution": "라이프라인코리아",
       "title": "응급처치법",
-      "people": 14
+      "people": 14,
+      "theme": "firstaid"
     },
     {
       "id": "2024-80",
@@ -1727,7 +1942,8 @@
       "period": "11.29.",
       "institution": "라이프라인코리아",
       "title": "대피법",
-      "people": 14
+      "people": 14,
+      "theme": "disaster"
     },
     {
       "id": "2024-79",
@@ -1735,7 +1951,8 @@
       "period": "11.28.",
       "institution": "라이프라인코리아",
       "title": "라이프해킹",
-      "people": 14
+      "people": 14,
+      "theme": "disaster"
     },
     {
       "id": "2024-78",
@@ -1743,7 +1960,8 @@
       "period": "11.02.",
       "institution": "서울시산악연맹 등산교육위원회",
       "title": "클라이밍 체험",
-      "people": 25
+      "people": 25,
+      "theme": "mountain"
     },
     {
       "id": "2024-77",
@@ -1751,7 +1969,8 @@
       "period": "10.31.",
       "institution": "라이프라인코리아",
       "title": "운반법, 대피법, 재난생존서바이벌팁",
-      "people": 44
+      "people": 44,
+      "theme": "disaster"
     },
     {
       "id": "2024-76",
@@ -1759,7 +1978,8 @@
       "period": "10.30.",
       "institution": "라이프라인코리아",
       "title": "생존배낭워크숍, 재난비상식 체험, 재난대응워크숍",
-      "people": 54
+      "people": 54,
+      "theme": "disaster"
     },
     {
       "id": "2024-74",
@@ -1767,7 +1987,8 @@
       "period": "10.27.",
       "institution": "서울시산악연맹 등산교육위원회",
       "title": "구술, 하강 테스트",
-      "people": 11
+      "people": 11,
+      "theme": "leader"
     },
     {
       "id": "2024-73",
@@ -1775,7 +1996,8 @@
       "period": "10.26.",
       "institution": "교하청소년문화의집",
       "title": "도보프로그램",
-      "people": 21
+      "people": 21,
+      "theme": "mountain"
     },
     {
       "id": "2024-72",
@@ -1783,7 +2005,8 @@
       "period": "10.26.",
       "institution": "구리시자원봉사센터",
       "title": "생존배낭꾸리기, 대피법, 응급처치",
-      "people": 46
+      "people": 46,
+      "theme": "disaster"
     },
     {
       "id": "2024-71",
@@ -1791,7 +2014,8 @@
       "period": "10.19.",
       "institution": "계양구자원봉사센터",
       "title": "생존배낭꾸리기, 비상식체험",
-      "people": 47
+      "people": 47,
+      "theme": "disaster"
     },
     {
       "id": "2024-70",
@@ -1799,7 +2023,8 @@
       "period": "10.18.",
       "institution": "구리시자원봉사센터",
       "title": "봉사원의 역할, 비상배낭, 대피법 운반법, 응급처치법 / 이론 오리엔테이션",
-      "people": 11
+      "people": 11,
+      "theme": "disaster"
     },
     {
       "id": "2024-69",
@@ -1807,7 +2032,8 @@
       "period": "10.14.",
       "institution": "인천시교육청 평생학습관",
       "title": "슬기로운 등산생활 일반등산",
-      "people": 10
+      "people": 10,
+      "theme": "mountain"
     },
     {
       "id": "2024-68",
@@ -1815,7 +2041,8 @@
       "period": "10.12.",
       "institution": "서대문구자원봉사센터",
       "title": "생존배낭꾸리기",
-      "people": 80
+      "people": 80,
+      "theme": "disaster"
     },
     {
       "id": "2024-67",
@@ -1823,7 +2050,8 @@
       "period": "10.07.-08.",
       "institution": "국립등산학교",
       "title": "어성전 코스 7km 트레킹, 백패킹",
-      "people": 19
+      "people": 19,
+      "theme": "mountain"
     },
     {
       "id": "2024-66",
@@ -1831,7 +2059,8 @@
       "period": "10.02.",
       "institution": "국립등산학교",
       "title": "자유학기제 이론수업",
-      "people": 17
+      "people": 17,
+      "theme": "mixed"
     },
     {
       "id": "2024-65",
@@ -1839,7 +2068,8 @@
       "period": "09.28.-29.",
       "institution": "남목도시재생현장지원센터",
       "title": "문패만들기, 밧줄놀이, 캠핑법, 야간하이킹, 생존배낭",
-      "people": 21
+      "people": 21,
+      "theme": "mixed"
     },
     {
       "id": "2024-64",
@@ -1847,7 +2077,8 @@
       "period": "09.25.",
       "institution": "부천시자원봉사센터",
       "title": "방재물품DIY, 생존매듭",
-      "people": 24
+      "people": 24,
+      "theme": "disaster"
     },
     {
       "id": "2024-63",
@@ -1855,7 +2086,8 @@
       "period": "09.23.-24.",
       "institution": "국립등산학교",
       "title": "어성전 코스 7km 트레킹, 백패킹",
-      "people": 43
+      "people": 43,
+      "theme": "mountain"
     },
     {
       "id": "2024-62",
@@ -1863,7 +2095,8 @@
       "period": "09.21.",
       "institution": "부천여성청소년센터",
       "title": "생활안전(생존배낭꾸리기, 생존물품실습)",
-      "people": 12
+      "people": 12,
+      "theme": "disaster"
     },
     {
       "id": "2024-61",
@@ -1871,7 +2104,8 @@
       "period": "09.20.",
       "institution": "국립등산학교",
       "title": "자유학기제 이론수업",
-      "people": 37
+      "people": 37,
+      "theme": "mixed"
     },
     {
       "id": "2024-59",
@@ -1879,7 +2113,8 @@
       "period": "09.12.",
       "institution": "강남어린이회관",
       "title": "스포츠클라이밍 체험",
-      "people": 41
+      "people": 41,
+      "theme": "mountain"
     },
     {
       "id": "2024-58",
@@ -1887,7 +2122,8 @@
       "period": "09.09.-11.",
       "institution": "국립등산학교",
       "title": "숲밧줄놀이, 스포츠클라이밍, 등산1(장수대-십이선녀탕-남교리), 등산2(흘림골-주전골-오색)",
-      "people": 27
+      "people": 27,
+      "theme": "nature"
     },
     {
       "id": "2024-57",
@@ -1895,7 +2131,8 @@
       "period": "09.07.",
       "institution": "미추홀구자원봉사센터",
       "title": "생존배낭, 생존매듭, 재난비상식체험",
-      "people": 90
+      "people": 90,
+      "theme": "disaster"
     },
     {
       "id": "2024-56",
@@ -1903,7 +2140,8 @@
       "period": "09.05.",
       "institution": "라이프라인코리아",
       "title": "생존매듭워크숍, 재난비상식체험",
-      "people": 22
+      "people": 22,
+      "theme": "disaster"
     },
     {
       "id": "2024-54",
@@ -1911,7 +2149,8 @@
       "period": "09.03.",
       "institution": "라이프라인코리아",
       "title": "생존매듭워크숍, 생존배낭워크숍",
-      "people": 42
+      "people": 42,
+      "theme": "disaster"
     },
     {
       "id": "2024-53",
@@ -1919,7 +2158,8 @@
       "period": "08.23.",
       "institution": "라이프라인코리아",
       "title": "생존배낭, 응급처치, 대피법",
-      "people": 50
+      "people": 50,
+      "theme": "disaster"
     },
     {
       "id": "2024-51",
@@ -1927,7 +2167,8 @@
       "period": "08.18.",
       "institution": "서울시산악연맹 등산교육위원회",
       "title": "숲밧줄놀이, 트리클라이밍",
-      "people": 26
+      "people": 26,
+      "theme": "nature"
     },
     {
       "id": "2024-50",
@@ -1935,7 +2176,8 @@
       "period": "08.17.",
       "institution": "서울시산악연맹 등산교육위원회",
       "title": "숲밧줄놀이, 트리클라이밍",
-      "people": 28
+      "people": 28,
+      "theme": "nature"
     },
     {
       "id": "2024-49",
@@ -1943,7 +2185,8 @@
       "period": "08.16.",
       "institution": "서울시산악연맹 등산교육위원회",
       "title": "숲밧줄놀이, 트리클라이밍",
-      "people": 20
+      "people": 20,
+      "theme": "nature"
     },
     {
       "id": "2024-48",
@@ -1951,7 +2194,8 @@
       "period": "08.09.-10.",
       "institution": "국립등산학교",
       "title": "숲밧줄놀이, 일반등산, 신선대 등산",
-      "people": 28
+      "people": 28,
+      "theme": "nature"
     },
     {
       "id": "2024-47",
@@ -1959,7 +2203,8 @@
       "period": "07.26.",
       "institution": "라이프라인코리아",
       "title": "응급처치법, 재난비상식, 재난대피",
-      "people": 22
+      "people": 22,
+      "theme": "disaster"
     },
     {
       "id": "2024-46",
@@ -1967,7 +2212,8 @@
       "period": "07.24.-25.",
       "institution": "국립등산학교",
       "title": "숲밧줄놀이, 일반등산, 하이킹, 스포츠클라이밍",
-      "people": 18
+      "people": 18,
+      "theme": "nature"
     },
     {
       "id": "2024-45",
@@ -1975,7 +2221,8 @@
       "period": "07.20.",
       "institution": "구리시자원봉사센터",
       "title": "생존배낭워크숍",
-      "people": 29
+      "people": 29,
+      "theme": "disaster"
     },
     {
       "id": "2024-44",
@@ -1983,7 +2230,8 @@
       "period": "07.19.",
       "institution": "라이프라인코리아",
       "title": "방재물품DIY, 생존매듭",
-      "people": 27
+      "people": 27,
+      "theme": "disaster"
     },
     {
       "id": "2024-43",
@@ -1991,7 +2239,8 @@
       "period": "07.16.",
       "institution": "라이프라인코리아",
       "title": "생존배낭",
-      "people": 112
+      "people": 112,
+      "theme": "disaster"
     },
     {
       "id": "2024-42",
@@ -1999,7 +2248,8 @@
       "period": "07.15.",
       "institution": "국립등산학교",
       "title": "아웃도어 저널링(인제진로체험지원센터)",
-      "people": 38
+      "people": 38,
+      "theme": "nature"
     },
     {
       "id": "2024-40",
@@ -2007,7 +2257,8 @@
       "period": "07.13.",
       "institution": "라이프라인코리아",
       "title": "재난물품, 재난비상식",
-      "people": 28
+      "people": 28,
+      "theme": "disaster"
     },
     {
       "id": "2024-39",
@@ -2015,7 +2266,8 @@
       "period": "07.12.",
       "institution": "라이프라인코리아",
       "title": "재난비상식, 생존매듭",
-      "people": 24
+      "people": 24,
+      "theme": "disaster"
     },
     {
       "id": "2024-38",
@@ -2023,7 +2275,8 @@
       "period": "07.10.",
       "institution": "라이프라인코리아",
       "title": "재난대응, 재난비상식, 생존배낭",
-      "people": 45
+      "people": 45,
+      "theme": "disaster"
     },
     {
       "id": "2024-37",
@@ -2031,7 +2284,8 @@
       "period": "07.03.",
       "institution": "라이프라인코리아",
       "title": "생존매듭워크숍, 문제해결워크숍",
-      "people": 32
+      "people": 32,
+      "theme": "disaster"
     },
     {
       "id": "2024-36",
@@ -2039,7 +2293,8 @@
       "period": "06.27.",
       "institution": "라이프라인코리아",
       "title": "재난자원봉사론, 재난비상식",
-      "people": 32
+      "people": 32,
+      "theme": "disaster"
     },
     {
       "id": "2024-34",
@@ -2047,7 +2302,8 @@
       "period": "06.21.",
       "institution": "라이프라인코리아",
       "title": "비상식체험, 생존배낭워크숍, 생존매듭워크숍",
-      "people": 38
+      "people": 38,
+      "theme": "disaster"
     },
     {
       "id": "2024-33",
@@ -2055,7 +2311,8 @@
       "period": "06.20.",
       "institution": "국립등산학교",
       "title": "아웃도어 저널링(인제진로체험지원센터)",
-      "people": 24
+      "people": 24,
+      "theme": "nature"
     },
     {
       "id": "2024-32",
@@ -2063,7 +2320,8 @@
       "period": "06.15.",
       "institution": "계양구자원봉사센터",
       "title": "생존배낭워크숍, 재난비상식 체험",
-      "people": 33
+      "people": 33,
+      "theme": "disaster"
     },
     {
       "id": "2024-31",
@@ -2071,7 +2329,8 @@
       "period": "06.12.",
       "institution": "라이프라인코리아",
       "title": "재난물품, 생존매듭",
-      "people": 51
+      "people": 51,
+      "theme": "disaster"
     },
     {
       "id": "2024-30",
@@ -2079,7 +2338,8 @@
       "period": "06.11.",
       "institution": "라이프라인코리아",
       "title": "생존배낭워크숍",
-      "people": 30
+      "people": 30,
+      "theme": "disaster"
     },
     {
       "id": "2024-28",
@@ -2087,7 +2347,8 @@
       "period": "06.09.",
       "institution": "서울시산악연맹 등산교육위원회",
       "title": "클라이밍, 응급처치, 구술면접",
-      "people": null
+      "people": null,
+      "theme": "leader"
     },
     {
       "id": "2024-27",
@@ -2095,7 +2356,8 @@
       "period": "06.08.",
       "institution": "부천시교육지원청",
       "title": "숲밧줄놀이, 생존매듭워크숍",
-      "people": 18
+      "people": 18,
+      "theme": "mixed"
     },
     {
       "id": "2024-26",
@@ -2103,7 +2365,8 @@
       "period": "06.05.",
       "institution": "라이프라인코리아",
       "title": "지진안전교육",
-      "people": 41
+      "people": 41,
+      "theme": "disaster"
     },
     {
       "id": "2024-25",
@@ -2111,7 +2374,8 @@
       "period": "06.04.",
       "institution": "라이프라인코리아",
       "title": "응급처치법",
-      "people": 41
+      "people": 41,
+      "theme": "firstaid"
     },
     {
       "id": "2024-24",
@@ -2119,7 +2383,8 @@
       "period": "06.02.",
       "institution": "서울시산악연맹 등산교육위원회",
       "title": "올바른 캠핑법",
-      "people": null
+      "people": null,
+      "theme": "nature"
     },
     {
       "id": "2024-23",
@@ -2127,7 +2392,8 @@
       "period": "05.31.",
       "institution": "라이프라인코리아",
       "title": "구호소구성하기/생존배낭워크숍(교구 및 실제물건)",
-      "people": 38
+      "people": 38,
+      "theme": "disaster"
     },
     {
       "id": "2024-21",
@@ -2135,7 +2401,8 @@
       "period": "05.27.",
       "institution": "대한적십자 경기지사 동북부봉사관",
       "title": "재난구호교육 응급처치법",
-      "people": 32
+      "people": 32,
+      "theme": "disaster"
     },
     {
       "id": "2024-20",
@@ -2143,7 +2410,8 @@
       "period": "05.23.",
       "institution": "라이프라인코리아",
       "title": "구호소구성하기/생존배낭워크숍(교구 및 실제물건)",
-      "people": 29
+      "people": 29,
+      "theme": "disaster"
     },
     {
       "id": "2024-18",
@@ -2151,7 +2419,8 @@
       "period": "05.22.",
       "institution": "라이프라인코리아",
       "title": "화재안전",
-      "people": 41
+      "people": 41,
+      "theme": "disaster"
     },
     {
       "id": "2024-17",
@@ -2159,7 +2428,8 @@
       "period": "05.21.",
       "institution": "라이프라인코리아",
       "title": "생활안전 생존배낭꾸리기",
-      "people": 41
+      "people": 41,
+      "theme": "disaster"
     },
     {
       "id": "2024-16",
@@ -2167,7 +2437,8 @@
       "period": "05.16.",
       "institution": "국립등산학교",
       "title": "아웃도어 저널링(인제진로체험지원센터)",
-      "people": 22
+      "people": 22,
+      "theme": "nature"
     },
     {
       "id": "2024-14",
@@ -2175,7 +2446,8 @@
       "period": "05.09.",
       "institution": "라이프라인코리아",
       "title": "응급처치법, 방재물품DIY",
-      "people": 27
+      "people": 27,
+      "theme": "disaster"
     },
     {
       "id": "2024-13",
@@ -2183,7 +2455,8 @@
       "period": "05.04.-05.",
       "institution": "국립등산학교",
       "title": "가랜드만들기, 숲밧줄놀이, 캠핑법, 포레스트캐싱, 스포츠클라이밍 / 실내취침(비예보)",
-      "people": 16
+      "people": 16,
+      "theme": "nature"
     },
     {
       "id": "2024-12",
@@ -2191,7 +2464,8 @@
       "period": "04.14.",
       "institution": "국립등산학교",
       "title": "생존배낭꾸리기, 스포츠클라이밍, 캠핑법, 노리숲길 보물찾기",
-      "people": 25
+      "people": 25,
+      "theme": "mixed"
     },
     {
       "id": "2024-11",
@@ -2199,7 +2473,8 @@
       "period": "04.13. 04.20.-21. 04.27.-28. 05.11-12. 05.18.-19.",
       "institution": "한국등산학교",
       "title": "1주차 입학식 2주차 시스템 및 등반 교육 3주차 오봉 4주차 인수봉(BAC취침 / 인수B) 5주차 선인봉(배첼로 1피치)",
-      "people": 55
+      "people": 55,
+      "theme": "leader"
     },
     {
       "id": "2024-10",
@@ -2207,7 +2482,8 @@
       "period": "04.11.-12.",
       "institution": "국립등산학교",
       "title": "숲밧줄놀이, 생존배낭워크숍, 스포츠클라이밍 실습산행(화엄사~성인봉)",
-      "people": 29
+      "people": 29,
+      "theme": "mixed"
     },
     {
       "id": "2024-9",
@@ -2215,7 +2491,8 @@
       "period": "03.23.",
       "institution": "라이프라인코리아",
       "title": "생존배낭 물품 배우기",
-      "people": 51
+      "people": 51,
+      "theme": "disaster"
     },
     {
       "id": "2024-8",
@@ -2223,7 +2500,8 @@
       "period": "03.22.",
       "institution": "소사청소년센터",
       "title": "심폐소생술(경연대회 준비)",
-      "people": 12
+      "people": 12,
+      "theme": "firstaid"
     },
     {
       "id": "2024-7",
@@ -2231,7 +2509,8 @@
       "period": "03.14.-15.",
       "institution": "국립등산학교",
       "title": "2024년도 가족 및 청소년 강사연수 시연 : 숲밧줄놀이, 생존배낭워크숍, 스포츠클라이밍 등",
-      "people": 10
+      "people": 10,
+      "theme": "leader"
     },
     {
       "id": "2024-5",
@@ -2239,7 +2518,8 @@
       "period": "02.05.",
       "institution": "국립등산학교",
       "title": "일반등산(등산기본기술)",
-      "people": 61
+      "people": 61,
+      "theme": "mountain"
     },
     {
       "id": "2023-152",
@@ -2247,7 +2527,8 @@
       "period": "12.19.",
       "institution": "구리시자원봉사센터",
       "title": "재난물품워크숍",
-      "people": 43
+      "people": 43,
+      "theme": "disaster"
     },
     {
       "id": "2023-151",
@@ -2255,7 +2536,8 @@
       "period": "12.13.",
       "institution": "남동구자원봉사센터",
       "title": "초동응급처치법, 초동대피법",
-      "people": 51
+      "people": 51,
+      "theme": "disaster"
     },
     {
       "id": "2023-150",
@@ -2263,7 +2545,8 @@
       "period": "12.12.",
       "institution": "남동구자원봉사센터",
       "title": "자원봉사자의역할, 생존배낭워크숍",
-      "people": 66
+      "people": 66,
+      "theme": "disaster"
     },
     {
       "id": "2023-149",
@@ -2271,7 +2554,8 @@
       "period": "11.25.",
       "institution": "산울림청소년센터",
       "title": "모험학교(숲밧줄놀이, 쉘터만들기, 비상식 체험)",
-      "people": 14
+      "people": 14,
+      "theme": "mixed"
     },
     {
       "id": "2023-148",
@@ -2279,7 +2563,8 @@
       "period": "11.24.",
       "institution": "라이프라인코리아",
       "title": "생존매듭법, 운반법, 쉘터구축, 응급처치",
-      "people": 169
+      "people": 169,
+      "theme": "disaster"
     },
     {
       "id": "2023-147",
@@ -2287,7 +2572,8 @@
       "period": "11.23.",
       "institution": "라이프라인코리아",
       "title": "생존배낭워크숍, 재난물품DIY, 재난대피워크샵",
-      "people": 25
+      "people": 25,
+      "theme": "disaster"
     },
     {
       "id": "2023-146",
@@ -2295,7 +2581,8 @@
       "period": "11.22.",
       "institution": "라이프라인코리아",
       "title": "모의강의, 강사의 역할",
-      "people": 13
+      "people": 13,
+      "theme": "leader"
     },
     {
       "id": "2023-145",
@@ -2303,7 +2590,8 @@
       "period": "11.18.",
       "institution": "부천여성청소년센터",
       "title": "재난안전 생활안전 / 생존배낭, 재난물품",
-      "people": 20
+      "people": 20,
+      "theme": "disaster"
     },
     {
       "id": "2023-143",
@@ -2311,7 +2599,8 @@
       "period": "11.15.",
       "institution": "라이프라인코리아",
       "title": "생존배낭워크숍, 방재DIY워크숍",
-      "people": 25
+      "people": 25,
+      "theme": "disaster"
     },
     {
       "id": "2023-142",
@@ -2319,7 +2608,8 @@
       "period": "11.13.",
       "institution": "국립등산학교",
       "title": "2023년 가족힐링캠프 결산",
-      "people": 6
+      "people": 6,
+      "theme": "mixed"
     },
     {
       "id": "2023-141",
@@ -2327,7 +2617,8 @@
       "period": "11.08.",
       "institution": "전주시자원봉사센터",
       "title": "응급처치법, 재난대피",
-      "people": 82
+      "people": 82,
+      "theme": "disaster"
     },
     {
       "id": "2023-140",
@@ -2335,7 +2626,8 @@
       "period": "11.07.",
       "institution": "서대문구자원봉사센터",
       "title": "재난대비 자원봉사 이론, 생존배낭꾸리기, 재난물품(보온포, 카드칼)",
-      "people": 82
+      "people": 82,
+      "theme": "disaster"
     },
     {
       "id": "2023-139",
@@ -2343,7 +2635,8 @@
       "period": "11.05.",
       "institution": "산울림청소년센터",
       "title": "모험학교(숲밧줄놀이, 쉘터만들기, 비상식 체험)",
-      "people": 41
+      "people": 41,
+      "theme": "mixed"
     },
     {
       "id": "2023-138",
@@ -2351,7 +2644,8 @@
       "period": "11.04.",
       "institution": "인천 계양구자원봉사센터",
       "title": "생존배낭워크숍",
-      "people": 40
+      "people": 40,
+      "theme": "disaster"
     },
     {
       "id": "2023-137",
@@ -2359,7 +2653,8 @@
       "period": "10.31.",
       "institution": "라이프라인코리아",
       "title": "재난대피워크샵",
-      "people": 11
+      "people": 11,
+      "theme": "disaster"
     },
     {
       "id": "2023-135",
@@ -2367,7 +2662,8 @@
       "period": "10.29.",
       "institution": "산울림청소년센터",
       "title": "기후재난대응교실_생존배낭워크숍",
-      "people": 30
+      "people": 30,
+      "theme": "disaster"
     },
     {
       "id": "2023-134",
@@ -2375,7 +2671,8 @@
       "period": "10.28.",
       "institution": "산울림청소년센터",
       "title": "기후재난대응교실_라이프해킹워크숍",
-      "people": 19
+      "people": 19,
+      "theme": "disaster"
     },
     {
       "id": "2023-133",
@@ -2383,7 +2680,8 @@
       "period": "10.25.",
       "institution": "영주시자원봉사센터",
       "title": "생존배낭워크숍",
-      "people": 21
+      "people": 21,
+      "theme": "disaster"
     },
     {
       "id": "2023-132",
@@ -2391,7 +2689,8 @@
       "period": "10.24.",
       "institution": "라이프라인코리아",
       "title": "생존배낭워크숍",
-      "people": 14
+      "people": 14,
+      "theme": "disaster"
     },
     {
       "id": "2023-131",
@@ -2399,7 +2698,8 @@
       "period": "10.21.",
       "institution": "더프라미스",
       "title": "SH캠프(실내 4개 과목, 야외 5개과목)",
-      "people": null
+      "people": null,
+      "theme": "mixed"
     },
     {
       "id": "2023-130",
@@ -2407,7 +2707,8 @@
       "period": "10.20.",
       "institution": "서울시산악연맹 등산교육위원회",
       "title": "스포츠클라이밍 체험",
-      "people": 15
+      "people": 15,
+      "theme": "mountain"
     },
     {
       "id": "2023-127",
@@ -2415,7 +2716,8 @@
       "period": "10.15.",
       "institution": "국립등산학교",
       "title": "스포츠클라이밍",
-      "people": 28
+      "people": 28,
+      "theme": "mountain"
     },
     {
       "id": "2023-126",
@@ -2423,7 +2725,8 @@
       "period": "10.14.-15.",
       "institution": "국립등산학교",
       "title": "문패만들기, 숲밧줄놀이, 캠핑법, 오리엔티어링, 스포츠클라이밍",
-      "people": 19
+      "people": 19,
+      "theme": "nature"
     },
     {
       "id": "2023-125",
@@ -2431,7 +2734,8 @@
       "period": "10.14.",
       "institution": "국립등산학교",
       "title": "스포츠클라이밍",
-      "people": 16
+      "people": 16,
+      "theme": "mountain"
     },
     {
       "id": "2023-124",
@@ -2439,7 +2743,8 @@
       "period": "10.10.-12.",
       "institution": "국립등산학교",
       "title": "백패킹",
-      "people": 35
+      "people": 35,
+      "theme": "mountain"
     },
     {
       "id": "2023-122",
@@ -2447,7 +2752,8 @@
       "period": "10.08.",
       "institution": "국립등산학교",
       "title": "스포츠클라이밍",
-      "people": 24
+      "people": 24,
+      "theme": "mountain"
     },
     {
       "id": "2023-121",
@@ -2455,7 +2761,8 @@
       "period": "10.07.",
       "institution": "국립등산학교",
       "title": "스포츠클라이밍",
-      "people": 27
+      "people": 27,
+      "theme": "mountain"
     },
     {
       "id": "2023-120",
@@ -2463,7 +2770,8 @@
       "period": "10.07.-08.",
       "institution": "국립등산학교",
       "title": "문패만들기, 숲밧줄놀이, 캠핑법, 오리엔티어링, 스포츠클라이밍",
-      "people": 15
+      "people": 15,
+      "theme": "nature"
     },
     {
       "id": "2023-117",
@@ -2471,7 +2779,8 @@
       "period": "10.04.-05.",
       "institution": "국립등산학교",
       "title": "스포츠클라이밍, 일반등산, 약수숲길 3길 등산",
-      "people": 20
+      "people": 20,
+      "theme": "mountain"
     },
     {
       "id": "2023-116",
@@ -2479,7 +2788,8 @@
       "period": "09.23.-24",
       "institution": "한국등산학교",
       "title": "실기교육(천축사, 대슬랩) / 오봉",
-      "people": null
+      "people": null,
+      "theme": "mountain"
     },
     {
       "id": "2023-115",
@@ -2487,7 +2797,8 @@
       "period": "09.22.",
       "institution": "라이프라인코리아",
       "title": "비상식체험워크숍, 생존배낭워크숍",
-      "people": null
+      "people": null,
+      "theme": "disaster"
     },
     {
       "id": "2023-114",
@@ -2495,7 +2806,8 @@
       "period": "09.20.-21.",
       "institution": "국립등산학교",
       "title": "스포츠클라이밍, 일반등산, 약수숲길 3길 등산",
-      "people": 20
+      "people": 20,
+      "theme": "mountain"
     },
     {
       "id": "2023-113",
@@ -2503,7 +2815,8 @@
       "period": "09.19.-20.",
       "institution": "국립등산학교",
       "title": "청소년아웃도어안전캠프(생존배낭, 추척기호, 비상식, 체온유지, 쉘터만들기",
-      "people": 28
+      "people": 28,
+      "theme": "disaster"
     },
     {
       "id": "2023-112",
@@ -2511,7 +2824,8 @@
       "period": "09.17.",
       "institution": "한국등산학교",
       "title": "실기교육(기초슬랩, 소슬랩, 대슬랩) / 매듭법, 후등자확보, 하강",
-      "people": 40
+      "people": 40,
+      "theme": "mountain"
     },
     {
       "id": "2023-111",
@@ -2519,7 +2833,8 @@
       "period": "09.16.",
       "institution": "미추홀구자원봉사센터",
       "title": "생존배낭워크숍, 비상식, 재난대피워크숍",
-      "people": 80
+      "people": 80,
+      "theme": "disaster"
     },
     {
       "id": "2023-110",
@@ -2527,7 +2842,8 @@
       "period": "09.14.-15.",
       "institution": "국립등산학교",
       "title": "청소년아웃도어안전캠프(생존배낭, 추척기호, 비상식, 체온유지, 쉘터만들기",
-      "people": 30
+      "people": 30,
+      "theme": "disaster"
     },
     {
       "id": "2023-109",
@@ -2535,7 +2851,8 @@
       "period": "09.13.",
       "institution": "라이프라인코리아",
       "title": "생존스킬팁, 생존매듭법, 재난물품, 운반법",
-      "people": 21
+      "people": 21,
+      "theme": "disaster"
     },
     {
       "id": "2023-108",
@@ -2543,7 +2860,8 @@
       "period": "09.12.-13.",
       "institution": "국립등산학교",
       "title": "청소년아웃도어안전캠프(생존배낭, 추척기호, 비상식, 체온유지, 쉘터만들기",
-      "people": 30
+      "people": 30,
+      "theme": "disaster"
     },
     {
       "id": "2023-107",
@@ -2551,7 +2869,8 @@
       "period": "09.12.",
       "institution": "세움 교육협동조합(대구)",
       "title": "화재안전대피키트 컨설팅",
-      "people": 3
+      "people": 3,
+      "theme": "disaster"
     },
     {
       "id": "2023-106",
@@ -2559,7 +2878,8 @@
       "period": "09.09.-10.",
       "institution": "한국등산학교",
       "title": "입학식, 이론교육, 실기교육(기초슬랩, 소슬랩, 대슬랩) / 매듭법, 후등자확보, 하강",
-      "people": 40
+      "people": 40,
+      "theme": "leader"
     },
     {
       "id": "2023-105",
@@ -2567,7 +2887,8 @@
       "period": "09.07.-08.",
       "institution": "국립등산학교",
       "title": "청소년아웃도어안전캠프(생존배낭, 추척기호, 비상식, 체온유지, 쉘터만들기",
-      "people": 28
+      "people": 28,
+      "theme": "disaster"
     },
     {
       "id": "2023-104",
@@ -2575,7 +2896,8 @@
       "period": "09.05.-06.",
       "institution": "국립등산학교",
       "title": "청소년아웃도어안전캠프(생존배낭, 추척기호, 비상식, 체온유지, 쉘터만들기",
-      "people": 27
+      "people": 27,
+      "theme": "disaster"
     },
     {
       "id": "2023-103",
@@ -2583,7 +2905,8 @@
       "period": "09.04.",
       "institution": "라이프라인코리아",
       "title": "응급처치법, 재난대피",
-      "people": 6
+      "people": 6,
+      "theme": "disaster"
     },
     {
       "id": "2023-101",
@@ -2591,7 +2914,8 @@
       "period": "08.31.",
       "institution": "인천시학생교육원",
       "title": "텐트설치 및 회수, 숲밧줄놀이, 쉘터만들기",
-      "people": null
+      "people": null,
+      "theme": "nature"
     },
     {
       "id": "2023-99",
@@ -2599,7 +2923,8 @@
       "period": "08.28.",
       "institution": "라이프라인코리아",
       "title": "재난 서바이벌팁, 재난대피와 응급처치",
-      "people": 52
+      "people": 52,
+      "theme": "disaster"
     },
     {
       "id": "2023-98",
@@ -2607,7 +2932,8 @@
       "period": "08.26.-27.",
       "institution": "국립등산학교",
       "title": "여름방학3차_문패만들기, 숲밧줄놀이, 캠핑법, 스포츠클라이밍",
-      "people": 25
+      "people": 25,
+      "theme": "nature"
     },
     {
       "id": "2023-97",
@@ -2615,7 +2941,8 @@
       "period": "08.24.-25.",
       "institution": "국립등산학교",
       "title": "숲속힐링캠프_스포츠클라이밍, 숲밧줄놀이, 주전골 트레킹",
-      "people": 23
+      "people": 23,
+      "theme": "nature"
     },
     {
       "id": "2023-96",
@@ -2623,7 +2950,8 @@
       "period": "08.22.-24.",
       "institution": "국립등산학교",
       "title": "암벽등반기초, 매듭법, 장비 설명 및 착용, 하강, 수바위 등반",
-      "people": 22
+      "people": 22,
+      "theme": "mountain"
     },
     {
       "id": "2023-95",
@@ -2631,7 +2959,8 @@
       "period": "08.19.-20.",
       "institution": "국립등산학교",
       "title": "여름방학3차_문패만들기, 숲밧줄놀이, 캠핑법, 스포츠클라이밍",
-      "people": 25
+      "people": 25,
+      "theme": "nature"
     },
     {
       "id": "2023-94",
@@ -2639,7 +2968,8 @@
       "period": "08.18.",
       "institution": "인천시학생교육원",
       "title": "아웃도어 생존교육",
-      "people": 3
+      "people": 3,
+      "theme": "disaster"
     },
     {
       "id": "2023-93",
@@ -2647,7 +2977,8 @@
       "period": "08.17.",
       "institution": "서울시자원봉사센터",
       "title": "이재민 구호 및 지원(쉘터구축, 해체, 구호물품, 재난물품)",
-      "people": 303
+      "people": 303,
+      "theme": "disaster"
     },
     {
       "id": "2023-92",
@@ -2655,7 +2986,8 @@
       "period": "08.08.-09.",
       "institution": "국립등산학교",
       "title": "여름방학3차_문패만들기, 숲밧줄놀이, 캠핑법, 스포츠클라이밍",
-      "people": 15
+      "people": 15,
+      "theme": "nature"
     },
     {
       "id": "2023-91",
@@ -2663,7 +2995,8 @@
       "period": "08.05.-06.",
       "institution": "국립등산학교",
       "title": "여름방학2차_문패만들기, 숲밧줄놀이, 캠핑법, 스포츠클라이밍",
-      "people": 18
+      "people": 18,
+      "theme": "nature"
     },
     {
       "id": "2023-89",
@@ -2671,7 +3004,8 @@
       "period": "08.01.-02.",
       "institution": "국립등산학교",
       "title": "여름방학1차_문패만들기, 생존배낭, 스포츠클라이밍, 볼더링, 하강(아빠)",
-      "people": 20
+      "people": 20,
+      "theme": "mixed"
     },
     {
       "id": "2023-88",
@@ -2679,7 +3013,8 @@
       "period": "07.31.",
       "institution": "강릉시자원봉사센터",
       "title": "라이프해킹워크숍, 생존배낭워크숍",
-      "people": 13
+      "people": 13,
+      "theme": "disaster"
     },
     {
       "id": "2023-87",
@@ -2687,7 +3022,8 @@
       "period": "07.29.",
       "institution": "산울림청소년센터",
       "title": "청소년국제교류 안전교육",
-      "people": 13
+      "people": 13,
+      "theme": "mixed"
     },
     {
       "id": "2023-86",
@@ -2695,7 +3031,8 @@
       "period": "07.26.",
       "institution": "라이프라인코리아",
       "title": "생존배낭워크숍",
-      "people": 20
+      "people": 20,
+      "theme": "disaster"
     },
     {
       "id": "2023-85",
@@ -2703,7 +3040,8 @@
       "period": "07.25.",
       "institution": "국립등산학교",
       "title": "생존배낭, 숲밧줄놀이, 스포츠클라이밍",
-      "people": 17
+      "people": 17,
+      "theme": "mixed"
     },
     {
       "id": "2023-84",
@@ -2711,7 +3049,8 @@
       "period": "07.19.",
       "institution": "라이프라인코리아",
       "title": "재난안전교육(재난, 일상생활, 대재난)",
-      "people": 302
+      "people": 302,
+      "theme": "disaster"
     },
     {
       "id": "2023-83",
@@ -2719,7 +3058,8 @@
       "period": "07.17.",
       "institution": "더프라미스",
       "title": "서바이벌, 협동대피, 응급처치 섹션별 운영",
-      "people": 191
+      "people": 191,
+      "theme": "disaster"
     },
     {
       "id": "2023-81",
@@ -2727,7 +3067,8 @@
       "period": "07.15.",
       "institution": "더프라미스",
       "title": "생존배낭, 내마음의 구급상자, 재난보드게임",
-      "people": 57
+      "people": 57,
+      "theme": "disaster"
     },
     {
       "id": "2023-79",
@@ -2735,7 +3076,8 @@
       "period": "07.12.",
       "institution": "국립등산학교",
       "title": "어반아웃도어과정 / 스포츠클라이밍, 숲밧줄놀이",
-      "people": 21
+      "people": 21,
+      "theme": "nature"
     },
     {
       "id": "2023-78",
@@ -2743,7 +3085,8 @@
       "period": "07.08.",
       "institution": "구리시자원봉사센터",
       "title": "생존배낭워크샵",
-      "people": 28
+      "people": 28,
+      "theme": "disaster"
     },
     {
       "id": "2023-77",
@@ -2751,7 +3094,8 @@
       "period": "07.07.",
       "institution": "더프라미스",
       "title": "합동재난대응팀",
-      "people": 11
+      "people": 11,
+      "theme": "disaster"
     },
     {
       "id": "2023-73",
@@ -2759,7 +3103,8 @@
       "period": "07.01.-02.",
       "institution": "국립등산학교",
       "title": "문패만들기, 숲밧줄놀이, 캠핑법, 스포츠클라이밍, 볼더링, 하강(아빠)",
-      "people": 24
+      "people": 24,
+      "theme": "nature"
     },
     {
       "id": "2023-72",
@@ -2767,7 +3112,8 @@
       "period": "06.29.-30.",
       "institution": "국립등산학교",
       "title": "숲속힐링캠프_스포츠클라이밍, 숲밧줄놀이, 주전골 트레킹",
-      "people": 24
+      "people": 24,
+      "theme": "nature"
     },
     {
       "id": "2023-71",
@@ -2775,7 +3121,8 @@
       "period": "06.28.",
       "institution": "라이프라인코리아",
       "title": "응급처치법, 재난대피",
-      "people": 32
+      "people": 32,
+      "theme": "disaster"
     },
     {
       "id": "2023-70",
@@ -2783,7 +3130,8 @@
       "period": "06.27.",
       "institution": "라이프라인코리아",
       "title": "현안교육, 응급처치법",
-      "people": 35
+      "people": 35,
+      "theme": "firstaid"
     },
     {
       "id": "2023-68",
@@ -2791,7 +3139,8 @@
       "period": "06.26.",
       "institution": "더프라미스",
       "title": "이주배경가족 재난대응통합교육(생존배낭워크숍)",
-      "people": 20
+      "people": 20,
+      "theme": "disaster"
     },
     {
       "id": "2023-67",
@@ -2799,7 +3148,8 @@
       "period": "06.25.",
       "institution": "등산교육위원회",
       "title": "생활스포츠지도사 2급 실기/구술 대비반 강습회",
-      "people": 35
+      "people": 35,
+      "theme": "leader"
     },
     {
       "id": "2023-66",
@@ -2807,7 +3157,8 @@
       "period": "06.20.",
       "institution": "라이프라인코리아",
       "title": "재난물품워크숍, 재난대피워크숍",
-      "people": 26
+      "people": 26,
+      "theme": "disaster"
     },
     {
       "id": "2023-64",
@@ -2815,7 +3166,8 @@
       "period": "06.16.",
       "institution": "라이프라인코리아",
       "title": "방재물품DIY, 생존배낭워크숍",
-      "people": 37
+      "people": 37,
+      "theme": "disaster"
     },
     {
       "id": "2023-63",
@@ -2823,7 +3175,8 @@
       "period": "06.15.",
       "institution": "라이프라인코리아",
       "title": "생존배낭워크숍, 비상식, 재난대피워크숍",
-      "people": 35
+      "people": 35,
+      "theme": "disaster"
     },
     {
       "id": "2023-62",
@@ -2831,7 +3184,8 @@
       "period": "06.14.",
       "institution": "라이프라인코리아",
       "title": "방재물품DIY, 방재물품",
-      "people": 32
+      "people": 32,
+      "theme": "disaster"
     },
     {
       "id": "2023-61",
@@ -2839,7 +3193,8 @@
       "period": "06.13.-14.",
       "institution": "국립등산학교",
       "title": "청소년아웃도어안전캠프(생존배낭, 추척기호, 비상식, 체온유지, 쉘터만들기",
-      "people": 22
+      "people": 22,
+      "theme": "disaster"
     },
     {
       "id": "2023-60",
@@ -2847,7 +3202,8 @@
       "period": "06.12.",
       "institution": "더프라미스",
       "title": "이주배경가족 재난대응통합교육(생존배낭워크숍)",
-      "people": 15
+      "people": 15,
+      "theme": "disaster"
     },
     {
       "id": "2023-59",
@@ -2855,7 +3211,8 @@
       "period": "06.10.-11.",
       "institution": "국립등산학교",
       "title": "문패만들기, 숲밧줄놀이, 캠핑법, 스포츠클라이밍",
-      "people": 27
+      "people": 27,
+      "theme": "nature"
     },
     {
       "id": "2023-58",
@@ -2863,7 +3220,8 @@
       "period": "06.08.",
       "institution": "라이프라인코리아",
       "title": "재난심리, 재난물품",
-      "people": 24
+      "people": 24,
+      "theme": "disaster"
     },
     {
       "id": "2023-57",
@@ -2871,7 +3229,8 @@
       "period": "06.08.",
       "institution": "경기도적십자사",
       "title": "응급처치워크샵",
-      "people": 36
+      "people": 36,
+      "theme": "firstaid"
     },
     {
       "id": "2023-56",
@@ -2879,7 +3238,8 @@
       "period": "06.07.",
       "institution": "더프라미스",
       "title": "이주배경가족 재난대응통합교육(생존배낭워크숍)",
-      "people": 18
+      "people": 18,
+      "theme": "disaster"
     },
     {
       "id": "2023-55",
@@ -2887,7 +3247,8 @@
       "period": "06.03.-04.",
       "institution": "국립등산학교",
       "title": "문패만들기, 숲밧줄놀이, 캠핑법, 스포츠클라이밍",
-      "people": 18
+      "people": 18,
+      "theme": "nature"
     },
     {
       "id": "2023-54",
@@ -2895,7 +3256,8 @@
       "period": "06.02.",
       "institution": "더프라미스",
       "title": "이주배경가족 재난대응통합교육(생존배낭워크숍)",
-      "people": 18
+      "people": 18,
+      "theme": "disaster"
     },
     {
       "id": "2023-53",
@@ -2903,7 +3265,8 @@
       "period": "05.30.",
       "institution": "더프라미스",
       "title": "이주배경가족 재난대응통합교육(생존배낭워크숍)",
-      "people": 26
+      "people": 26,
+      "theme": "disaster"
     },
     {
       "id": "2023-52",
@@ -2911,7 +3274,8 @@
       "period": "05.27.-28.",
       "institution": "국립등산학교",
       "title": "문패만들기, 숲밧줄놀이, 캠핑법, 스포츠클라이밍, 볼더링, 하강(아빠)",
-      "people": 21
+      "people": 21,
+      "theme": "nature"
     },
     {
       "id": "2023-51",
@@ -2919,7 +3283,8 @@
       "period": "05.24.",
       "institution": "더프라미스",
       "title": "이주배경가족 재난대응통합교육(생존배낭워크숍)",
-      "people": 10
+      "people": 10,
+      "theme": "disaster"
     },
     {
       "id": "2023-50",
@@ -2927,7 +3292,8 @@
       "period": "05.24.",
       "institution": "더프라미스",
       "title": "이주배경가족 재난대응통합교육(생존배낭워크숍)",
-      "people": 13
+      "people": 13,
+      "theme": "disaster"
     },
     {
       "id": "2023-49",
@@ -2935,7 +3301,8 @@
       "period": "05.23.",
       "institution": "국립등산학교",
       "title": "청소년아웃도어안전캠프(생존배낭, 추척기호, 비상식, 체온유지, 쉘터만들기",
-      "people": 24
+      "people": 24,
+      "theme": "disaster"
     },
     {
       "id": "2023-48",
@@ -2943,7 +3310,8 @@
       "period": "05.21.",
       "institution": "한국등산학교",
       "title": "선인봉 등반, 졸업식",
-      "people": null
+      "people": null,
+      "theme": "leader"
     },
     {
       "id": "2023-47",
@@ -2951,7 +3319,8 @@
       "period": "05.20.",
       "institution": "등산교육위원회",
       "title": "3장 등산 기본기술(일반등산)",
-      "people": 15
+      "people": 15,
+      "theme": "mountain"
     },
     {
       "id": "2023-46",
@@ -2959,7 +3328,8 @@
       "period": "05.18.",
       "institution": "라이프라인코리아",
       "title": "라이프해킹워크숍",
-      "people": 23
+      "people": 23,
+      "theme": "disaster"
     },
     {
       "id": "2023-45",
@@ -2967,7 +3337,8 @@
       "period": "05.18.",
       "institution": "라이프라인코리아",
       "title": "비상식체험워크숍, 생존배낭워크숍",
-      "people": 29
+      "people": 29,
+      "theme": "disaster"
     },
     {
       "id": "2023-43",
@@ -2975,7 +3346,8 @@
       "period": "05.13.",
       "institution": "계양구자원봉사센터",
       "title": "생존배낭워크숍",
-      "people": 56
+      "people": 56,
+      "theme": "disaster"
     },
     {
       "id": "2023-42",
@@ -2983,7 +3355,8 @@
       "period": "05.06.-07.",
       "institution": "국립등산학교",
       "title": "문패만들기, 숲밧줄놀이, 캠핑법, 스탬프플레이(아침 산책으로 대체), 스포츠클라이밍",
-      "people": 23
+      "people": 23,
+      "theme": "nature"
     },
     {
       "id": "2023-41",
@@ -2991,7 +3364,8 @@
       "period": "05.03.",
       "institution": "라이프라인코리아",
       "title": "재난대피워크샵, 비상배낭워크샵",
-      "people": 48
+      "people": 48,
+      "theme": "disaster"
     },
     {
       "id": "2023-40",
@@ -2999,7 +3373,8 @@
       "period": "05.02.",
       "institution": "의정부YWCA",
       "title": "라이프해킹워크숍",
-      "people": 11
+      "people": 11,
+      "theme": "disaster"
     },
     {
       "id": "2023-39",
@@ -3007,7 +3382,8 @@
       "period": "04.28.",
       "institution": "구리시자원봉사센터",
       "title": "재난발생 대비 재난대피 워크숍",
-      "people": 56
+      "people": 56,
+      "theme": "disaster"
     },
     {
       "id": "2023-38",
@@ -3015,7 +3391,8 @@
       "period": "04.27.",
       "institution": "구리시자원봉사센터",
       "title": "자원봉사자의역할, 대피대응요령, 응급처치법",
-      "people": 56
+      "people": 56,
+      "theme": "disaster"
     },
     {
       "id": "2023-36",
@@ -3023,7 +3400,8 @@
       "period": "04.22.-23.",
       "institution": "국립등산학교",
       "title": "문패만들기, 숲밧줄놀이, 캠핑법, 스탬프플레이, 스포츠클라이밍",
-      "people": 27
+      "people": 27,
+      "theme": "nature"
     },
     {
       "id": "2023-35",
@@ -3031,7 +3409,8 @@
       "period": "04.21.",
       "institution": "구리시자원봉사센터",
       "title": "생존배낭워크숍",
-      "people": 48
+      "people": 48,
+      "theme": "disaster"
     },
     {
       "id": "2023-34",
@@ -3039,7 +3418,8 @@
       "period": "04.20.",
       "institution": "구리시자원봉사센터",
       "title": "자원봉사자의역할, 대피대응요령, 응급처치법",
-      "people": 48
+      "people": 48,
+      "theme": "disaster"
     },
     {
       "id": "2023-33",
@@ -3047,7 +3427,8 @@
       "period": "03.30.",
       "institution": "경기도청소년활동진흥센터",
       "title": "청소년활동 지도자 재난위기대응 안전역량 강화 워크숍 1차",
-      "people": 27
+      "people": 27,
+      "theme": "leader"
     },
     {
       "id": "2023-32",
@@ -3055,7 +3436,8 @@
       "period": "03.29.",
       "institution": "라이프라인코리아",
       "title": "재난안전기반기술 매듭법",
-      "people": 26
+      "people": 26,
+      "theme": "disaster"
     },
     {
       "id": "2023-29",
@@ -3063,7 +3445,8 @@
       "period": "03.23.",
       "institution": "경기도청소년활동진흥센터",
       "title": "청소년활동 재난위기대응 안전역량 강화 워크숍",
-      "people": 4
+      "people": 4,
+      "theme": "disaster"
     },
     {
       "id": "2023-25",
@@ -3071,7 +3454,8 @@
       "period": "03.20.",
       "institution": "더프라미스",
       "title": "이주배경가족 재난대응통합교육(생존배낭워크숍)",
-      "people": 21
+      "people": 21,
+      "theme": "disaster"
     },
     {
       "id": "2023-24",
@@ -3079,7 +3463,8 @@
       "period": "03.19.",
       "institution": "산울림청소년센터",
       "title": "청소년 야외활동의 이해",
-      "people": 7
+      "people": 7,
+      "theme": "nature"
     },
     {
       "id": "2023-23",
@@ -3087,7 +3472,8 @@
       "period": "03.17.",
       "institution": "더프라미스",
       "title": "이주배경가족 재난대응통합교육(생존배낭워크숍)",
-      "people": 38
+      "people": 38,
+      "theme": "disaster"
     },
     {
       "id": "2023-22",
@@ -3095,7 +3481,8 @@
       "period": "03.16.",
       "institution": "더프라미스",
       "title": "이주배경가족 재난대응통합교육(생존배낭워크숍)",
-      "people": 17
+      "people": 17,
+      "theme": "disaster"
     },
     {
       "id": "2023-21",
@@ -3103,7 +3490,8 @@
       "period": "03.15.",
       "institution": "더프라미스",
       "title": "이주배경가족 재난대응통합교육(생존배낭워크숍)",
-      "people": 19
+      "people": 19,
+      "theme": "disaster"
     },
     {
       "id": "2023-20",
@@ -3111,7 +3499,8 @@
       "period": "03.14.",
       "institution": "국립등산학교",
       "title": "공직자연수 숲속힐링캠프 / 숲밧줄놀이, 스포츠클라이밍",
-      "people": 18
+      "people": 18,
+      "theme": "nature"
     },
     {
       "id": "2023-19",
@@ -3119,7 +3508,8 @@
       "period": "03.10.",
       "institution": "더프라미스",
       "title": "이주배경가족 재난대응통합교육",
-      "people": 22
+      "people": 22,
+      "theme": "disaster"
     },
     {
       "id": "2023-18",
@@ -3127,7 +3517,8 @@
       "period": "03.09.",
       "institution": "더프라미스",
       "title": "이주배경가족 재난대응통합교육",
-      "people": 30
+      "people": 30,
+      "theme": "disaster"
     },
     {
       "id": "2023-16",
@@ -3135,7 +3526,8 @@
       "period": "02.28.",
       "institution": "더프라미스",
       "title": "이주배경가족 재난대응통합교육",
-      "people": 14
+      "people": 14,
+      "theme": "disaster"
     },
     {
       "id": "2023-14",
@@ -3143,7 +3535,8 @@
       "period": "02.22.",
       "institution": "더프라미스",
       "title": "이주배경가족 재난대응통합교육",
-      "people": 13
+      "people": 13,
+      "theme": "disaster"
     },
     {
       "id": "2023-13",
@@ -3151,7 +3544,8 @@
       "period": "02.20.",
       "institution": "더프라미스",
       "title": "이주배경가족 재난대응통합교육 / 생존배낭워크샵",
-      "people": 20
+      "people": 20,
+      "theme": "disaster"
     },
     {
       "id": "2023-12",
@@ -3159,7 +3553,8 @@
       "period": "02.15.",
       "institution": "국립등산학교",
       "title": "공직자연수 숲속힐링캠프 / 숲밧줄놀이, 스포츠클라이밍",
-      "people": 11
+      "people": 11,
+      "theme": "nature"
     },
     {
       "id": "2023-11",
@@ -3167,7 +3562,8 @@
       "period": "02.09.",
       "institution": "더프라미스",
       "title": "이주배경가족 재난대응통합교육",
-      "people": 14
+      "people": 14,
+      "theme": "disaster"
     },
     {
       "id": "2023-7",
@@ -3175,7 +3571,8 @@
       "period": "01.14.",
       "institution": "더프라미스",
       "title": "이주배경가족 재난대응통합교육 / 생존배낭워크샵",
-      "people": 19
+      "people": 19,
+      "theme": "disaster"
     },
     {
       "id": "2022-136",
@@ -3183,7 +3580,8 @@
       "period": "12.20.",
       "institution": "더프라미스",
       "title": "이주배경가족 재난대응통합교육(생존배낭워크숍)",
-      "people": 17
+      "people": 17,
+      "theme": "disaster"
     },
     {
       "id": "2022-134",
@@ -3191,7 +3589,8 @@
       "period": "12.15.",
       "institution": "터치포굿",
       "title": "SH캠프_생존배낭워크숍",
-      "people": 10
+      "people": 10,
+      "theme": "disaster"
     },
     {
       "id": "2022-133",
@@ -3199,7 +3598,8 @@
       "period": "12.14.",
       "institution": "터치포굿",
       "title": "SH캠프_응급처치워크샵",
-      "people": 21
+      "people": 21,
+      "theme": "firstaid"
     },
     {
       "id": "2022-132",
@@ -3207,7 +3607,8 @@
       "period": "12.13.",
       "institution": "터치포굿",
       "title": "SH캠프_재난대피워크샵",
-      "people": 16
+      "people": 16,
+      "theme": "disaster"
     },
     {
       "id": "2022-131",
@@ -3215,7 +3616,8 @@
       "period": "12.13.",
       "institution": "터치포굿",
       "title": "SH캠프_방제음식체험워크샵",
-      "people": 20
+      "people": 20,
+      "theme": "disaster"
     },
     {
       "id": "2022-129",
@@ -3223,7 +3625,8 @@
       "period": "12.11.",
       "institution": "국립등산학교",
       "title": "마운틴리더인증제 평가(후등, 횡단)",
-      "people": 12
+      "people": 12,
+      "theme": "leader"
     },
     {
       "id": "2022-128",
@@ -3231,7 +3634,8 @@
       "period": "12.10. / 14:00~17:00",
       "institution": "더프라미스",
       "title": "이주배경가족 재난대응통합교육",
-      "people": 18
+      "people": 18,
+      "theme": "disaster"
     },
     {
       "id": "2022-127",
@@ -3239,7 +3643,8 @@
       "period": "12.10. / 10:00~13:00",
       "institution": "더프라미스",
       "title": "이주배경가족 재난대응통합교육",
-      "people": 18
+      "people": 18,
+      "theme": "disaster"
     },
     {
       "id": "2022-126",
@@ -3247,7 +3652,8 @@
       "period": "12.08.",
       "institution": "터치포굿",
       "title": "SH캠프_응급처치워크샵",
-      "people": 15
+      "people": 15,
+      "theme": "firstaid"
     },
     {
       "id": "2022-125",
@@ -3255,7 +3661,8 @@
       "period": "12.08.",
       "institution": "터치포굿",
       "title": "SH캠프_재난대피워크샵",
-      "people": 12
+      "people": 12,
+      "theme": "disaster"
     },
     {
       "id": "2022-124",
@@ -3263,7 +3670,8 @@
       "period": "12.07.",
       "institution": "터치포굿",
       "title": "SH캠프_응급처치워크샵",
-      "people": 19
+      "people": 19,
+      "theme": "firstaid"
     },
     {
       "id": "2022-122",
@@ -3271,7 +3679,8 @@
       "period": "12.06.",
       "institution": "수원시건강가정지원센터",
       "title": "재난안전교육 일상 속에서 발생하는 다양한 재난상황 대응방법 알기",
-      "people": 10
+      "people": 10,
+      "theme": "disaster"
     },
     {
       "id": "2022-121",
@@ -3279,7 +3688,8 @@
       "period": "12.06.",
       "institution": "터치포굿",
       "title": "SH캠프_재난대피워크샵",
-      "people": 14
+      "people": 14,
+      "theme": "disaster"
     },
     {
       "id": "2022-120",
@@ -3287,7 +3697,8 @@
       "period": "12.06.",
       "institution": "터치포굿",
       "title": "SH캠프_생존배낭워크숍",
-      "people": 19
+      "people": 19,
+      "theme": "disaster"
     },
     {
       "id": "2022-119",
@@ -3295,7 +3706,8 @@
       "period": "12.05.",
       "institution": "경기도청소년활동진흥센터",
       "title": "방구석탈출프로젝트_라이프해킹워크샵, 세이프홈워크샵",
-      "people": 36
+      "people": 36,
+      "theme": "disaster"
     },
     {
       "id": "2022-118",
@@ -3303,7 +3715,8 @@
       "period": "12.01.",
       "institution": "경기도청소년활동진흥센터",
       "title": "방구석탈출프로젝트_라이프해킹워크샵, 세이프홈워크샵",
-      "people": 33
+      "people": 33,
+      "theme": "disaster"
     },
     {
       "id": "2022-117",
@@ -3311,7 +3724,8 @@
       "period": "11.30.",
       "institution": "더프라미스",
       "title": "이주배경가족 재난대응통합교육 사전워크샵",
-      "people": 18
+      "people": 18,
+      "theme": "disaster"
     },
     {
       "id": "2022-116",
@@ -3319,7 +3733,8 @@
       "period": "11.28.",
       "institution": "터치포굿",
       "title": "SH캠프_재난대피워크샵",
-      "people": 13
+      "people": 13,
+      "theme": "disaster"
     },
     {
       "id": "2022-115",
@@ -3327,7 +3742,8 @@
       "period": "11.28.",
       "institution": "터치포굿",
       "title": "SH캠프_응급처치워크샵",
-      "people": 13
+      "people": 13,
+      "theme": "firstaid"
     },
     {
       "id": "2022-114",
@@ -3335,7 +3751,8 @@
       "period": "11.26.",
       "institution": "경기도청소년활동진흥센터",
       "title": "방구석탈출프로젝트_라이프해킹워크샵, 세이프홈워크샵",
-      "people": 13
+      "people": 13,
+      "theme": "disaster"
     },
     {
       "id": "2022-113",
@@ -3343,7 +3760,8 @@
       "period": "11.25.",
       "institution": "터치포굿",
       "title": "SH캠프_방재음식워크샵",
-      "people": 19
+      "people": 19,
+      "theme": "disaster"
     },
     {
       "id": "2022-112",
@@ -3351,7 +3769,8 @@
       "period": "11.25.",
       "institution": "터치포굿",
       "title": "SH캠프_응급처치워크샵",
-      "people": 10
+      "people": 10,
+      "theme": "firstaid"
     },
     {
       "id": "2022-111",
@@ -3359,7 +3778,8 @@
       "period": "11.24.",
       "institution": "라이프라인코리아",
       "title": "통합자원봉사지원단 재난생존기술체험 워크샵(재난물품워크샵, 재난대피워크샵)",
-      "people": 35
+      "people": 35,
+      "theme": "disaster"
     },
     {
       "id": "2022-110",
@@ -3367,7 +3787,8 @@
       "period": "11.19.",
       "institution": "라이프라인코리아",
       "title": "생존배낭워크샵",
-      "people": 38
+      "people": 38,
+      "theme": "disaster"
     },
     {
       "id": "2022-108",
@@ -3375,7 +3796,8 @@
       "period": "11.12.",
       "institution": "부천여성청소년센터",
       "title": "청소년마을참여연구소 「안전한 마을 문화 조성」 / 응급처치",
-      "people": 30
+      "people": 30,
+      "theme": "disaster"
     },
     {
       "id": "2022-107",
@@ -3383,7 +3805,8 @@
       "period": "11.10.",
       "institution": "라이프라인코리아",
       "title": "생존배낭워크샵",
-      "people": 87
+      "people": 87,
+      "theme": "disaster"
     },
     {
       "id": "2022-106",
@@ -3391,7 +3814,8 @@
       "period": "11.09.",
       "institution": "라이프라인코리아",
       "title": "생존배낭워크샵",
-      "people": 75
+      "people": 75,
+      "theme": "disaster"
     },
     {
       "id": "2022-105",
@@ -3399,7 +3823,8 @@
       "period": "11.08.",
       "institution": "경기도청소년활동진흥센터",
       "title": "방구석탈출프로젝트_라이프해킹워크샵, 세이프홈워크샵",
-      "people": 16
+      "people": 16,
+      "theme": "disaster"
     },
     {
       "id": "2022-103",
@@ -3407,7 +3832,8 @@
       "period": "11.03.",
       "institution": "경기도청소년활동진흥센터",
       "title": "방구석탈출프로젝트_라이프해킹워크샵, 세이프홈워크샵",
-      "people": 21
+      "people": 21,
+      "theme": "disaster"
     },
     {
       "id": "2022-102",
@@ -3415,7 +3841,8 @@
       "period": "10.31.",
       "institution": "터치포굿",
       "title": "재난이해, 생존배낭워크샵, 비상식 설명",
-      "people": 18
+      "people": 18,
+      "theme": "disaster"
     },
     {
       "id": "2022-101",
@@ -3423,7 +3850,8 @@
       "period": "10.30.",
       "institution": "산울림청소년수련관",
       "title": "기후가이상해! 대응이필요해! / 생존배낭워크샵, 재난물품",
-      "people": 19
+      "people": 19,
+      "theme": "disaster"
     },
     {
       "id": "2022-100",
@@ -3431,7 +3859,8 @@
       "period": "10.30.",
       "institution": "산울림청소년수련관",
       "title": "기후가이상해! 대응이필요해! / 생존배낭워크샵, 재난물품",
-      "people": 13
+      "people": 13,
+      "theme": "disaster"
     },
     {
       "id": "2022-99",
@@ -3439,7 +3868,8 @@
       "period": "10.29.",
       "institution": "산울림청소년수련관",
       "title": "기후가이상해! 대응이필요해! / 재난이해, 라이프해킹",
-      "people": 19
+      "people": 19,
+      "theme": "disaster"
     },
     {
       "id": "2022-98",
@@ -3447,7 +3877,8 @@
       "period": "10.29.",
       "institution": "산울림청소년수련관",
       "title": "기후가이상해! 대응이필요해! / 재난이해, 라이프해킹",
-      "people": 13
+      "people": 13,
+      "theme": "disaster"
     },
     {
       "id": "2022-97",
@@ -3455,7 +3886,8 @@
       "period": "10.28.",
       "institution": "라이프라인코리아",
       "title": "세이프홈워크샵",
-      "people": 9
+      "people": 9,
+      "theme": "disaster"
     },
     {
       "id": "2022-93",
@@ -3463,7 +3895,8 @@
       "period": "10.23.",
       "institution": "산울림청소년수련관",
       "title": "체온유지, 불피우기, 숲밧줄놀이",
-      "people": 22
+      "people": 22,
+      "theme": "mixed"
     },
     {
       "id": "2022-91",
@@ -3471,7 +3904,8 @@
       "period": "10.15.-16.",
       "institution": "국립등산학교",
       "title": "소공원~흔들바위, 스포츠클라이밍",
-      "people": 40
+      "people": 40,
+      "theme": "mountain"
     },
     {
       "id": "2022-96",
@@ -3479,7 +3913,8 @@
       "period": "10.14.",
       "institution": "라이프라인코리아",
       "title": "서바이벌워크샵",
-      "people": 10
+      "people": 10,
+      "theme": "disaster"
     },
     {
       "id": "2022-90",
@@ -3487,7 +3922,8 @@
       "period": "10.11.",
       "institution": "라이프라인코리아",
       "title": "새로 개발한 워크샵 프로그램 시범강의",
-      "people": 22
+      "people": 22,
+      "theme": "leader"
     },
     {
       "id": "2022-89",
@@ -3495,7 +3931,8 @@
       "period": "10.08.-09.",
       "institution": "국립등산학교",
       "title": "명패만들기, 캠핑, 스템프플레이, 스포츠클라이밍, 숲밧줄놀이, 시상식, 설문지",
-      "people": 26
+      "people": 26,
+      "theme": "nature"
     },
     {
       "id": "2022-88",
@@ -3503,7 +3940,8 @@
       "period": "10.05.-07.",
       "institution": "국립등산학교",
       "title": "숲밧줄놀이, 일반등산, 울산바위, 요가, 스포츠클라이밍",
-      "people": 24
+      "people": 24,
+      "theme": "nature"
     },
     {
       "id": "2022-86",
@@ -3511,7 +3949,8 @@
       "period": "10.01.",
       "institution": "산울림청소년수련관",
       "title": "방재물품DIY, 체온유지, 쉘터만들기, 불피우기, 비상식체험",
-      "people": 13
+      "people": 13,
+      "theme": "disaster"
     },
     {
       "id": "2022-84",
@@ -3519,7 +3958,8 @@
       "period": "09.26.",
       "institution": "라이프라인코리아",
       "title": "초동응급처치, 대피, 방호복착탈의법, 구호소 배치",
-      "people": 35
+      "people": 35,
+      "theme": "disaster"
     },
     {
       "id": "2022-83",
@@ -3527,7 +3967,8 @@
       "period": "09.24.",
       "institution": "라이프라인코리아",
       "title": "청학동 마을넷 재난방재 안전캠프, 재난물품전시, 연막체험(방독면)",
-      "people": 4
+      "people": 4,
+      "theme": "disaster"
     },
     {
       "id": "2022-82",
@@ -3535,7 +3976,8 @@
       "period": "09.22.-23.",
       "institution": "국립등산학교",
       "title": "명패만들기, 캠핑, 스템프플레이, 스포츠클라이밍, 숲밧줄놀이, 시상식, 설문지",
-      "people": 20
+      "people": 20,
+      "theme": "nature"
     },
     {
       "id": "2022-80",
@@ -3543,7 +3985,8 @@
       "period": "09.17.-18.",
       "institution": "국립등산학교",
       "title": "명패만들기, 캠핑, 스템프플레이, 스포츠클라이밍, 숲밧줄놀이, 시상식, 설문지",
-      "people": 22
+      "people": 22,
+      "theme": "nature"
     },
     {
       "id": "2022-79",
@@ -3551,7 +3994,8 @@
       "period": "09.16.",
       "institution": "라이프라인코리아",
       "title": "재난물품워크샵, 비상식체험, 재난물품워크샵, 재난자원봉사론",
-      "people": 28
+      "people": 28,
+      "theme": "disaster"
     },
     {
       "id": "2022-78",
@@ -3559,7 +4003,8 @@
       "period": "09.15.",
       "institution": "라이프라인코리아",
       "title": "재난자원봉사론, 생존매듭워크샵, 비상식체험, 라이프해킹워크숍",
-      "people": 33
+      "people": 33,
+      "theme": "disaster"
     },
     {
       "id": "2022-77",
@@ -3567,7 +4012,8 @@
       "period": "09.14.",
       "institution": "라이프라인코리아",
       "title": "생존배낭워크샵",
-      "people": 16
+      "people": 16,
+      "theme": "disaster"
     },
     {
       "id": "2022-76",
@@ -3575,7 +4021,8 @@
       "period": "09.13.",
       "institution": "한국관광공사",
       "title": "캠핑 응급처치법",
-      "people": 7
+      "people": 7,
+      "theme": "firstaid"
     },
     {
       "id": "2022-75",
@@ -3583,7 +4030,8 @@
       "period": "09.06.",
       "institution": "라이프라인코리아",
       "title": "재난자원봉사론, 비상식, 재난물품 워크샵, 라이프해킹",
-      "people": 37
+      "people": 37,
+      "theme": "disaster"
     },
     {
       "id": "2022-74",
@@ -3591,7 +4039,8 @@
       "period": "09.05.",
       "institution": "라이프라인코리아",
       "title": "초동응급처치, 대피, 방호복착탈의법, 구호소 배치",
-      "people": 19
+      "people": 19,
+      "theme": "disaster"
     },
     {
       "id": "2022-73",
@@ -3599,7 +4048,8 @@
       "period": "09.03.",
       "institution": "라이프라인코리아",
       "title": "생존배낭워크샵, 비상식 체험",
-      "people": 34
+      "people": 34,
+      "theme": "disaster"
     },
     {
       "id": "2022-72",
@@ -3607,7 +4057,8 @@
       "period": "09.01.",
       "institution": "라이프라인코리아",
       "title": "재난자원봉사론, 비상식, 재난물품 워크샵, 생존매듭 워크샵",
-      "people": 30
+      "people": 30,
+      "theme": "disaster"
     },
     {
       "id": "2022-69",
@@ -3615,7 +4066,8 @@
       "period": "08.28.",
       "institution": "국립등산학교",
       "title": "숲밧줄놀이, 스포츠클라이밍",
-      "people": 13
+      "people": 13,
+      "theme": "nature"
     },
     {
       "id": "2022-68",
@@ -3623,7 +4075,8 @@
       "period": "08.27.",
       "institution": "국립등산학교",
       "title": "숲밧줄놀이, 스포츠클라이밍",
-      "people": 19
+      "people": 19,
+      "theme": "nature"
     },
     {
       "id": "2022-67",
@@ -3631,7 +4084,8 @@
       "period": "08.24.-26.",
       "institution": "국립등산학교",
       "title": "숲밧줄놀이, 일반등산, 아침가리계곡, 요가, 스포츠클라이밍",
-      "people": 23
+      "people": 23,
+      "theme": "nature"
     },
     {
       "id": "2022-66",
@@ -3639,7 +4093,8 @@
       "period": "8.23.",
       "institution": "라이프라인코리아",
       "title": "초동응급처치, 대피, 방호복착탈의법, 구호소 배치",
-      "people": 75
+      "people": 75,
+      "theme": "disaster"
     },
     {
       "id": "2022-65",
@@ -3647,7 +4102,8 @@
       "period": "8.22.",
       "institution": "라이프라인코리아",
       "title": "초동응급처치, 대피, 방호복착탈의법, 구호소 배치",
-      "people": 3
+      "people": 3,
+      "theme": "disaster"
     },
     {
       "id": "2022-64",
@@ -3655,7 +4111,8 @@
       "period": "08.20.",
       "institution": "라이프라인코리아",
       "title": "생존배낭워크숍, 라이프해킹워크숍, 비상식체험, 재난물품워크숍",
-      "people": 32
+      "people": 32,
+      "theme": "disaster"
     },
     {
       "id": "2022-62",
@@ -3663,7 +4120,8 @@
       "period": "08.17.",
       "institution": "라이프라인코리아",
       "title": "재난물품워크숍(실습 및 체험)_오프라인",
-      "people": 12
+      "people": 12,
+      "theme": "disaster"
     },
     {
       "id": "2022-61",
@@ -3671,7 +4129,8 @@
       "period": "08.16.",
       "institution": "산울림청소년수련관",
       "title": "간이정수기만들기, 쉘터구축, 비상식 체험",
-      "people": 10
+      "people": 10,
+      "theme": "disaster"
     },
     {
       "id": "2022-60",
@@ -3679,7 +4138,8 @@
       "period": "08.13.",
       "institution": "라이프라인코리아",
       "title": "재난보드게임, 재난물품워크샵, 비상식 체험, 생존매듭워크샵",
-      "people": 40
+      "people": 40,
+      "theme": "disaster"
     },
     {
       "id": "2022-81",
@@ -3687,7 +4147,8 @@
       "period": "08.08.",
       "institution": "라이프라인코리아",
       "title": "초동응급처치, 대피, 방호복착탈의법, 구호소 배치",
-      "people": 22
+      "people": 22,
+      "theme": "disaster"
     },
     {
       "id": "2022-59",
@@ -3695,7 +4156,8 @@
       "period": "08.08.",
       "institution": "라이프라인코리아",
       "title": "초동응급처치, 대피, 방호복착탈의법, 구호소 배치",
-      "people": 34
+      "people": 34,
+      "theme": "disaster"
     },
     {
       "id": "2022-58",
@@ -3703,7 +4165,8 @@
       "period": "08.07.",
       "institution": "국립등산학교",
       "title": "숲밧줄놀이, 스포츠클라이밍",
-      "people": 3
+      "people": 3,
+      "theme": "nature"
     },
     {
       "id": "2022-57",
@@ -3711,7 +4174,8 @@
       "period": "08.06.",
       "institution": "국립등산학교",
       "title": "숲밧줄놀이, 스포츠클라이밍",
-      "people": 10
+      "people": 10,
+      "theme": "nature"
     },
     {
       "id": "2022-56",
@@ -3719,7 +4183,8 @@
       "period": "08.05.",
       "institution": "라이프라인코리아",
       "title": "생존배낭워크샵",
-      "people": 16
+      "people": 16,
+      "theme": "disaster"
     },
     {
       "id": "2022-55",
@@ -3727,7 +4192,8 @@
       "period": "08.05.",
       "institution": "국립등산학교",
       "title": "스포츠클라이밍 인공암벽장 실내",
-      "people": 3
+      "people": 3,
+      "theme": "mountain"
     },
     {
       "id": "2022-54",
@@ -3735,7 +4201,8 @@
       "period": "08.04.",
       "institution": "국립등산학교",
       "title": "스포츠클라이밍 인공암벽장 실내",
-      "people": 23
+      "people": 23,
+      "theme": "mountain"
     },
     {
       "id": "2022-52",
@@ -3743,7 +4210,8 @@
       "period": "08.02.",
       "institution": "국립등산학교",
       "title": "스포츠클라이밍 인공암벽장 실내",
-      "people": null
+      "people": null,
+      "theme": "mountain"
     },
     {
       "id": "2022-51",
@@ -3751,7 +4219,8 @@
       "period": "08.01.",
       "institution": "국립등산학교",
       "title": "스포츠클라이밍 인공암벽장 실내",
-      "people": null
+      "people": null,
+      "theme": "mountain"
     },
     {
       "id": "2022-50",
@@ -3759,7 +4228,8 @@
       "period": "07.31.",
       "institution": "국립등산학교",
       "title": "숲밧줄놀이, 스포츠클라이밍",
-      "people": 3
+      "people": 3,
+      "theme": "nature"
     },
     {
       "id": "2022-49",
@@ -3767,7 +4237,8 @@
       "period": "07.30.",
       "institution": "국립등산학교",
       "title": "숲밧줄놀이, 스포츠클라이밍",
-      "people": 17
+      "people": 17,
+      "theme": "nature"
     },
     {
       "id": "2022-48",
@@ -3775,7 +4246,8 @@
       "period": "07.30.",
       "institution": "라이프라인코리아",
       "title": "재난물품워크숍(실습 및 체험)_온라인",
-      "people": 15
+      "people": 15,
+      "theme": "disaster"
     },
     {
       "id": "2022-47",
@@ -3783,7 +4255,8 @@
       "period": "07.29.",
       "institution": "라이프라인코리아",
       "title": "재난자원봉사론, 라이프해킹워크샵, 마음케어워크샵",
-      "people": 34
+      "people": 34,
+      "theme": "disaster"
     },
     {
       "id": "2022-46",
@@ -3791,7 +4264,8 @@
       "period": "07.28.",
       "institution": "라이프라인코리아",
       "title": "초동응급처치, 대피, 방호복착탈의법, 구호소 배치",
-      "people": 46
+      "people": 46,
+      "theme": "disaster"
     },
     {
       "id": "2022-44",
@@ -3799,7 +4273,8 @@
       "period": "07.26.",
       "institution": "라이프라인코리아",
       "title": "생존배낭워크숍, 생존매듭워크숍, 재난대피워크숍",
-      "people": 33
+      "people": 33,
+      "theme": "disaster"
     },
     {
       "id": "2022-43",
@@ -3807,7 +4282,8 @@
       "period": "07.24.",
       "institution": "국립등산학교",
       "title": "숲밧줄놀이, 스포츠클라이밍",
-      "people": 14
+      "people": 14,
+      "theme": "nature"
     },
     {
       "id": "2022-42",
@@ -3815,7 +4291,8 @@
       "period": "07.23.",
       "institution": "국립등산학교",
       "title": "숲밧줄놀이, 스포츠클라이밍",
-      "people": 16
+      "people": 16,
+      "theme": "nature"
     },
     {
       "id": "2022-41",
@@ -3823,7 +4300,8 @@
       "period": "07.18.",
       "institution": "국립등산학교",
       "title": "일반등산, 스포츠클라아밍",
-      "people": 27
+      "people": 27,
+      "theme": "mountain"
     },
     {
       "id": "2022-40",
@@ -3831,7 +4309,8 @@
       "period": "07.17.",
       "institution": "국립등산학교",
       "title": "숲밧줄놀이, 스포츠클라이밍",
-      "people": 23
+      "people": 23,
+      "theme": "nature"
     },
     {
       "id": "2022-39",
@@ -3839,7 +4318,8 @@
       "period": "07.16.",
       "institution": "국립등산학교",
       "title": "숲밧줄놀이, 스포츠클라이밍",
-      "people": 20
+      "people": 20,
+      "theme": "nature"
     },
     {
       "id": "2022-38",
@@ -3847,7 +4327,8 @@
       "period": "07.09.10.",
       "institution": "국립등산학교",
       "title": "명패만들기, 캠핑, 스템프플레이, 스포츠클라이밍, 숲밧줄놀이, 시상식, 설문지",
-      "people": 22
+      "people": 22,
+      "theme": "nature"
     },
     {
       "id": "2022-36",
@@ -3855,7 +4336,8 @@
       "period": "07.08.",
       "institution": "라이프라인코리아",
       "title": "생존물품교육 방재물품 체험 및 시연",
-      "people": 10
+      "people": 10,
+      "theme": "disaster"
     },
     {
       "id": "2022-34",
@@ -3863,7 +4345,8 @@
       "period": "07.02.-03.",
       "institution": "국립등산학교",
       "title": "명패만들기, 캠핑, 스템프플레이, 스포츠클라이밍, 숲밧줄놀이, 시상식, 설문지",
-      "people": 21
+      "people": 21,
+      "theme": "nature"
     },
     {
       "id": "2022-33",
@@ -3871,7 +4354,8 @@
       "period": "07.02.",
       "institution": "산울림청소년수련관",
       "title": "숲속에서 살아남기 '부시크레프트'(쉘터꾸리기, 매듭법, 숲밧줄놀이)",
-      "people": 24
+      "people": 24,
+      "theme": "nature"
     },
     {
       "id": "2022-32",
@@ -3879,7 +4363,8 @@
       "period": "06.29.",
       "institution": "라이프라인코리아",
       "title": "응급처치 및 대피",
-      "people": 31
+      "people": 31,
+      "theme": "disaster"
     },
     {
       "id": "2022-27",
@@ -3887,7 +4372,8 @@
       "period": "06.25.-26.",
       "institution": "국립등산학교",
       "title": "명패만들기, 캠핑, 스템프플레이, 스포츠클라이밍, 숲밧줄놀이, 시상식, 설문지",
-      "people": 23
+      "people": 23,
+      "theme": "nature"
     },
     {
       "id": "2022-26",
@@ -3895,7 +4381,8 @@
       "period": "06.24.",
       "institution": "라이프라인코리아",
       "title": "생존배낭워크숍",
-      "people": 10
+      "people": 10,
+      "theme": "disaster"
     },
     {
       "id": "2022-25",
@@ -3903,7 +4390,8 @@
       "period": "06.22.",
       "institution": "도봉구민등산학교",
       "title": "등산, 등반 기초",
-      "people": 19
+      "people": 19,
+      "theme": "mountain"
     },
     {
       "id": "2022-24",
@@ -3911,7 +4399,8 @@
       "period": "06.18.-19.",
       "institution": "국립등산학교",
       "title": "명패만들기, 캠핑, 스템프플레이, 스포츠클라이밍, 숲밧줄놀이, 시상식, 설문지",
-      "people": 22
+      "people": 22,
+      "theme": "nature"
     },
     {
       "id": "2022-31",
@@ -3919,7 +4408,8 @@
       "period": "06.15.",
       "institution": "더프라미스",
       "title": "생존배낭워크숍",
-      "people": 15
+      "people": 15,
+      "theme": "disaster"
     },
     {
       "id": "2022-30",
@@ -3927,7 +4417,8 @@
       "period": "06.15.",
       "institution": "더프라미스",
       "title": "생존배낭워크숍",
-      "people": 9
+      "people": 9,
+      "theme": "disaster"
     },
     {
       "id": "2022-29",
@@ -3935,7 +4426,8 @@
       "period": "06.15. / 14:00~15:30",
       "institution": "더프라미스",
       "title": "생존배낭워크숍",
-      "people": 11
+      "people": 11,
+      "theme": "disaster"
     },
     {
       "id": "2022-28",
@@ -3943,7 +4435,8 @@
       "period": "06.15. / 19:00~20:30",
       "institution": "더프라미스",
       "title": "생존배낭워크숍",
-      "people": 11
+      "people": 11,
+      "theme": "disaster"
     },
     {
       "id": "2022-23",
@@ -3951,7 +4444,8 @@
       "period": "06.15.-17.",
       "institution": "국립등산학교",
       "title": "역량강화 교육(매듭법, 장비사용법, 하강, 등강)",
-      "people": 23
+      "people": 23,
+      "theme": "leader"
     },
     {
       "id": "2022-21",
@@ -3959,7 +4453,8 @@
       "period": "06.10.-11.",
       "institution": "국립등산학교",
       "title": "명패만들기, 캠핑, 스템프플레이, 스포츠클라이밍, 숲밧줄놀이, 시상식, 설문지",
-      "people": 23
+      "people": 23,
+      "theme": "nature"
     },
     {
       "id": "2022-19",
@@ -3967,7 +4462,8 @@
       "period": "06.10.",
       "institution": "라이프라인코리아",
       "title": "엑시트, 매듭법",
-      "people": 8
+      "people": 8,
+      "theme": "mountain"
     },
     {
       "id": "2022-18",
@@ -3975,7 +4471,8 @@
       "period": "06.04.-05.",
       "institution": "국립등산학교",
       "title": "명패만들기, 캠핑, 스템프플레이, 스포츠클라이밍, 숲밧줄놀이, 시상식, 설문지",
-      "people": 23
+      "people": 23,
+      "theme": "nature"
     },
     {
       "id": "2022-17",
@@ -3983,7 +4480,8 @@
       "period": "05.28.-29.",
       "institution": "국립등산학교",
       "title": "명패만들기, 캠핑, 스템프플레이, 스포츠클라이밍, 숲밧줄놀이, 시상식, 설문지",
-      "people": 27
+      "people": 27,
+      "theme": "nature"
     },
     {
       "id": "2022-15",
@@ -3991,7 +4489,8 @@
       "period": "05.21.-22.",
       "institution": "국립등산학교",
       "title": "명패만들기, 캠핑, 스템프플레이, 스포츠클라이밍, 숲밧줄놀이, 시상식, 설문지",
-      "people": 24
+      "people": 24,
+      "theme": "nature"
     },
     {
       "id": "2022-14",
@@ -3999,7 +4498,8 @@
       "period": "05.18.-20.",
       "institution": "국립등산학교",
       "title": "기본장비설명, 매듭법, 하강, 정지, 등강, 로프교체",
-      "people": 18
+      "people": 18,
+      "theme": "mountain"
     },
     {
       "id": "2022-9",
@@ -4007,7 +4507,8 @@
       "period": "04.14.",
       "institution": "도봉구민등산학교",
       "title": "등산, 등반 기초",
-      "people": 20
+      "people": 20,
+      "theme": "mountain"
     },
     {
       "id": "2022-13",
@@ -4015,7 +4516,8 @@
       "period": "04.09.-05.15.",
       "institution": "한국등산학교",
       "title": "정규반 / 7조",
-      "people": 41
+      "people": 41,
+      "theme": "leader"
     },
     {
       "id": "2022-12",
@@ -4023,7 +4525,8 @@
       "period": "04.07.-08.",
       "institution": "라이프라인코리아",
       "title": "합동대응팀 / 동해안 산불구호 활동, 차량지원, 철수지원",
-      "people": 8
+      "people": 8,
+      "theme": "disaster"
     },
     {
       "id": "2022-10",
@@ -4031,7 +4534,8 @@
       "period": "03.26.",
       "institution": "라이프라인코리아",
       "title": "소화전, 완강기, 방독면착용, 화재대피 등",
-      "people": 25
+      "people": 25,
+      "theme": "disaster"
     },
     {
       "id": "2022-8",
@@ -4039,7 +4543,8 @@
       "period": "03.25.-27.",
       "institution": "국립등산학교",
       "title": "암벽등반 기초과정",
-      "people": 20
+      "people": 20,
+      "theme": "mountain"
     },
     {
       "id": "2022-7",
@@ -4047,7 +4552,8 @@
       "period": "03.24.",
       "institution": "국립등산학교",
       "title": "산행안전",
-      "people": 23
+      "people": 23,
+      "theme": "mountain"
     },
     {
       "id": "2022-5",
@@ -4055,7 +4561,8 @@
       "period": "03.18.-19.",
       "institution": "국립등산학교",
       "title": "산악 응급처치법 스포츠클라이밍",
-      "people": 21
+      "people": 21,
+      "theme": "mixed"
     },
     {
       "id": "2021-85",
@@ -4063,7 +4570,8 @@
       "period": "12.09.",
       "institution": "인제국유림관리소",
       "title": "안전지도, 숲밧줄놀이",
-      "people": 32
+      "people": 32,
+      "theme": "nature"
     },
     {
       "id": "2021-84",
@@ -4071,7 +4579,8 @@
       "period": "11.30.",
       "institution": "라이프라이코리아",
       "title": "라이프해킹워스샵2(방재DIY)",
-      "people": 5
+      "people": 5,
+      "theme": "disaster"
     },
     {
       "id": "2021-83",
@@ -4079,7 +4588,8 @@
       "period": "11.29.",
       "institution": "인제국유림관리소",
       "title": "숲밧줄놀이",
-      "people": 38
+      "people": 38,
+      "theme": "nature"
     },
     {
       "id": "2021-82",
@@ -4087,7 +4597,8 @@
       "period": "11.27.",
       "institution": "라이프라이코리아",
       "title": "생존배낭워크샵, 비상식체험, 라이프해킹워크샵",
-      "people": 27
+      "people": 27,
+      "theme": "disaster"
     },
     {
       "id": "2021-81",
@@ -4095,7 +4606,8 @@
       "period": "11.26.",
       "institution": "라이프라이코리아",
       "title": "생존배낭워크샵",
-      "people": 30
+      "people": 30,
+      "theme": "disaster"
     },
     {
       "id": "2021-80",
@@ -4103,7 +4615,8 @@
       "period": "11.25.",
       "institution": "국립등산학교",
       "title": "스포츠클라이밍",
-      "people": 22
+      "people": 22,
+      "theme": "mountain"
     },
     {
       "id": "2021-79",
@@ -4111,7 +4624,8 @@
       "period": "11.24.",
       "institution": "국립등산학교",
       "title": "스포츠클라이밍",
-      "people": 8
+      "people": 8,
+      "theme": "mountain"
     },
     {
       "id": "2021-78",
@@ -4119,7 +4633,8 @@
       "period": "11.23.",
       "institution": "라이프라이코리아",
       "title": "라이프해킹워크샵(체온유지)",
-      "people": 6
+      "people": 6,
+      "theme": "disaster"
     },
     {
       "id": "2021-77",
@@ -4127,7 +4642,8 @@
       "period": "11.19.-22.",
       "institution": "국립등산학교",
       "title": "매듭법, 등강기, 확보자탈출, 들것만들기, 업기법, 티롤이안브릿지",
-      "people": 24
+      "people": 24,
+      "theme": "mountain"
     },
     {
       "id": "2021-76",
@@ -4135,7 +4651,8 @@
       "period": "11.18.",
       "institution": "라이프라이코리아",
       "title": "생존배낭워크샵 1회, 재난대피워크샵 1회",
-      "people": 20
+      "people": 20,
+      "theme": "disaster"
     },
     {
       "id": "2021-75",
@@ -4143,7 +4660,8 @@
       "period": "11.17.",
       "institution": "국립등산학교",
       "title": "가족스포츠클라이밍",
-      "people": 12
+      "people": 12,
+      "theme": "mountain"
     },
     {
       "id": "2021-74",
@@ -4151,7 +4669,8 @@
       "period": "11.17.",
       "institution": "국립등산학교",
       "title": "산림레포츠 암벽등반과정",
-      "people": 4
+      "people": 4,
+      "theme": "mountain"
     },
     {
       "id": "2021-73",
@@ -4159,7 +4678,8 @@
       "period": "11.16.",
       "institution": "라이프라이코리아",
       "title": "응급초치 워크샵2(운반법)",
-      "people": 5
+      "people": 5,
+      "theme": "firstaid"
     },
     {
       "id": "2021-72",
@@ -4167,7 +4687,8 @@
       "period": "11.15.",
       "institution": "더치포굿",
       "title": "응급처치법",
-      "people": 5
+      "people": 5,
+      "theme": "firstaid"
     },
     {
       "id": "2021-27",
@@ -4175,7 +4696,8 @@
       "period": "11.12.",
       "institution": "라이프라이코리아",
       "title": "생존배낭워크샵, 라이프해킹(보온포)",
-      "people": 16
+      "people": 16,
+      "theme": "disaster"
     },
     {
       "id": "2021-71",
@@ -4183,7 +4705,8 @@
       "period": "11.11.",
       "institution": "라이프라이코리아",
       "title": "생존배낭워크샵",
-      "people": 26
+      "people": 26,
+      "theme": "disaster"
     },
     {
       "id": "2021-70",
@@ -4191,7 +4714,8 @@
       "period": "11.10.",
       "institution": "국립등산학교",
       "title": "스포츠클라이밍",
-      "people": 17
+      "people": 17,
+      "theme": "mountain"
     },
     {
       "id": "2021-69",
@@ -4199,7 +4723,8 @@
       "period": "11.09.",
       "institution": "라이프라이코리아",
       "title": "응급초치 워크샵1(부상자부축, 피난사다리)",
-      "people": 6
+      "people": 6,
+      "theme": "firstaid"
     },
     {
       "id": "2021-26",
@@ -4207,7 +4732,8 @@
       "period": "11.08.",
       "institution": "라이프라이코리아",
       "title": "생존배낭워크샵, 라이프해킹(보온포)",
-      "people": 18
+      "people": 18,
+      "theme": "disaster"
     },
     {
       "id": "2021-68",
@@ -4215,7 +4741,8 @@
       "period": "11.06.-07.",
       "institution": "국립등산학교",
       "title": "숲밧줄놀이",
-      "people": 4
+      "people": 4,
+      "theme": "nature"
     },
     {
       "id": "2021-67",
@@ -4223,7 +4750,8 @@
       "period": "11.05.",
       "institution": "라이프라이코리아",
       "title": "라이프해킹워크샵(구조손수건, 보온포)",
-      "people": 15
+      "people": 15,
+      "theme": "disaster"
     },
     {
       "id": "2021-66",
@@ -4231,7 +4759,8 @@
       "period": "11.05.",
       "institution": "라이프라이코리아",
       "title": "라이프해킹워크샵(구조손수건, 보온포)",
-      "people": 12
+      "people": 12,
+      "theme": "disaster"
     },
     {
       "id": "2021-65",
@@ -4239,7 +4768,8 @@
       "period": "11.04.",
       "institution": "라이프라이코리아",
       "title": "화재대피, 체온유지, OX퀴즈",
-      "people": 9
+      "people": 9,
+      "theme": "disaster"
     },
     {
       "id": "2021-64",
@@ -4247,7 +4777,8 @@
       "period": "11.02.",
       "institution": "라이프라이코리아",
       "title": "재난대피워크샵",
-      "people": 7
+      "people": 7,
+      "theme": "disaster"
     },
     {
       "id": "2021-63",
@@ -4255,7 +4786,8 @@
       "period": "10.30.",
       "institution": "라이프라이코리아",
       "title": "화재대피, 구조요청, 체온유지",
-      "people": 22
+      "people": 22,
+      "theme": "disaster"
     },
     {
       "id": "2021-62",
@@ -4263,7 +4795,8 @@
       "period": "10.29.",
       "institution": "국립등산학교",
       "title": "스포츠클라이밍",
-      "people": 26
+      "people": 26,
+      "theme": "mountain"
     },
     {
       "id": "2021-61",
@@ -4271,7 +4804,8 @@
       "period": "10.23.-24.",
       "institution": "국립등산학교",
       "title": "캠핑, 스포츠클라이밍, 숲밧줄놀이(6가족)",
-      "people": 25
+      "people": 25,
+      "theme": "nature"
     },
     {
       "id": "2021-60",
@@ -4279,7 +4813,8 @@
       "period": "10.22",
       "institution": "국립등산학교",
       "title": "스포츠클라이밍",
-      "people": 14
+      "people": 14,
+      "theme": "mountain"
     },
     {
       "id": "2021-59",
@@ -4287,7 +4822,8 @@
       "period": "10.21.",
       "institution": "라이프라이코리아",
       "title": "비상배낭워크샵, 라이프해킹워크샵",
-      "people": 14
+      "people": 14,
+      "theme": "disaster"
     },
     {
       "id": "2021-58",
@@ -4295,7 +4831,8 @@
       "period": "10.21.",
       "institution": "라이프라이코리아",
       "title": "비상배낭워크샵, 라이프해킹워크샵",
-      "people": 17
+      "people": 17,
+      "theme": "disaster"
     },
     {
       "id": "2021-57",
@@ -4303,7 +4840,8 @@
       "period": "10.16.-17.",
       "institution": "원더러스트",
       "title": "숲밧줄놀이(상설놀이터, 14시 16시 1시간씩 교육진행)",
-      "people": 3
+      "people": 3,
+      "theme": "nature"
     },
     {
       "id": "2021-56",
@@ -4311,7 +4849,8 @@
       "period": "10.14.",
       "institution": "라이프라이코리아",
       "title": "비상배낭워크샵",
-      "people": 20
+      "people": 20,
+      "theme": "disaster"
     },
     {
       "id": "2021-55",
@@ -4319,7 +4858,8 @@
       "period": "10.13.",
       "institution": "국립등산학교",
       "title": "청소년이 알아야할 등산 기본 상식 및 안전수칙",
-      "people": 7
+      "people": 7,
+      "theme": "mountain"
     },
     {
       "id": "2021-24",
@@ -4327,7 +4867,8 @@
       "period": "10.11.",
       "institution": "라이프라이코리아",
       "title": "줌 가가호호 재난생존교실(화재대피, 도움요청, 체온유지), 비상식량, 응급처치, OX퀴즈",
-      "people": 3
+      "people": 3,
+      "theme": "disaster"
     },
     {
       "id": "2021-54",
@@ -4335,7 +4876,8 @@
       "period": "10.09.-10.",
       "institution": "국립등산학교",
       "title": "캠핑, 스포츠클라이밍, 숲밧줄(6가족)",
-      "people": 27
+      "people": 27,
+      "theme": "nature"
     },
     {
       "id": "2021-53",
@@ -4343,7 +4885,8 @@
       "period": "10.08.",
       "institution": "국립등산학교",
       "title": "스포츠클라이밍",
-      "people": 19
+      "people": 19,
+      "theme": "mountain"
     },
     {
       "id": "2021-52",
@@ -4351,7 +4894,8 @@
       "period": "10.07.",
       "institution": "라이프라이코리아",
       "title": "소독알약, 덕테이프, 보온포, 쿠킹호일",
-      "people": 22
+      "people": 22,
+      "theme": "disaster"
     },
     {
       "id": "2021-51",
@@ -4359,7 +4903,8 @@
       "period": "10.01.-03.",
       "institution": "국립등산학교",
       "title": "로프시스템, 매듭법, 등강기, 탈출, 티롤리안브릿지, 엎기법",
-      "people": 23
+      "people": 23,
+      "theme": "mountain"
     },
     {
       "id": "2021-50",
@@ -4367,7 +4912,8 @@
       "period": "10.01.",
       "institution": "국립등산학교",
       "title": "스포츠클라이밍",
-      "people": null
+      "people": null,
+      "theme": "mountain"
     },
     {
       "id": "2021-49",
@@ -4375,7 +4921,8 @@
       "period": "09.28.",
       "institution": "더치포굿",
       "title": "응급처치법",
-      "people": 32
+      "people": 32,
+      "theme": "firstaid"
     },
     {
       "id": "2021-48",
@@ -4383,7 +4930,8 @@
       "period": "09.25.-26.",
       "institution": "국립등산학교",
       "title": "캠핑, 스포츠클라이밍, 숲밧줄(우천 실내 취침)",
-      "people": 14
+      "people": 14,
+      "theme": "nature"
     },
     {
       "id": "2021-47",
@@ -4391,7 +4939,8 @@
       "period": "09.24.",
       "institution": "국립등산학교",
       "title": "스포츠클라이밍",
-      "people": 23
+      "people": 23,
+      "theme": "mountain"
     },
     {
       "id": "2021-38",
@@ -4399,7 +4948,8 @@
       "period": "09.24.",
       "institution": "라이프라이코리아",
       "title": "비상배낭워크샵, 재난생존워크샵",
-      "people": 20
+      "people": 20,
+      "theme": "disaster"
     },
     {
       "id": "2021-46",
@@ -4407,7 +4957,8 @@
       "period": "09.17.",
       "institution": "국립등산학교",
       "title": "스포츠클라이밍",
-      "people": 14
+      "people": 14,
+      "theme": "mountain"
     },
     {
       "id": "2021-45",
@@ -4415,7 +4966,8 @@
       "period": "09.15.-16.",
       "institution": "도봉구민등산교실(서울시산악구조대)",
       "title": "응급처치, 기초슬랩, 테이핑, 소슬랩",
-      "people": null
+      "people": null,
+      "theme": "mixed"
     },
     {
       "id": "2021-44",
@@ -4423,7 +4975,8 @@
       "period": "09.11.-12.",
       "institution": "국립등산학교",
       "title": "캠핑, 스포츠클라이밍, 숲밧줄",
-      "people": 23
+      "people": 23,
+      "theme": "nature"
     },
     {
       "id": "2021-43",
@@ -4431,7 +4984,8 @@
       "period": "09.10.",
       "institution": "국립등산학교",
       "title": "스포츠클라이밍",
-      "people": 13
+      "people": 13,
+      "theme": "mountain"
     },
     {
       "id": "2021-40",
@@ -4439,7 +4993,8 @@
       "period": "09.04.-05.",
       "institution": "국립등산학교",
       "title": "캠핑, 스포츠클라이밍, 숲밧줄",
-      "people": 16
+      "people": 16,
+      "theme": "nature"
     },
     {
       "id": "2021-39",
@@ -4447,7 +5002,8 @@
       "period": "09.03.",
       "institution": "국립등산학교",
       "title": "스포츠클라이밍",
-      "people": 2
+      "people": 2,
+      "theme": "mountain"
     },
     {
       "id": "2021-37",
@@ -4455,7 +5011,8 @@
       "period": "09.03.",
       "institution": "라이프라이코리아",
       "title": "기후재난, 재난생존교실",
-      "people": 23
+      "people": 23,
+      "theme": "disaster"
     },
     {
       "id": "2021-36",
@@ -4463,7 +5020,8 @@
       "period": "08.28.-29.",
       "institution": "국립등산학교",
       "title": "캠핑, 스포츠클라이밍, 숲밧줄",
-      "people": 3
+      "people": 3,
+      "theme": "nature"
     },
     {
       "id": "2021-35",
@@ -4471,7 +5029,8 @@
       "period": "08.28.",
       "institution": "라이프라이코리아",
       "title": "가가호호 재난생존교실",
-      "people": null
+      "people": null,
+      "theme": "disaster"
     },
     {
       "id": "2021-23",
@@ -4479,7 +5038,8 @@
       "period": "08.28.",
       "institution": "라이프라이코리아",
       "title": "줌 가가호호 재난생존교실(화재대피, 도움요청, 체온유지, 외벽탈출, 라이프해킹)",
-      "people": 3
+      "people": 3,
+      "theme": "disaster"
     },
     {
       "id": "2021-34",
@@ -4487,7 +5047,8 @@
       "period": "08.27.",
       "institution": "국립등산학교",
       "title": "스포츠클라이밍",
-      "people": 17
+      "people": 17,
+      "theme": "mountain"
     },
     {
       "id": "2021-33",
@@ -4495,7 +5056,8 @@
       "period": "08.20.",
       "institution": "국립등산학교",
       "title": "스포츠클라이밍",
-      "people": 21
+      "people": 21,
+      "theme": "mountain"
     },
     {
       "id": "2021-32",
@@ -4503,7 +5065,8 @@
       "period": "08.14.",
       "institution": "한국등산트레킹지원센터 숲관리실",
       "title": "수상안전요원, 수상안전교육",
-      "people": 23
+      "people": 23,
+      "theme": "firstaid"
     },
     {
       "id": "2021-30",
@@ -4511,7 +5074,8 @@
       "period": "08.14.",
       "institution": "몽벨본사",
       "title": "스포츠클라이밍",
-      "people": null
+      "people": null,
+      "theme": "mountain"
     },
     {
       "id": "2021-31",
@@ -4519,7 +5083,8 @@
       "period": "08.08.-12.",
       "institution": "한국등산학교",
       "title": "5조 국등, 한시길, 델피노, 수바위",
-      "people": 57
+      "people": 57,
+      "theme": "mountain"
     },
     {
       "id": "2021-29",
@@ -4527,7 +5092,8 @@
       "period": "07.29.",
       "institution": "국립등산학교",
       "title": "스포츠클라이밍",
-      "people": 24
+      "people": 24,
+      "theme": "mountain"
     },
     {
       "id": "2021-22",
@@ -4535,7 +5101,8 @@
       "period": "07.14.-15.",
       "institution": "도봉구민등산교실(서울시산악구조대)",
       "title": "응급처치, 기초슬랩, 테이핑, 소슬랩",
-      "people": null
+      "people": null,
+      "theme": "mixed"
     },
     {
       "id": "2021-21",
@@ -4543,7 +5110,8 @@
       "period": "07.09.-11.",
       "institution": "국립등산학교",
       "title": "로프시스템, 매듭법, 등강기, 탈출, 티롤리안브릿지",
-      "people": 22
+      "people": 22,
+      "theme": "mountain"
     },
     {
       "id": "2021-20",
@@ -4551,7 +5119,8 @@
       "period": "07.09.",
       "institution": "국립등산학교",
       "title": "스포츠클라이밍",
-      "people": 33
+      "people": 33,
+      "theme": "mountain"
     },
     {
       "id": "2021-17",
@@ -4559,7 +5128,8 @@
       "period": "06.26.-27.",
       "institution": "국립등산학교",
       "title": "캠핑, 스포츠클라이밍, 숲밧줄, 숙소사용(우천)",
-      "people": 17
+      "people": 17,
+      "theme": "nature"
     },
     {
       "id": "2021-18",
@@ -4567,7 +5137,8 @@
       "period": "06.21.-25.",
       "institution": "라이프라이코리아",
       "title": "응급처치법, 대피훈련(7개 기관, 9회)",
-      "people": 192
+      "people": 192,
+      "theme": "disaster"
     },
     {
       "id": "2021-15",
@@ -4575,7 +5146,8 @@
       "period": "06.16.-17.",
       "institution": "도봉구민등산교실(서울시산악구조대)",
       "title": "응급처치, 기초슬랩, 테이핑, 소슬랩",
-      "people": 17
+      "people": 17,
+      "theme": "mixed"
     },
     {
       "id": "2021-14",
@@ -4583,7 +5155,8 @@
       "period": "06.05.",
       "institution": "한국등산트레킹지원센터 숲관리실",
       "title": "아웃도어 안전, 숲밧줄놀이, 노르딕워킹, 숲밥",
-      "people": 26
+      "people": 26,
+      "theme": "nature"
     },
     {
       "id": "2021-13",
@@ -4591,7 +5164,8 @@
       "period": "05.29.-30.",
       "institution": "국립등산학교",
       "title": "캠핑, 스포츠클라이밍, 숲밧줄",
-      "people": 19
+      "people": 19,
+      "theme": "nature"
     },
     {
       "id": "2021-10",
@@ -4599,7 +5173,8 @@
       "period": "05.13.",
       "institution": "도봉구민등산교실(서울시산악구조대)",
       "title": "오전 테이핑, 오후 대슬랩 체험등반",
-      "people": 29
+      "people": 29,
+      "theme": "mixed"
     },
     {
       "id": "2021-9",
@@ -4607,7 +5182,8 @@
       "period": "05.08.",
       "institution": "국립등산학교",
       "title": "응급처치법, 벌레, 삼각건, 상처, 심폐소생술",
-      "people": 28
+      "people": 28,
+      "theme": "firstaid"
     },
     {
       "id": "2021-8",
@@ -4615,7 +5191,8 @@
       "period": "05.05.",
       "institution": "국립등산학교",
       "title": "스포츠클라이밍 체험",
-      "people": 3
+      "people": 3,
+      "theme": "mountain"
     },
     {
       "id": "2021-7",
@@ -4623,7 +5200,8 @@
       "period": "05.04.",
       "institution": "국립등산학교",
       "title": "스포츠클라이밍, 숲밧줄놀이",
-      "people": 18
+      "people": 18,
+      "theme": "nature"
     },
     {
       "id": "2021-11",
@@ -4631,7 +5209,8 @@
       "period": "04.10.-05.16.",
       "institution": "한국등산학교",
       "title": "워크샵, 오봉o, 인수봉o, 선인봉x(우천), 4조",
-      "people": 40
+      "people": 40,
+      "theme": "mountain"
     },
     {
       "id": "2021-6",
@@ -4639,7 +5218,8 @@
       "period": "03.27.-28.",
       "institution": "새롬청소년센터",
       "title": "오리엔티어링 기초, 스템프플레이",
-      "people": null
+      "people": null,
+      "theme": "nature"
     },
     {
       "id": "2021-5",
@@ -4647,7 +5227,8 @@
       "period": "03.19.",
       "institution": "산울림청소년수련관",
       "title": "청소년 야외활동의 이해, 호랑이사냥",
-      "people": 12
+      "people": 12,
+      "theme": "nature"
     },
     {
       "id": "2021-4",
@@ -4655,7 +5236,8 @@
       "period": "01.30.-31.",
       "institution": "한국등산학교",
       "title": "빙벽등반",
-      "people": null
+      "people": null,
+      "theme": "mountain"
     },
     {
       "id": "2020-30",
@@ -4663,7 +5245,8 @@
       "period": "12.05.",
       "institution": "라이프라인코리아",
       "title": "온라인 재난생활실습(응급처치DIY, 체온유지DIY)",
-      "people": 153
+      "people": 153,
+      "theme": "disaster"
     },
     {
       "id": "2020-28",
@@ -4671,7 +5254,8 @@
       "period": "11.22.",
       "institution": "블랙야크",
       "title": "스포츠클라이밍, 스템프플레이",
-      "people": 10
+      "people": 10,
+      "theme": "nature"
     },
     {
       "id": "2020-27",
@@ -4679,7 +5263,8 @@
       "period": "11.21.",
       "institution": "블랙야크",
       "title": "스포츠클라이밍, 스템프플레이",
-      "people": 15
+      "people": 15,
+      "theme": "nature"
     },
     {
       "id": "2020-25",
@@ -4687,7 +5272,8 @@
       "period": "11.19.-27.",
       "institution": "라이프라인코리아",
       "title": "재난물품DIY, 운반법",
-      "people": null
+      "people": null,
+      "theme": "disaster"
     },
     {
       "id": "2020-26",
@@ -4695,7 +5281,8 @@
       "period": "11.15.",
       "institution": "블랙야크",
       "title": "스포츠클라이밍, 스템프플레이, 밧줄놀이",
-      "people": 36
+      "people": 36,
+      "theme": "nature"
     },
     {
       "id": "2020-23",
@@ -4703,7 +5290,8 @@
       "period": "11.08.",
       "institution": "블랙야크",
       "title": "스포츠클라이밍, 밧줄놀이",
-      "people": 22
+      "people": 22,
+      "theme": "nature"
     },
     {
       "id": "2020-22",
@@ -4711,7 +5299,8 @@
       "period": "11.07.",
       "institution": "블랙야크",
       "title": "스포츠클라이밍, 스템프플레이",
-      "people": 20
+      "people": 20,
+      "theme": "nature"
     },
     {
       "id": "2020-18",
@@ -4719,7 +5308,8 @@
       "period": "10.14.",
       "institution": "라이프라인코리아",
       "title": "생존배낭꾸리기, 운반법",
-      "people": 19
+      "people": 19,
+      "theme": "disaster"
     },
     {
       "id": "2020-24",
@@ -4727,7 +5317,8 @@
       "period": "10.09.-10.25",
       "institution": "한국등산학교",
       "title": "등산, 암벽",
-      "people": null
+      "people": null,
+      "theme": "mountain"
     },
     {
       "id": "2020-17",
@@ -4735,7 +5326,8 @@
       "period": "10.08.",
       "institution": "라이프라인코리아",
       "title": "운반법",
-      "people": 15
+      "people": 15,
+      "theme": "firstaid"
     },
     {
       "id": "2020-16",
@@ -4743,7 +5335,8 @@
       "period": "9.18.",
       "institution": "라이프라인코리아",
       "title": "방재용품DIY",
-      "people": 19
+      "people": 19,
+      "theme": "disaster"
     },
     {
       "id": "2020-15",
@@ -4751,7 +5344,8 @@
       "period": "9.18.",
       "institution": "라이프라인코리아",
       "title": "응급처치법, 운반법, 재난물품DIY",
-      "people": null
+      "people": null,
+      "theme": "disaster"
     },
     {
       "id": "2020-14",
@@ -4759,7 +5353,8 @@
       "period": "7.30.",
       "institution": "라이프라인코리아",
       "title": "생존배낭꾸리기 2회",
-      "people": 29
+      "people": 29,
+      "theme": "disaster"
     },
     {
       "id": "2020-12",
@@ -4767,7 +5362,8 @@
       "period": "7.23.",
       "institution": "라이프라인코리아",
       "title": "생존배낭꾸리기, 응급처치법, 운반법, 재난물품DIY",
-      "people": 37
+      "people": 37,
+      "theme": "disaster"
     },
     {
       "id": "2020-13",
@@ -4775,7 +5371,8 @@
       "period": "7.15.",
       "institution": "라이프라인코리아",
       "title": "응급처치법, 운반법, 재난물품DIY",
-      "people": null
+      "people": null,
+      "theme": "disaster"
     },
     {
       "id": "2020-11",
@@ -4783,7 +5380,8 @@
       "period": "7.11.-12.",
       "institution": "국립등산학교",
       "title": "매듭법, 수상안전, 설영, 클라이밍, 밧줄놀이, 퇴영",
-      "people": 21
+      "people": 21,
+      "theme": "mixed"
     },
     {
       "id": "2020-10",
@@ -4791,7 +5389,8 @@
       "period": "7.9.",
       "institution": "라이프라인코리아",
       "title": "응급처치법, 운반법, 재난물품DIY",
-      "people": 37
+      "people": 37,
+      "theme": "disaster"
     },
     {
       "id": "2020-9",
@@ -4799,7 +5398,8 @@
       "period": "7.4.-7.5.",
       "institution": "국립등산학교",
       "title": "매듭법, 수상안전, 설영, 클라이밍, 밧줄놀이, 퇴영",
-      "people": 22
+      "people": 22,
+      "theme": "mixed"
     },
     {
       "id": "2020-8",
@@ -4807,7 +5407,8 @@
       "period": "7.2.-7.3.",
       "institution": "국립등산학교",
       "title": "매듭법, 수상안전, 설영, 클라이밍, 밧줄놀이, 퇴영",
-      "people": 38
+      "people": 38,
+      "theme": "mixed"
     },
     {
       "id": "2020-7",
@@ -4815,7 +5416,8 @@
       "period": "6.27.-28.",
       "institution": "국립등산학교",
       "title": "매듭법, 수상안전, 설영, 클라이밍, 밧줄놀이, 퇴영",
-      "people": 24
+      "people": 24,
+      "theme": "mixed"
     },
     {
       "id": "2020-6",
@@ -4823,7 +5425,8 @@
       "period": "6.13.-14.",
       "institution": "국립등산학교",
       "title": "매듭법, 수상안전, 설영, 클라이밍, 밧줄놀이, 퇴영",
-      "people": 43
+      "people": 43,
+      "theme": "mixed"
     },
     {
       "id": "2020-5",
@@ -4831,7 +5434,8 @@
       "period": "2.14.",
       "institution": "블랙야크",
       "title": "밧줄놀이",
-      "people": 23
+      "people": 23,
+      "theme": "nature"
     },
     {
       "id": "2019-16",
@@ -4839,7 +5443,8 @@
       "period": "12.19.",
       "institution": "라라코(강남구청)",
       "title": "사고사례, 응급처치, 안전지도교육",
-      "people": 16
+      "people": 16,
+      "theme": "firstaid"
     },
     {
       "id": "2019-15",
@@ -4847,7 +5452,8 @@
       "period": "12.16.-20.",
       "institution": "라이프라인코리아",
       "title": "창직(사고사례, 방재용품소개, DIY, 운반법)",
-      "people": 60
+      "people": 60,
+      "theme": "disaster"
     },
     {
       "id": "2019-14",
@@ -4855,7 +5461,8 @@
       "period": "12.6.-7.",
       "institution": "라이프라인코리아",
       "title": "텐트설치, 재난용품DIY, 운반법",
-      "people": 20
+      "people": 20,
+      "theme": "disaster"
     },
     {
       "id": "2019-13",
@@ -4863,7 +5470,8 @@
       "period": "11.19.",
       "institution": "라이프라인코리아",
       "title": "운반법",
-      "people": 12
+      "people": 12,
+      "theme": "firstaid"
     },
     {
       "id": "2019-12",
@@ -4871,7 +5479,8 @@
       "period": "11.16.",
       "institution": "블랙야크",
       "title": "등산, 야영법, 야외취사, 밧줄놀이",
-      "people": 18
+      "people": 18,
+      "theme": "nature"
     },
     {
       "id": "2019-11",
@@ -4879,7 +5488,8 @@
       "period": "11.11.",
       "institution": "라이프라인코리아",
       "title": "운반법",
-      "people": 26
+      "people": 26,
+      "theme": "firstaid"
     },
     {
       "id": "2019-10",
@@ -4887,7 +5497,8 @@
       "period": "10.19.-20.",
       "institution": "라이프라인코리아",
       "title": "운반법, 재난용품DIY, 방재운동회",
-      "people": 87
+      "people": 87,
+      "theme": "disaster"
     },
     {
       "id": "2019-9",
@@ -4895,7 +5506,8 @@
       "period": "10.17.",
       "institution": "라이프라인코리아",
       "title": "재난용품 부스운영",
-      "people": 602
+      "people": 602,
+      "theme": "disaster"
     },
     {
       "id": "2019-8",
@@ -4903,7 +5515,8 @@
       "period": "10.4.-5.",
       "institution": "충남세종스카우트",
       "title": "불피우기",
-      "people": 57
+      "people": 57,
+      "theme": "nature"
     },
     {
       "id": "2019-7",
@@ -4911,7 +5524,8 @@
       "period": "9.24.",
       "institution": "에이팟",
       "title": "운반법",
-      "people": 34
+      "people": 34,
+      "theme": "firstaid"
     },
     {
       "id": "2019-6",
@@ -4919,7 +5533,8 @@
       "period": "9.23.",
       "institution": "산림청",
       "title": "숲밧줄놀이",
-      "people": 31
+      "people": 31,
+      "theme": "nature"
     },
     {
       "id": "2019-5",
@@ -4927,7 +5542,41 @@
       "period": "9.21.-22.",
       "institution": "국립등산학교",
       "title": "아웃도어안전",
-      "people": 14
+      "people": 14,
+      "theme": "mountain"
     }
-  ]
+  ],
+  "themes": [
+    {
+      "id": "disaster",
+      "label": "재난대응·생활안전",
+      "description": "재난대피, 생존배낭, 방재물품, 재난구호 및 생활안전"
+    },
+    {
+      "id": "mountain",
+      "label": "산악·등반·트레킹",
+      "description": "등산·등반·산행 안전, 스포츠클라이밍 및 트레킹"
+    },
+    {
+      "id": "nature",
+      "label": "숲·캠핑·체험",
+      "description": "숲밧줄놀이, 야영, 캠핑 및 복합 아웃도어 체험"
+    },
+    {
+      "id": "firstaid",
+      "label": "응급처치·구조",
+      "description": "응급처치, 심폐소생술, 운반 및 수상안전"
+    },
+    {
+      "id": "leader",
+      "label": "지도자·전문과정",
+      "description": "강사·지도자 교육, 전문 등산과정 및 실기·구술 평가"
+    },
+    {
+      "id": "mixed",
+      "label": "융합·기타 활동",
+      "description": "서로 다른 분야의 복합활동 또는 제목만으로 주제를 특정하기 어려운 기록"
+    }
+  ],
+  "themeMethod": "활동명·내용에 나타난 주된 교육 주제로 편집 분류했습니다. 지도자·전문과정은 우선 구분하고, 재난대응과 응급처치가 결합된 기록은 재난대응으로, 숲·캠핑과 산악체험이 결합된 기록은 숲·캠핑·체험으로 분류합니다. 분야가 뚜렷이 섞이거나 주제를 특정하기 어려운 기록은 융합·기타로 분류합니다. 한 기록은 한 주제에만 포함하며 원자료의 공식 분류가 아닙니다."
 }

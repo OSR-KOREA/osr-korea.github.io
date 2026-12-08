@@ -1,7 +1,7 @@
 #main .activity-list-jump,#main #activity-register a{text-decoration:underline;text-underline-offset:3px;color:var(--forest);font-weight:700}
 #main #activity-register{margin:20px 0 36px;min-width:0;scroll-margin-top:120px}
 #main .activity-section-heading{font-size:21px;color:var(--deep);margin:28px 0 14px;scroll-margin-top:120px}
-#main #activity-register-filter{display:grid;grid-template-columns: minmax(100px,.75fr) minmax(0,1.35fr) minmax(0,1.65fr) auto;align-items:end;gap:10px;padding:16px;background:#f2f6f1;border:1px solid var(--rule);border-radius:10px}
+#main #activity-register-filter{display:grid;grid-template-columns: minmax(90px,.7fr) minmax(0,1.15fr) minmax(0,1.25fr) minmax(0,1.5fr) auto;align-items:end;gap:10px;padding:16px;background:#f2f6f1;border:1px solid var(--rule);border-radius:10px}
 #main #activity-register-filter label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:var(--deep);min-width:0}
 #main #activity-register-filter select,#main #activity-register-filter input{box-sizing:border-box;width:100%;min-width:0;min-height:44px;border:1px solid #879b8c;border-radius:6px;background:#fff;color:var(--ink);padding:9px;font:inherit}
 #main .activity-filter-actions,#main .activity-register-pagination{display:flex;gap:8px;align-items:center}
@@ -25,3 +25,6 @@
 #main .activity-register-pagination{justify-content:center;margin:18px 0 0;color:var(--deep);font-weight:700;font-size:14px}
 @media(max-width:820px){#main #activity-register-filter{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){#main #activity-register-filter{grid-template-columns:minmax(0,1fr);padding:12px}#main .activity-register-metrics{gap:5px}#main .activity-register-metrics>div{padding:9px 6px}#main #activity-register-table{font-size:12px}#main #activity-register-table td,#main #activity-register-table th{padding:9px 5px;word-break:normal}#main .activity-col-date{width:18%}#main .activity-col-title{width:36%}#main .activity-col-org{width:29%}#main .activity-col-people{width:17%}}
+
+#main .activity-topic-label{display:block;color:#46594b;font-size:12px;line-height:1.5;margin-top:5px;overflow-wrap:anywhere}
+@media(min-width:821px) and (max-width:1100px){#main #activity-register-filter{grid-template-columns:repeat(2,minmax(0,1fr))}}
