@@ -11,6 +11,7 @@ runpy.run_path(str(Path(__file__).with_name('qa-activity-data.py')))['check_repo
 # Validate the numeric refresh tool in preview mode, including isolated mutation tests.
 import subprocess, sys
 subprocess.run([sys.executable, str(Path(__file__).with_name("refresh-activity-pages.py"))], check=True)
+subprocess.run([sys.executable, str(Path(__file__).with_name("review-activity-changes.py")), "--self-test"], check=True)
 class Handler(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
 server=http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler)
