@@ -105,9 +105,11 @@ def verify_pages(summary, pages):
                     ck(a.get("data-value")==str(n) and number is not None and number.get_text(strip=True)==fmt(n), f"{path}: {metric}/{identifier} value")
                     ck(a.get("href")==href, f"{path}: {metric}/{identifier} link")
                     ck(ratio is not None and abs(float(ratio.group(1))-100*n/maximum)<0.00001, f"{path}: {metric}/{identifier} ratio")
-            note=soup.select_one(".osr-action-note")
+            note=soup.select_one(".osr-action-chart > .osr-action-note")
             note_text=note.get_text() if note else ""
             ck(f"공개 목록 {fmt(total['count'])}개" in note_text and f"{fmt(total['missing'])}개 기록" in note_text, f"{path}: scope note")
+            for note in soup.select(".osr-topic-series .osr-action-note"):
+                ck(f"인원 미기재 {fmt(total['missing'])}개" in note.get_text(), f"{path}: theme missing-count note")
         if path in ("events/index.html","history/index.html"):
             for year,bucket in annual.items():
                 selector=f"#education-{year}" if path.startswith("events/") else f'[data-education-year="{year}"]'
