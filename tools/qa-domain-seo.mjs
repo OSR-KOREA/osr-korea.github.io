@@ -70,3 +70,5 @@ test('404 social metadata uses canonical domain, but must not be indexed',()=>{
  // RE:CARE remains a separately hosted app, not an obsolete OSR canonical URL.
  assert.match(html,/href="https:\/\/osr-korea\.github\.io\/RECARE\/"/);
 });
+
+test('retired safety menu redirects discovery to unified research library',()=>{ const html=read('safety/index.html'); assert.equal(canonical(html),site+'/library/'); assert.match(html,/<meta name="robots" content="noindex,follow">/); assert.ok(!urls.includes(site+'/safety/')); assert.match(html,/href="\/library\/#safety-resources"/); for(const url of urls){const relative=new URL(url).pathname.replace(/^\//,''); const page=read(path.join(relative,'index.html')); const nav=page.match(/<nav\b[^>]*id="osr-site-menu"[^>]*>[\s\S]*?<\/nav>/)?.[0]; if(nav)assert.doesNotMatch(nav,/href="\/safety\//);}});

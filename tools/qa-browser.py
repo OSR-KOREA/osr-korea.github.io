@@ -18,7 +18,7 @@ for loc in root.findall("s:url/s:loc",ns):
         raise ValueError(f"Unexpected sitemap URL: {loc.text}")
     paths.append(url.path or "/")
 if not paths: raise ValueError("Empty sitemap")
-paths=list(dict.fromkeys(paths+["/404.html"]))
+paths=list(dict.fromkeys(paths+["/404.html","/safety/"]))
 errors=[]
 with sync_playwright() as p:
     browser=p.chromium.launch()
@@ -41,11 +41,30 @@ with sync_playwright() as p:
                     if toggle.get_attribute("aria-expanded")!="true": errors.append(f"{route}: menu")
                     page.keyboard.press("Escape")
                     if toggle.get_attribute("aria-expanded")!="false": errors.append(f"{route}: Escape")
+            if page.locator('#osr-site-menu a[href="/safety/"]').count():
+                errors.append(f"{route} {width}: obsolete independent safety menu")
+            if route=="/library/":
+                if page.locator(".osr-library-categories a").count()!=6 or page.locator("#safety-resources .osr-safety-grid article").count()!=4:
+                    errors.append(f"{route} {width}: safety resource categories missing")
+            if route=="/safety/":
+                if page.locator('main a[href="/library/#safety-resources"]').count()!=1:
+                    errors.append(f"{route} {width}: legacy safety route missing")
             if route in ("/","/history/","/events/"):
                 chart=page.locator(".osr-action-chart")
                 if chart.count()!=1:
                     errors.append(f"{route} {width}: missing activity action graph")
                 else:
+                    buttons=chart.locator(".osr-action-controls>input[type=radio]").evaluate_all("""xs=>xs.map(x=>{const r=x.getBoundingClientRect(),l=x.nextElementSibling.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,labelY:l.y,labelH:l.height}})""")
+                    if len(buttons)!=4 or any(abs(r["w"]-18)>1 or abs(r["h"]-18)>1 or not (r["labelY"]<=r["y"]<=r["labelY"]+r["labelH"]) for r in buttons):
+                        errors.append(f"{route} {width}: radio geometry incorrect")
+                    else:
+                        cols=4 if width>600 else 2
+                        for start in range(0,4,cols):
+                            line=buttons[start:start+cols]
+                            if max(r["y"] for r in line)-min(r["y"] for r in line)>2 or any(line[i]["x"]>=line[i+1]["x"] for i in range(len(line)-1)):
+                                errors.append(f"{route} {width}: selectors not horizontal")
+                    if route=="/events/" and chart.locator("h2").inner_text()!="실적 현황":
+                        errors.append(f"{route} {width}: activity title mismatch")
                     source=json.loads(Path("events/activity-records.json").read_text(encoding="utf-8"))["records"]
                     for metric,maximum in (("people",4000),("count",120)):
                         chart.locator(f"input[value='{metric}']").check()
@@ -181,6 +200,8 @@ with sync_playwright() as p:
                                 errors.append(f"/ {width}: arrow outside menu card {start+j}")
                 order=page.evaluate("document.querySelector('.home-menu').compareDocumentPosition(document.querySelector('.home-feature')) & Node.DOCUMENT_POSITION_FOLLOWING")
                 if not order: errors.append(f"{route}: feature order")
+                if not page.evaluate("document.querySelector(\'.home-menu\').compareDocumentPosition(document.querySelector(\'#osr-home-activity\')) & Node.DOCUMENT_POSITION_FOLLOWING"):
+                    errors.append(f"{route}: activity chart must follow main menu")
             page.close()
     browser.close()
 server.shutdown()

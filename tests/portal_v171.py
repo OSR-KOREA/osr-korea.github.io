@@ -98,7 +98,7 @@ with sync_playwright() as pw:
                     if p.locator('.network-core-card .network-core-top > h3.network-core-name').all_text_contents()!=['라이프라인 코리아','더프라미스','터치포굿','원피크','플레이아웃사이드교육협동조합','홀릭스터디카페 구로점','국립등산학교','서울특별시산악연맹','산울림청소년센터']: errors.append(f'{route} {width}: core partner order or count incorrect')
                     if p.locator('.network-core-en, .network-core-body h3').count(): errors.append(f'{route} {width}: duplicate or legacy partner label')
                     if p.locator('.network-history .network-institution').count()!=13: errors.append(f'{route} {width}: historical institution count incorrect')
-                if route in ('/','/about/','/greeting/','/roadmap/','/fields/','/fields/outdoor/','/fields/education/','/safety/','/members/nodeul-kim/'):
+                if route in ('/','/about/','/greeting/','/roadmap/','/fields/','/fields/outdoor/','/fields/education/','/library/','/members/nodeul-kim/'):
                     imgs=p.locator('main img[src^="/assets/photos/"]')
                     if imgs.count()==0: errors.append(f'{route} {width}: missing integrated photos')
                     if p.locator('main .osr-photo-grid, main a[href="/photos/"]').count(): errors.append(f'{route} {width}: unexpected gallery navigation')

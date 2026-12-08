@@ -41,7 +41,7 @@ def expected_pages():
     # Search and dynamic post pages intentionally stay outside the SEO sitemap,
     # but their public HTML and scripts still must match the deployed revision.
     known={url for url, _ in pages}
-    for relative in ("search/index.html","post/index.html","portal/search.js","portal/post.js",
+    for relative in ("search/index.html","post/index.html","safety/index.html","portal/search.js","portal/post.js",
                      "assets/inner-bundle.css","assets/library-tail-bundle.css","events/events-data.js","events/activity-records.json","events/activity-register.js","events/activity-register.css","cms/public.js","partners/network.css","members/expert-profile.css"):
         endpoint=relative.removesuffix("index.html") if relative.endswith("index.html") else relative
         url=BASE+"/"+endpoint
