@@ -1,9 +1,11 @@
 """Run from repo root: pip install playwright; playwright install chromium; python tools/qa-browser.py"""
-import http.server, threading, json
+import http.server, threading, json, runpy
 from pathlib import Path
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 from playwright.sync_api import sync_playwright
+# Fail before browser launch if the public data and static display disagree.
+runpy.run_path(str(Path(__file__).with_name('qa-activity-data.py')))['check_repository']()
 class Handler(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
 server=http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler)
