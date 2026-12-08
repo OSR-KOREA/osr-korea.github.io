@@ -201,6 +201,38 @@ with sync_playwright() as p:
         page.locator("#cms-admin").wait_for(state="visible")
         page.get_by_role("button",name="로그아웃",exact=True).wait_for()
         if scenario in ("activity_owner","activity_editor"):
+            backup=page.get_by_role("button",name="공개 실적 백업·복구 검토",exact=True)
+            if scenario=="activity_editor":
+                assert backup.count()==0
+            else:
+                raw_snapshot=Path("events/activity-records.json").read_bytes()
+                backup.click()
+                bp=page.locator("#activity-backup-panel")
+                bp.wait_for()
+                with page.expect_download() as dl:
+                    bp.get_by_role("button",name="공개 실적 백업 JSON 저장",exact=True).click()
+                snapshot=json.loads(Path(dl.value.path()).read_text(encoding="utf-8"))
+                assert snapshot["format"]=="osr-public-activity-snapshot-v1"
+                assert base64.b64decode(snapshot["payloadBase64"])==raw_snapshot
+                assert snapshot["sourceSha256"]==hashlib.sha256(raw_snapshot).hexdigest()
+                def compare_snapshot(pack):
+                    bp.locator("#activity-backup-file").set_input_files({"name":"qa-snapshot.json","mimeType":"application/json","buffer":json.dumps(pack).encode()})
+                    bp.get_by_role("button",name="무결성 검사 및 복구 영향 비교",exact=True).click()
+                compare_snapshot(snapshot)
+                bp.get_by_text("현재 원본과 바이트 동일",exact=True).wait_for()
+                assert "추가 0개 · 제외 0개 · 수정 0개" in bp.locator("#activity-backup-result").inner_text()
+                altered=json.loads(raw_snapshot)
+                first=next(r for r in altered["records"] if r["people"] is not None)
+                first["people"]+=1
+                raw_alt=json.dumps(altered,ensure_ascii=False).encode()
+                compare_snapshot({**snapshot,"payloadBase64":base64.b64encode(raw_alt).decode(),"sourceSha256":hashlib.sha256(raw_alt).hexdigest()})
+                bp.get_by_text("현재 원본과 바이트 다름",exact=True).wait_for()
+                assert "추가 0개 · 제외 0개 · 수정 1개" in bp.locator("#activity-backup-result").inner_text()
+                compare_snapshot({**snapshot,"sourceSha256":"0"*64})
+                bp.get_by_text("검토 실패: 백업 무결성 오류: SHA-256 불일치",exact=True).wait_for()
+                assert bp.locator("#activity-backup-result").inner_text()==""
+                bp.get_by_role("button",name="콘텐츠 관리로 돌아가기",exact=True).click()
+                assert Path("events/activity-records.json").read_bytes()==raw_snapshot
             raw=Path("events/activity-records.json").read_bytes()
             payload=json.loads(raw)
             first=next(r for r in payload["records"] if r["people"] is not None)
