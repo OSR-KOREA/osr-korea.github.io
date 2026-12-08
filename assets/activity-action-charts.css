@@ -1,0 +1,38 @@
+/* Shared, static, keyboard-operable annual activity graph. No third-party scripts. */
+#main .osr-action-home{padding-block:32px 12px}
+#main .osr-action-chart{background:#fff;border:1px solid #d6e1d7;border-radius:14px;padding:clamp(14px,3vw,28px);margin:0 0 28px;min-width:0;scroll-margin-top:120px;color:#234633}
+#main .osr-action-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+#main .osr-action-heading h2{font-size:clamp(22px,3vw,32px);line-height:1.35;margin:4px 0;color:#234633}
+#main .osr-action-heading>p{font-size:14px;line-height:1.65;color:#46594b;margin:0;max-width:360px}
+#main .osr-action-kicker{font-size:11px;letter-spacing:.1em;font-weight:800;color:#326a48;margin:0}
+#main .osr-action-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0 22px}
+#main .osr-action-metrics>div{background:#f1f6f0;border:1px solid #d6e1d7;border-top:3px solid #326a48;border-radius:8px;padding:12px;min-width:0}
+#main .osr-action-metrics>div>span,#main .osr-action-metrics small{display:block;font-size:12px;line-height:1.5;color:#46594b}
+#main .osr-action-metrics strong{display:block;font-size:clamp(20px,3vw,34px);line-height:1.4;color:#234633;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;letter-spacing:-.035em}
+#main .osr-action-unit{font-size:.55em;margin-left:3px}
+#main .osr-action-controls{border:0;padding:0;margin:0;min-width:0}
+#main .osr-action-controls legend{font-size:13px;font-weight:750;color:#234633;padding:0;margin-bottom:4px}
+#main .osr-action-controls>input{accent-color:#28533b;vertical-align:middle;margin:0 3px 0 0}
+#main .osr-action-controls>label{display:inline-flex;min-height:44px;align-items:center;padding:8px 10px 8px 4px;margin-right:8px;font-size:13px;color:#234633;font-weight:700;cursor:pointer}
+#main .osr-action-controls>input:focus-visible+label{outline:2px solid #a75000;outline-offset:2px;border-radius:4px}
+#main .osr-action-series{display:none;min-width:0}
+#main .osr-action-controls>input[value="people"]:checked~.osr-action-series[data-series="people"],#main .osr-action-controls>input[value="count"]:checked~.osr-action-series[data-series="count"]{display:block}
+#main .osr-action-scale{margin:3px 0 8px;color:#46594b;font-size:12px}
+#main .osr-action-bars{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;list-style:none;padding:0;margin:0}
+#main .osr-action-bars li{min-width:0;margin:0;padding:0}
+#main a.osr-action-year{display:grid;grid-template-rows:26px 144px 32px;gap:4px;justify-items:center;align-items:center;padding:6px 4px;border:1px solid transparent;border-radius:7px;min-width:0;text-decoration:none;color:#234633}
+#main a.osr-action-year:hover,#main a.osr-action-year:focus-visible{border-color:#326a48;background:#eff5ef;outline:2px solid #326a48;outline-offset:1px;text-decoration:underline}
+#main .osr-action-number{font-size:clamp(12px,1.6vw,17px);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+#main .osr-action-track{display:flex;align-items:flex-end;justify-content:center;width:100%;height:100%;max-width:54px;background:#e9f0e9;border-radius:5px;overflow:hidden}
+#main .osr-action-fill{display:block;width:100%;height:var(--ratio);background:#3f7456;border-radius:5px 5px 0 0}
+#main .osr-action-latest .osr-action-fill{background:#a75000}
+#main .osr-action-year-label{font-size:13px;font-weight:750;white-space:nowrap}
+#main .osr-action-note{font-size:12px;line-height:1.75;color:#46594b;margin:16px 0 8px;overflow-wrap:anywhere}
+#main .osr-action-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0}
+#main .osr-action-links a{display:inline-flex;align-items:center;min-height:44px;color:#28533b;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#main .osr-activity-hero{padding:clamp(22px,4vw,44px) 0;min-height:0;height:auto}
+#main .osr-activity-hero>.wrap{display:block;min-height:0;height:auto;padding-top:0;padding-bottom:0}
+#main .osr-activity-hero h1{margin:8px 0}
+#main .osr-activity-hero .osr-action-metrics>div{background:#fff;border-color:#d6e1d7;border-top-color:#8fc4a0}
+#main .osr-activity-hero .subnav a{color:#fff;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:700px){#main .osr-action-home{padding-block:20px 6px}#main .osr-action-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#main .osr-action-metrics>div{padding:9px}#main .osr-action-bars{grid-template-columns:minmax(0,1fr);gap:2px}#main a.osr-action-year{grid-template-columns:46px minmax(0,1fr) 52px;grid-template-rows:minmax(44px,auto);gap:6px;padding:0 4px;justify-items:start}#main .osr-action-year-label{grid-column:1;grid-row:1}#main .osr-action-track{grid-column:2;grid-row:1;max-width:none;height:22px;justify-content:flex-start;align-items:stretch}#main .osr-action-fill{width:var(--ratio);height:100%;border-radius:5px}#main .osr-action-number{grid-column:3;grid-row:1;justify-self:end}#main .osr-activity-hero .subnav{gap:8px 12px}}

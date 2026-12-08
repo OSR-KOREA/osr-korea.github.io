@@ -57,6 +57,7 @@ def expected_pages():
         "assets/photos/geumgang-sejonbong-960.webp",
         "assets/photos/geumgang-sejonbong-1280.webp",
         "assets/field-photos.css",
+        "assets/activity-action-charts.css",
         "assets/photos/summit-yarigatake.webp",
         "assets/photos/disaster-classroom.webp",
         "assets/photos/instructor-seminar.webp",
