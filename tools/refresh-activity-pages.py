@@ -108,7 +108,6 @@ def refresh(payload, pages):
                     s=sub(s,re.escape(marker),'</div>'+generated+'</section><section id="expert-history"',1)
         if path=="index.html":
             s=sub(s,rf"\d{{4}}~\d{{4}}년 교육·훈련·활동 기록",f"{period}년 교육·훈련·활동 기록",1)
-            s=sub(s,rf"\d{{4}}~\d{{4}}년 공개 교육·행사 기록 {NUM}개 · 기록 인원 {NUM}명",f"{period}년 공개 교육·행사 기록 {count}개 · 기록 인원 {people}명",1)
         elif path=="events/index.html":
             s=sub(s,rf"공개 실적 목록:</strong> {NUM}개 기록 · 인원 기재값 {NUM}명",f"공개 실적 목록:</strong> {count}개 기록 · 인원 기재값 {people}명",1)
             s=sub(s,rf"\d{{4}}~\d{{4}}년 교육·행사 기록 {NUM}개를",f"{period}년 교육·행사 기록 {count}개를",1)
