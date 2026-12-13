@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: actions/setup-python@v7
@@ -42,7 +42,7 @@ jobs:
         run: |
           python tools/monitor-public-cwv.py --output "$RUNNER_TEMP/osr-public-cwv.json" --summary "$RUNNER_TEMP/osr-public-cwv.md"
           cat "$RUNNER_TEMP/osr-public-cwv.md" >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         if: github.event_name != 'push' && always()
         with:
           name: osr-public-crux-aggregated
